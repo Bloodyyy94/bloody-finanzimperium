@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090909">
-<title>Bloody Finanzimperium 2027</title>
+<title>Bloody Haushaltsbuch 2027</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{color-scheme:dark;--bg:#090909;--panel:#171717;--line:#303030;--red:#e02020;--muted:#aaa}
@@ -37,10 +37,37 @@ td input{max-width:125px;width:100%}.right{text-align:right}.danger{color:#ff696
 @media(max-width:600px){.nav-months{grid-template-columns:repeat(2,1fr)}}
 .menu-title{font-size:12px;color:#aaa;padding:7px 9px;text-transform:uppercase;letter-spacing:.08em}
 @media(max-width:600px){main{padding:12px}th:nth-child(2),td:nth-child(2){display:none}.brand{font-size:22px}}
+
+/* BLOODY HAUSHALTSBUCH — red/black visual refresh */
+:root{--bg:#080707;--panel:#151112;--line:#3a2529;--red:#ed1835;--muted:#b9aeb1;--blood:#9d071d}
+body{background:radial-gradient(ellipse at 50% -18%,rgba(145,0,24,.24),transparent 48%),linear-gradient(145deg,#080707,#100b0d 55%,#080707);background-attachment:fixed}
+.bloody-header{position:relative;isolation:isolate;overflow:hidden;padding:28px clamp(18px,4vw,48px) 25px;background:linear-gradient(112deg,rgba(65,0,13,.96),rgba(15,9,11,.98) 48%,rgba(65,0,13,.86));border-bottom:1px solid #7d1025;box-shadow:0 12px 35px rgba(0,0,0,.45)}
+.bloody-header:before{content:"";position:absolute;z-index:-1;inset:-35px;background:radial-gradient(circle at 8% 30%,#e51b3a 0 2px,transparent 4px),radial-gradient(circle at 12% 58%,#a90022 0 5px,transparent 7px),radial-gradient(circle at 17% 15%,#d91535 0 3px,transparent 5px),radial-gradient(circle at 82% 25%,#d91535 0 3px,transparent 5px),radial-gradient(circle at 88% 63%,#9f001c 0 6px,transparent 8px),radial-gradient(circle at 94% 18%,#ed1835 0 2px,transparent 4px),radial-gradient(ellipse at 90% 0%,rgba(180,0,30,.2),transparent 35%);opacity:.85;filter:drop-shadow(0 0 8px rgba(237,24,53,.2))}
+.bloody-header:after{content:"";position:absolute;z-index:-1;right:9%;top:0;width:90px;height:58px;background:linear-gradient(#a90022,#5d0717);clip-path:polygon(0 0,100% 0,91% 100%,77% 55%,63% 88%,49% 42%,35% 100%,20% 58%,8% 82%);opacity:.65}
+.brand{font-size:clamp(23px,3vw,34px);font-weight:950;letter-spacing:1.6px;text-shadow:0 3px 16px rgba(237,24,53,.22)}
+.brand-mark{display:inline-grid;place-items:center;width:39px;height:39px;margin-right:10px;border:2px solid #ed1835;border-radius:11px;color:#fff;background:linear-gradient(145deg,#ed1835,#650014);box-shadow:0 0 22px rgba(237,24,53,.28);font-style:italic}
+.brand-sub{color:#e9dfe1}.brand-year{color:#ff3550;text-shadow:0 0 16px rgba(237,24,53,.45)}
+.bloody-header p{margin:8px 0 0 51px;color:#cbbdc1;letter-spacing:.04em}
+.header-stamp{position:absolute;right:clamp(18px,4vw,48px);bottom:24px;color:#b96b79;font-size:10px;letter-spacing:.18em;font-weight:800}
+main{max-width:1180px;padding:24px}
+.panel{background:linear-gradient(145deg,rgba(29,20,23,.97),rgba(16,13,14,.98));border:1px solid #3b252b;border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.025)}
+.stat{background:linear-gradient(145deg,#1d1518,#100d0e);border:1px solid #43252d;border-radius:12px;position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#ff3450,#780018)}
+h2{letter-spacing:.01em}
+button{background:linear-gradient(135deg,#c50c2c,#790018);border:1px solid #ef3450;box-shadow:0 3px 12px rgba(155,0,30,.18);transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+button:hover{filter:brightness(1.18);transform:translateY(-1px);box-shadow:0 5px 16px rgba(220,0,42,.24)}
+button.secondary{background:linear-gradient(135deg,#302126,#1b1518);border-color:#54313a}
+input,select,textarea{background:#0d0a0c;border-color:#4a3037}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(237,24,53,.48);outline-offset:1px;border-color:#ed1835}
+table th{background:#28151b;color:#f2dce1}
+table td,table th{border-bottom-color:#3a252b}
+.doc-card{background:linear-gradient(145deg,#1c1518,#110e10);border-color:#432831;border-radius:13px}
+a{color:#ff6075}
+@media(max-width:600px){main{padding:12px}.bloody-header{padding:20px 15px}.header-stamp{display:none}.bloody-header p{margin-left:0}.brand{font-size:21px}.brand-mark{width:32px;height:32px;margin-right:6px}.brand-sub{font-size:.78em}}
 </style>
 </head>
 <body>
-<header><div class="brand"><b>B</b>LOODY FINANZIMPERIUM <span style="color:#e02020">2027</span></div><p>Deine Finanzen. Deine Kontrolle. Dein Imperium.</p></header>
+<header class="bloody-header"><div class="brand"><span class="brand-mark">B</span>LOODY <span class="brand-sub">HAUSHALTSBUCH</span> <span class="brand-year">2027</span></div><p>Dein Geld. Dein Überblick. Deine Regeln.</p><span class="header-stamp">BLOODY EDITION · 2027</span></header>
 <main>
 <section class="panel" id="auth">
 <h2>🔐 Anmeldung</h2><p class="muted">Melde dich mit deinem bestehenden Konto an.</p>
