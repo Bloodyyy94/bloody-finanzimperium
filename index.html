@@ -102,6 +102,52 @@ a{ text-decoration-color:rgba(255,96,117,.45);text-underline-offset:3px}
  .header-stamp{display:none}
 }
 
+
+/* BLOODY FULL-SCREEN DASHBOARD — layout pass */
+body{background:#080606;background-image:radial-gradient(ellipse at 50% 0%,rgba(105,0,15,.2),transparent 42%),linear-gradient(135deg,#080606,#10090b 52%,#080606)}
+.bloody-header{min-height:225px;padding:24px clamp(18px,3vw,54px);display:flex;align-items:center;background:linear-gradient(90deg,rgba(8,3,5,.88),rgba(22,3,8,.74),rgba(8,3,5,.9)),radial-gradient(ellipse at 50% 40%,#5a0716,#100508 70%);border-bottom:2px solid #a20d28;box-shadow:0 12px 35px #000b}
+.bloody-header:before{inset:0;background:radial-gradient(circle at 5% 22%,#bd102d 0 2px,transparent 4px),radial-gradient(circle at 92% 18%,#bd102d 0 3px,transparent 5px),radial-gradient(ellipse at 50% 0%,rgba(160,0,30,.28),transparent 65%);opacity:.8}
+.brand-lockup{gap:20px}
+.bloody-emblem{width:clamp(90px,11vw,150px);filter:drop-shadow(0 0 18px rgba(230,0,42,.35))}
+.brand-word{font-size:clamp(56px,7vw,100px);letter-spacing:.07em;color:#e8dadd;text-shadow:0 3px 0 #55101d,0 6px 0 #21070c,0 0 28px rgba(220,0,35,.38)}
+.brand-subline{font-size:clamp(17px,2.1vw,29px);letter-spacing:.25em}
+.brand-motto{font-size:11px;letter-spacing:.28em;margin-top:13px}
+.header-stamp{right:clamp(18px,3vw,54px);bottom:26px}
+main{max-width:none;width:100%;margin:0;padding:24px 28px 40px 320px}
+#app>.panel:first-child{position:static;margin:0 0 18px;padding:14px 20px;background:linear-gradient(100deg,#1b0d12,#100a0c);border-color:#632034}
+#app>.panel:first-child>.row{min-height:44px}
+.top-menu{position:fixed;z-index:50;left:0;top:225px;width:290px;height:calc(100vh - 225px);padding:16px 12px;background:linear-gradient(180deg,#10090b,#080708);border-right:1px solid #8e1028;box-shadow:8px 0 28px #0008}
+.top-menu>button{display:none!important}
+.top-menu .dropup-menu{display:block!important;position:static;width:100%;max-height:calc(100vh - 260px);overflow:auto;border:0;border-radius:0;padding:0;background:transparent;box-shadow:none}
+.top-menu .dropup-menu .menu-title{font-size:11px;color:#b56b79;letter-spacing:.2em;padding:13px 12px 8px}
+.top-menu .dropup-menu button{min-height:47px;margin:4px 0;padding:11px 14px;border:1px solid #3a2028;border-radius:8px;background:linear-gradient(100deg,#1c1014,#100b0d);font-size:15px;text-align:left}
+.top-menu .dropup-menu button:hover,.top-menu .dropup-menu button:focus{border-color:#ed1835;background:linear-gradient(100deg,#5b0718,#1b0b10);box-shadow:0 0 15px #e0003033}
+.top-menu .nav-months{grid-template-columns:repeat(2,1fr);gap:5px}
+.top-menu .nav-months button{min-height:37px;text-align:center;padding:7px;font-size:12px}
+#dashboardPage{padding:24px;background:linear-gradient(145deg,#160e11,#0c090a);border:1px solid #5b2633;border-radius:18px}
+#dashboardPage>.row h2{font-size:clamp(22px,2vw,30px)}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stat{min-height:94px;padding:17px 18px;background:linear-gradient(135deg,#211318,#0d0a0c);border:1px solid #6b2939;border-radius:12px}
+.stat small{font-size:13px;color:#d0bfc3}.stat strong{font-size:clamp(21px,2vw,30px)}
+.doc-card{padding:18px;border:1px solid #582431;background:linear-gradient(145deg,#1b1115,#0e0a0c);border-radius:13px}
+#dashboardPage h3{font-size:19px}
+#dashboardPage .doc-card{margin-top:14px}
+button{border-radius:7px}
+@media(max-width:850px){
+ main{padding:14px}
+ .top-menu{position:relative;top:auto;left:auto;width:100%;height:auto;border:1px solid #632034;border-radius:12px;margin-bottom:14px}
+ .top-menu>button{display:block!important}
+ .top-menu .dropup-menu{display:none!important;position:absolute;top:calc(100% + 6px);left:0;right:0;width:100%;max-height:70vh;background:#160d11;border:1px solid #713044;border-radius:12px;padding:8px}
+ .top-menu .dropup-menu:not(.hidden){display:block!important}
+ .bloody-header{min-height:160px;padding:16px}
+ .brand-word{font-size:clamp(40px,10vw,64px)}
+ .brand-subline{font-size:13px}
+ .brand-motto{font-size:8px;letter-spacing:.1em}
+ .bloody-emblem{width:68px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){.brand-lockup{gap:8px}.bloody-emblem{width:54px}.brand-word{font-size:35px}.brand-subline{font-size:10px}.brand-motto{font-size:7px}.stats{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
