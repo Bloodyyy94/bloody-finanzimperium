@@ -173,24 +173,56 @@ main{width:auto;max-width:1220px;margin:0 auto;padding:22px 24px 40px}
 }
 @media(max-width:480px){.stats{grid-template-columns:1fr}}
 
+
+/* Header artwork is inline SVG; keep all other app sections untouched */
+.bloody-art-header{padding:0!important;min-height:0!important;height:auto;line-height:0;background:#090608;border-bottom:2px solid #94162d;box-shadow:0 12px 30px #000b;overflow:hidden}
+.bloody-header-art{display:block;width:100%;height:auto;max-height:258px;object-fit:cover}
+@media(max-width:700px){.bloody-header-art{min-height:118px;object-fit:cover;object-position:center}.bloody-art-header{min-height:118px}}
+
 </style>
 </head>
 <body>
-<header class="bloody-header">
-<div class="brand-lockup">
-<svg class="bloody-emblem" viewBox="0 0 120 120" role="img" aria-label="Totenkopf mit Krone und Rose">
-<defs><linearGradient id="skullMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0ed"/><stop offset=".48" stop-color="#b9a5a8"/><stop offset="1" stop-color="#57434a"/></linearGradient><linearGradient id="bloodRed" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5268"/><stop offset="1" stop-color="#760018"/></linearGradient></defs>
-<path d="M22 39 15 17l24 10 18-20 8 19 24-12-5 25" fill="url(#bloodRed)" stroke="#ff7181" stroke-width="2" stroke-linejoin="round"/>
-<path d="m18 39 84 0-5 10H23z" fill="#26070d" stroke="#b91b36" stroke-width="2"/>
-<path d="M27 58c0-23 15-37 33-37s33 14 33 37c0 13-6 22-14 28v13H41V86C32 80 27 71 27 58Z" fill="url(#skullMetal)" stroke="#f0d8db" stroke-width="2"/>
-<path d="M36 58c7-11 19-11 24 0-1 10-6 15-13 15-8 0-12-6-11-15Zm27 0c6-11 18-11 24 0 1 9-4 15-12 15-7 0-11-5-12-15Z" fill="#16090d" stroke="#5a3038" stroke-width="2"/>
-<path d="m51 78 9-10 9 10-9 13z" fill="#241016"/><path d="M45 94h30m-25 7h20" stroke="#241016" stroke-width="4" stroke-linecap="round"/>
-<path d="M87 85c12-12 25-2 18 10-5 8-19 10-25 2-5-7 0-15 7-16 7-1 11 7 6 11-4 3-8-1-6-4" fill="url(#bloodRed)" stroke="#ff7181" stroke-width="2"/>
-<path d="M82 100c-2 8-8 12-15 14" fill="none" stroke="#47804c" stroke-width="3" stroke-linecap="round"/>
-</svg>
-<div class="brand-copy"><div class="brand-word">BLOODY</div><div class="brand-subline">HAUSHALTSBUCH <span>2027</span></div><div class="brand-motto">DEIN GELD · DEIN ÜBERBLICK · DEINE REGELN</div></div>
-</div><span class="header-stamp">BLOODY EDITION · 2027</span>
-</header>
+<header class="bloody-header bloody-art-header">
+<svg class="bloody-header-art" viewBox="0 0 1648 258" role="img" aria-label="Bloody Haushaltsbuch 2027 – Gothic-Header mit gekröntem Totenkopf, roter Rose und Wolf vor Blutmond" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="bgBlood" x2="1" y2="1"><stop stop-color="#080709"/><stop offset=".48" stop-color="#25050d"/><stop offset="1" stop-color="#080608"/></linearGradient>
+ <radialGradient id="moon"><stop stop-color="#ff6470"/><stop offset=".55" stop-color="#a20c25"/><stop offset="1" stop-color="#3b0712"/></radialGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0e8"/><stop offset=".25" stop-color="#bca9a8"/><stop offset=".58" stop-color="#51434a"/><stop offset="1" stop-color="#e7d4d1"/></linearGradient>
+ <linearGradient id="ruby" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#ff6372"/><stop offset=".45" stop-color="#c20d30"/><stop offset="1" stop-color="#4c0616"/></linearGradient>
+ <linearGradient id="titleMetal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4ee"/><stop offset=".45" stop-color="#d7c3c4"/><stop offset="1" stop-color="#80646c"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="shadow"><feGaussianBlur stdDeviation="3"/></filter>
+ <pattern id="scratches" width="47" height="31" patternUnits="userSpaceOnUse"><path d="M2 28 15 3M30 31 39 10" stroke="#e8a4ad" stroke-opacity=".08" stroke-width="1"/></pattern>
+</defs>
+<rect width="1648" height="258" fill="url(#bgBlood)"/>
+<rect width="1648" height="258" fill="url(#scratches)" opacity=".55"/>
+<path d="M0 12H1648M0 245H1648" stroke="#8e1830" stroke-width="2" opacity=".8"/>
+<path d="M0 18H1648M0 239H1648" stroke="#d34a5c" stroke-width=".7" opacity=".35"/>
+<g fill="none" stroke="#a72a40" opacity=".55" stroke-width="1.5"><path d="M0 50Q65 15 132 48T260 46M0 207Q80 242 145 206T280 212M1648 45Q1570 10 1510 48T1385 43M1648 211Q1570 245 1515 208T1380 213"/><path d="M12 32q42 40 82 0q-40 48-82 0m0 194q42-40 82 0q-40-48-82 0M1636 32q-42 40-82 0q40 48 82 0m0 194q-42-40-82 0q40-48 82 0"/></g>
+<circle cx="1450" cy="127" r="104" fill="#9c0a23" opacity=".16" filter="url(#glow)"/><circle cx="1450" cy="127" r="82" fill="url(#moon)" opacity=".92"/>
+<path d="M1377 95q28-24 47-8t31-5q25 14 42-4M1391 150q29-17 48 2t43-1" fill="none" stroke="#4c0714" stroke-width="7" opacity=".55"/>
+<!-- crowned skull -->
+<g transform="translate(78 19)" stroke-linejoin="round">
+ <path d="M28 52 12 10l42 19L78 0l24 30 39-22-9 49" fill="url(#ruby)" stroke="#f08b94" stroke-width="3"/>
+ <path d="m18 48 120 0-9 18H28z" fill="#21070d" stroke="#bd4053" stroke-width="3"/>
+ <path d="M32 79c0-41 24-62 57-62s58 21 58 62c0 22-10 37-25 48v29H58v-29C42 115 32 100 32 79Z" fill="url(#steel)" stroke="#e9d8d6" stroke-width="3"/>
+ <path d="M43 76q21-24 42 0l-8 30q-23 13-34-8zm55 0q21-24 42 0l-1 22q-14 21-34 8z" fill="#10090d" stroke="#5c333b" stroke-width="3"/>
+ <path d="m86 107 13-17 13 17-13 22z" fill="#1b0c11"/><path d="M64 143h52m-42 9h32" stroke="#27151a" stroke-width="5" stroke-linecap="round"/>
+ <path d="M42 70q-9 25 4 43M137 70q9 25-4 43" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3"/>
+</g>
+<!-- rose -->
+<g transform="translate(225 151)" stroke="#4e0719" stroke-width="2"><path d="M25 67q-5-35 15-55m-14 33q-23-18-28-3 10 18 28 10m-3 1q24-18 31-4-10 18-31 12" fill="#31513b" stroke="#62835d"/><path d="M21 25C-7 12 0-12 20-6 28-25 53-11 45 4 67 11 52 39 33 34 21 47 1 36 21 25Z" fill="url(#ruby)"/><path d="M22 18q-8-16 7-20 15 5 5 18-5 7-12 2" fill="#5a0718" stroke="#ed7180"/></g>
+<!-- wolf silhouette -->
+<g transform="translate(1500 69)" fill="#10090d" stroke="#b53a4e" stroke-width="2.4" stroke-linejoin="round"><path d="M4 139q4-39 34-56l-7-48 32 24 24-39 10 42q35 7 47 35l23-8-12 29q-1 34-31 43H36Z"/><path d="m65 79 15 15-17 6m43-8 16-10-4 20" fill="none" stroke="#d7b8bc" stroke-width="3"/><path d="m30 35 20 24-15-8m68-29-2 31 14-14" fill="#281018"/></g>
+<g fill="none" stroke="#8f2035" stroke-width="2" opacity=".75"><path d="M345 35q35-25 70 0t70 0M345 223q35 25 70 0t70 0M1230 34q-35-25-70 0t-70 0M1230 223q-35 25-70 0t-70 0"/></g>
+<text x="824" y="119" text-anchor="middle" fill="#390711" font-family="Georgia,serif" font-size="91" font-weight="bold" letter-spacing="9" opacity=".9">BLOODY</text>
+<text x="820" y="113" text-anchor="middle" fill="url(#titleMetal)" stroke="#4e1723" stroke-width="1.2" paint-order="stroke" font-family="Georgia,serif" font-size="91" font-weight="bold" letter-spacing="9" filter="url(#shadow)">BLOODY</text>
+<text x="820" y="112" text-anchor="middle" fill="url(#titleMetal)" font-family="Georgia,serif" font-size="91" font-weight="bold" letter-spacing="9">BLOODY</text>
+<path d="M493 135H1150" stroke="#a52a40" stroke-width="1.5"/><path d="M550 141H1090" stroke="#5c1727" stroke-width="1"/>
+<text x="820" y="174" text-anchor="middle" fill="#e2cdd0" font-family="Georgia,serif" font-size="29" letter-spacing="8">HAUSHALTSBUCH <tspan fill="#ed344f">2027</tspan></text>
+<text x="820" y="204" text-anchor="middle" fill="#c78b96" font-family="Arial,sans-serif" font-size="12" font-weight="bold" letter-spacing="5">DEIN GELD · DEIN ÜBERBLICK · DEINE REGELN</text>
+<g fill="#e33a53" opacity=".85"><circle cx="430" cy="90" r="2"/><circle cx="1215" cy="90" r="2"/><circle cx="470" cy="184" r="2"/><circle cx="1170" cy="184" r="2"/></g>
+</svg></header>
 <main>
 <section class="panel" id="auth">
 <h2>🔐 Anmeldung</h2><p class="muted">Melde dich mit deinem bestehenden Konto an.</p>
