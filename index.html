@@ -67,6 +67,7 @@ td input{max-width:125px;width:100%}.right{text-align:right}.danger{color:#ff696
 <h3 id="invoiceFormTitle">Rechnung erfassen</h3>
 <input id="invoiceId" type="hidden">
 <div class="row"><input id="invoiceCreditor" placeholder="Rechnungssteller / Anbieter *"><input id="invoiceNumber" placeholder="Rechnungsnummer (optional)"></div>
+<div class="row" style="margin-top:8px"><input id="invoiceRecipientName" placeholder="Rechnungsempfänger (Name)"><input id="invoiceRecipientAddress" placeholder="Anschrift (Straße, PLZ, Ort)"></div>
 <div class="row" style="margin-top:8px"><input id="invoiceDescription" placeholder="Beschreibung (optional)"><input id="invoiceAmount" type="number" min="0.01" step=".01" placeholder="Betrag € *"></div>
 <div class="row" style="margin-top:8px"><label>Rechnungsdatum <input id="invoiceDate" type="date"></label><label>Fällig am * <input id="invoiceDue" type="date"></label><label>Beleg verknüpfen <select id="invoiceDocument"><option value="">Kein Beleg verknüpft</option></select></label></div>
 <div class="row" style="margin-top:8px"><input id="invoiceNotes" placeholder="Notizen (optional)"><button id="saveInvoice">Rechnung speichern</button><button class="secondary" id="cancelInvoiceEdit" type="button">Zurücksetzen</button></div>
@@ -194,7 +195,7 @@ function downloadInvoicePdf(inv){
  let y=73;doc.setFontSize(10);doc.setTextColor(110,110,110);doc.text('RECHNUNGSSTELLER',left,y);doc.text('RECHNUNGSNUMMER',112,y);
  y+=7;doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(30,30,30);
  doc.text(String(inv.creditor||'—'),left,y);doc.text(String(inv.invoice_number||'—'),112,y);
- y+=15;doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(110,110,110);
+ y+=13;doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(110,110,110);doc.text('RECHNUNGSEMPFÄNGER',left,y);y+=6;doc.setFontSize(10);doc.setTextColor(35,35,35);const recipientLines=[inv.recipient_name||'Nicht angegeben',...(inv.recipient_address?String(inv.recipient_address).split(/\\n|\\r?\\n/):[])];doc.text(doc.splitTextToSize(recipientLines.join('\\n'),170),left,y);y+=Math.max(12,recipientLines.length*5+5);doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(110,110,110);
  doc.text('BESCHREIBUNG',left,y);doc.text('RECHNUNGSDATUM',112,y);
  y+=7;doc.setTextColor(35,35,35);doc.setFontSize(11);doc.text(doc.splitTextToSize(String(inv.description||'—'),85),left,y);doc.text(fmtDate(inv.invoice_date),112,y);
  y+=17;doc.setTextColor(110,110,110);doc.setFontSize(10);doc.text('FÄLLIG AM',left,y);doc.text('ZAHLUNGSSTATUS',112,y);
@@ -207,7 +208,7 @@ function downloadInvoicePdf(inv){
  const safe=String(inv.creditor||'Rechnung').replace(/[^a-z0-9_-]+/gi,'_');doc.save('Rechnungsuebersicht_'+safe+'.pdf');
 }
 function resetInvoiceForm(){
- $('invoiceId').value='';$('invoiceCreditor').value='';$('invoiceNumber').value='';$('invoiceDescription').value='';$('invoiceAmount').value='';$('invoiceDate').value='';$('invoiceDue').value='';$('invoiceNotes').value='';$('invoiceDocument').value='';$('invoiceFormTitle').textContent='Rechnung erfassen';$('saveInvoice').textContent='Rechnung speichern';
+ $('invoiceId').value='';$('invoiceCreditor').value='';$('invoiceRecipientName').value='';$('invoiceRecipientAddress').value='';$('invoiceNumber').value='';$('invoiceDescription').value='';$('invoiceAmount').value='';$('invoiceDate').value='';$('invoiceDue').value='';$('invoiceNotes').value='';$('invoiceDocument').value='';$('invoiceFormTitle').textContent='Rechnung erfassen';$('saveInvoice').textContent='Rechnung speichern';
 }
 async function loadInvoices(){
  $('invoiceList').innerHTML='<p class="muted">Rechnungen werden geladen …</p>';
@@ -233,7 +234,7 @@ async function loadInvoices(){
   if(inv.notes){const note=document.createElement('p');note.textContent=inv.notes;card.appendChild(note);}
   if(inv.document_id){const linked=invoiceDocs.find(d=>d.id===inv.document_id);const p=document.createElement('p');p.className='muted';p.textContent=linked?'📎 Beleg: '+linked.file_name:'📎 Verknüpfter Beleg nicht gefunden';card.appendChild(p);}
   const actions=document.createElement('div');actions.className='doc-actions';
-  const edit=document.createElement('button');edit.className='secondary';edit.textContent='Bearbeiten';edit.onclick=()=>{ $('invoiceId').value=inv.id;$('invoiceCreditor').value=inv.creditor;$('invoiceNumber').value=inv.invoice_number||'';$('invoiceDescription').value=inv.description||'';$('invoiceAmount').value=inv.amount;$('invoiceDate').value=inv.invoice_date||'';$('invoiceDue').value=inv.due_date;$('invoiceNotes').value=inv.notes||'';$('invoiceDocument').value=inv.document_id||'';$('invoiceFormTitle').textContent='Rechnung bearbeiten';$('saveInvoice').textContent='Änderungen speichern';$('invoiceStatus').textContent='Rechnung zum Bearbeiten geladen.';window.scrollTo({top:0,behavior:'smooth'});};actions.appendChild(edit);
+  const edit=document.createElement('button');edit.className='secondary';edit.textContent='Bearbeiten';edit.onclick=()=>{ $('invoiceId').value=inv.id;$('invoiceCreditor').value=inv.creditor;$('invoiceRecipientName').value=inv.recipient_name||'';$('invoiceRecipientAddress').value=inv.recipient_address||'';$('invoiceNumber').value=inv.invoice_number||'';$('invoiceDescription').value=inv.description||'';$('invoiceAmount').value=inv.amount;$('invoiceDate').value=inv.invoice_date||'';$('invoiceDue').value=inv.due_date;$('invoiceNotes').value=inv.notes||'';$('invoiceDocument').value=inv.document_id||'';$('invoiceFormTitle').textContent='Rechnung bearbeiten';$('saveInvoice').textContent='Änderungen speichern';$('invoiceStatus').textContent='Rechnung zum Bearbeiten geladen.';window.scrollTo({top:0,behavior:'smooth'});};actions.appendChild(edit);
   const pdf=document.createElement('button');pdf.className='secondary';pdf.textContent='PDF herunterladen';pdf.onclick=()=>downloadInvoicePdf(inv);actions.appendChild(pdf);
   const toggle=document.createElement('button');toggle.textContent=inv.status==='offen'?'Als bezahlt markieren':'Wieder öffnen';toggle.onclick=async()=>{const next=inv.status==='offen'?'bezahlt':'offen';const {error:e}=await db.from('finance_invoices').update({status:next,paid_date:next==='bezahlt'?new Date().toISOString().slice(0,10):null,updated_at:new Date().toISOString()}).eq('id',inv.id).eq('user_id',user.id);if(e)alert('Änderung fehlgeschlagen: '+e.message);else await loadInvoices();};actions.appendChild(toggle);
   const del=document.createElement('button');del.className='secondary';del.textContent='Löschen';del.onclick=async()=>{if(!confirm('Diese Rechnung wirklich löschen?'))return;const {error:e}=await db.from('finance_invoices').delete().eq('id',inv.id).eq('user_id',user.id);if(e)alert(e.message);else await loadInvoices();};actions.appendChild(del);
@@ -243,7 +244,7 @@ async function loadInvoices(){
 $('saveInvoice').onclick=async()=>{
  const id=$('invoiceId').value,creditor=$('invoiceCreditor').value.trim(),amount=Number($('invoiceAmount').value),due=$('invoiceDue').value;
  if(!creditor||!(amount>0)||!due){$('invoiceStatus').textContent='Bitte Rechnungssteller, einen Betrag größer 0 und das Fälligkeitsdatum eintragen.';return;}
- const payload={user_id:user.id,creditor,invoice_number:$('invoiceNumber').value.trim()||null,description:$('invoiceDescription').value.trim()||null,amount,invoice_date:$('invoiceDate').value||null,due_date:due,document_id:$('invoiceDocument').value||null,notes:$('invoiceNotes').value.trim()||null,updated_at:new Date().toISOString()};
+ const payload={user_id:user.id,creditor,recipient_name:$('invoiceRecipientName').value.trim()||null,recipient_address:$('invoiceRecipientAddress').value.trim()||null,invoice_number:$('invoiceNumber').value.trim()||null,description:$('invoiceDescription').value.trim()||null,amount,invoice_date:$('invoiceDate').value||null,due_date:due,document_id:$('invoiceDocument').value||null,notes:$('invoiceNotes').value.trim()||null,updated_at:new Date().toISOString()};
  const btn=$('saveInvoice');btn.disabled=true;
  try{const q=id?db.from('finance_invoices').update(payload).eq('id',id).eq('user_id',user.id):db.from('finance_invoices').insert(payload);const {error:e}=await q;if(e)throw e;$('invoiceStatus').textContent=id?'Rechnung aktualisiert ✓':'Rechnung gespeichert ✓';resetInvoiceForm();await loadInvoices();}
  catch(e){$('invoiceStatus').textContent='Speichern fehlgeschlagen: '+e.message;}finally{btn.disabled=false;}
