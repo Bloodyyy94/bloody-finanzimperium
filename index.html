@@ -180,24 +180,24 @@ main{width:auto;max-width:1220px;margin:0 auto;padding:22px 24px 40px}
 
 
 /* Desktop-only header finish: mobile header remains unchanged */
-.bloody-art-header{padding:0!important;min-height:0!important;height:auto;line-height:0;background:#090608;border-bottom:2px solid #94162d;box-shadow:0 12px 30px #000b;overflow:hidden}
-.bloody-header-art{display:block;width:100%;height:auto;max-height:258px;object-fit:cover}
-.bloody-mobile-header-art{display:none;width:100%;height:auto}
+.bloody-art-header{display:block!important;visibility:visible!important;position:relative;padding:0!important;min-height:0!important;height:auto!important;line-height:0;background:#090608;border-bottom:2px solid #94162d;box-shadow:0 12px 30px #000b;overflow:hidden}
+.bloody-header-art{display:block!important;visibility:visible!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain}
+.bloody-mobile-header-art{display:none!important;width:100%!important;height:auto!important}
 @media(min-width:701px){
-  .bloody-art-header{background:radial-gradient(ellipse at 50% 45%,#300812 0%,#12070b 58%,#080608 100%);border-top:1px solid #5b1020;border-bottom:3px solid #a30d2b;box-shadow:0 14px 38px #000c,0 2px 18px #a20b2926}
-  .bloody-header-art{width:100%;height:auto;max-height:296px;object-fit:contain;filter:drop-shadow(0 0 7px #c30b2b35) contrast(1.04) saturate(1.12)}
+ .bloody-art-header{background:radial-gradient(ellipse at 50% 45%,#300812 0%,#12070b 58%,#080608 100%);border-top:1px solid #5b1020;border-bottom:3px solid #a30d2b;box-shadow:0 14px 38px #000c,0 2px 18px #a20b2926}
+ .bloody-header-art{display:block!important;width:100%!important;height:auto!important;max-height:none!important;filter:drop-shadow(0 0 7px #c30b2b35)}
 }
 @media(max-width:700px){
  .bloody-header-art{display:none!important}
- .bloody-mobile-header-art{display:block;width:100%;height:auto;min-height:0}
- .bloody-art-header{min-height:0;height:auto}
+ .bloody-mobile-header-art{display:block!important;visibility:visible!important;width:100%!important;height:auto!important}
+ .bloody-art-header{min-height:0!important;height:auto!important}
 }
 
 </style>
 </head>
 <body>
 <header class="bloody-header bloody-art-header">
-<svg class="bloody-header-art" viewBox="0 0 1648 258" role="img" aria-label="Bloody Haushaltsbuch 2027 – Gothic-Header mit gekröntem Totenkopf, roter Rose und Wolf vor Blutmond" xmlns="http://www.w3.org/2000/svg">
+<svg class="bloody-header-art" width="1648" height="258" viewBox="0 0 1648 258" role="img" aria-label="Bloody Haushaltsbuch 2027 – Gothic-Header mit gekröntem Totenkopf, roter Rose und Wolf vor Blutmond" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <linearGradient id="bgBlood" x2="1" y2="1"><stop stop-color="#080709"/><stop offset=".48" stop-color="#25050d"/><stop offset="1" stop-color="#080608"/></linearGradient>
  <radialGradient id="moon"><stop stop-color="#ff6470"/><stop offset=".55" stop-color="#a20c25"/><stop offset="1" stop-color="#3b0712"/></radialGradient>
@@ -237,7 +237,7 @@ main{width:auto;max-width:1220px;margin:0 auto;padding:22px 24px 40px}
 <text x="820" y="204" text-anchor="middle" fill="#c78b96" font-family="Arial,sans-serif" font-size="12" font-weight="bold" letter-spacing="5">DEIN GELD · DEIN ÜBERBLICK · DEINE REGELN</text>
 <g fill="#e33a53" opacity=".85"><circle cx="430" cy="90" r="2"/><circle cx="1215" cy="90" r="2"/><circle cx="470" cy="184" r="2"/><circle cx="1170" cy="184" r="2"/></g>
 </svg>
-<svg class="bloody-mobile-header-art" viewBox="0 0 390 176" role="img" aria-label="Bloody Haushaltsbuch 2027 – mobile Gothic-Kopfzeile" xmlns="http://www.w3.org/2000/svg">
+<svg class="bloody-mobile-header-art" width="390" height="176" viewBox="0 0 390 176" role="img" aria-label="Bloody Haushaltsbuch 2027 – mobile Gothic-Kopfzeile" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <linearGradient id="mbg" x2="1" y2="1"><stop stop-color="#080608"/><stop offset=".5" stop-color="#260710"/><stop offset="1" stop-color="#080608"/></linearGradient>
  <linearGradient id="msteel" x2="0" y2="1"><stop stop-color="#fff0e8"/><stop offset=".5" stop-color="#bca9a8"/><stop offset="1" stop-color="#51434a"/></linearGradient>
