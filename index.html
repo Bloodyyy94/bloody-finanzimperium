@@ -148,6 +148,31 @@ button{border-radius:7px}
 }
 @media(max-width:480px){.brand-lockup{gap:8px}.bloody-emblem{width:54px}.brand-word{font-size:35px}.brand-subline{font-size:10px}.brand-motto{font-size:7px}.stats{grid-template-columns:1fr}}
 
+
+/* FIX: navigation is a real toggle dropdown again; restore balanced page width */
+main{width:auto;max-width:1220px;margin:0 auto;padding:22px 24px 40px}
+.top-menu{position:relative;z-index:60;top:auto;left:auto;width:auto;height:auto;margin:0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+.top-menu>button{display:inline-block!important}
+.top-menu .dropup-menu{display:block;position:absolute;top:calc(100% + 9px);bottom:auto;left:auto;right:0;width:min(310px,calc(100vw - 32px));height:auto;max-height:min(72vh,680px);overflow:auto;margin:0;padding:9px;background:linear-gradient(145deg,#241116,#100a0d);border:1px solid #783044;border-radius:12px;box-shadow:0 16px 42px #000d}
+.top-menu .dropup-menu.hidden{display:none!important}
+.top-menu .dropup-menu:not(.hidden){display:block!important}
+.top-menu .dropup-menu button{display:block;width:100%;min-height:40px;margin:3px 0;padding:9px 12px;text-align:left;border:1px solid #45232d;border-radius:7px;background:linear-gradient(100deg,#211217,#110c0e);font-size:14px}
+.top-menu .dropup-menu .nav-months button{text-align:center;min-height:34px;padding:6px}
+.top-menu .dropup-menu .menu-title{padding:9px 8px 5px;color:#c47a88}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+#dashboardPage{min-width:0;overflow:hidden}
+#dashboardPage .stats>*{min-width:0}
+#dashboardPage .stat strong{overflow-wrap:anywhere}
+@media(max-width:850px){
+ main{width:auto;max-width:100%;padding:14px}
+ .top-menu{position:relative;top:auto;left:auto;width:auto;height:auto;margin:0;padding:0;background:transparent;border:0;box-shadow:none}
+ .top-menu>button{display:inline-block!important}
+ .top-menu .dropup-menu{position:absolute;top:calc(100% + 8px);left:auto;right:0;width:min(310px,calc(100vw - 28px));height:auto;max-height:70vh;background:linear-gradient(145deg,#241116,#100a0d);border:1px solid #783044;border-radius:12px;padding:9px}
+ .top-menu .dropup-menu.hidden{display:none!important}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){.stats{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
