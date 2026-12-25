@@ -182,11 +182,16 @@ main{width:auto;max-width:1220px;margin:0 auto;padding:22px 24px 40px}
 /* Desktop-only header finish: mobile header remains unchanged */
 .bloody-art-header{padding:0!important;min-height:0!important;height:auto;line-height:0;background:#090608;border-bottom:2px solid #94162d;box-shadow:0 12px 30px #000b;overflow:hidden}
 .bloody-header-art{display:block;width:100%;height:auto;max-height:258px;object-fit:cover}
+.bloody-mobile-header-art{display:none;width:100%;height:auto}
 @media(min-width:701px){
   .bloody-art-header{background:radial-gradient(ellipse at 50% 45%,#300812 0%,#12070b 58%,#080608 100%);border-top:1px solid #5b1020;border-bottom:3px solid #a30d2b;box-shadow:0 14px 38px #000c,0 2px 18px #a20b2926}
   .bloody-header-art{width:100%;height:auto;max-height:296px;object-fit:contain;filter:drop-shadow(0 0 7px #c30b2b35) contrast(1.04) saturate(1.12)}
 }
-@media(max-width:700px){.bloody-header-art{min-height:118px;object-fit:cover;object-position:center}.bloody-art-header{min-height:118px}}
+@media(max-width:700px){
+ .bloody-header-art{display:none!important}
+ .bloody-mobile-header-art{display:block;width:100%;height:auto;min-height:0}
+ .bloody-art-header{min-height:0;height:auto}
+}
 
 </style>
 </head>
@@ -231,6 +236,32 @@ main{width:auto;max-width:1220px;margin:0 auto;padding:22px 24px 40px}
 <text x="820" y="174" text-anchor="middle" fill="#e2cdd0" font-family="Georgia,serif" font-size="29" letter-spacing="8">HAUSHALTSBUCH <tspan fill="#ed344f">2027</tspan></text>
 <text x="820" y="204" text-anchor="middle" fill="#c78b96" font-family="Arial,sans-serif" font-size="12" font-weight="bold" letter-spacing="5">DEIN GELD · DEIN ÜBERBLICK · DEINE REGELN</text>
 <g fill="#e33a53" opacity=".85"><circle cx="430" cy="90" r="2"/><circle cx="1215" cy="90" r="2"/><circle cx="470" cy="184" r="2"/><circle cx="1170" cy="184" r="2"/></g>
+</svg>
+<svg class="bloody-mobile-header-art" viewBox="0 0 390 176" role="img" aria-label="Bloody Haushaltsbuch 2027 – mobile Gothic-Kopfzeile" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="mbg" x2="1" y2="1"><stop stop-color="#080608"/><stop offset=".5" stop-color="#260710"/><stop offset="1" stop-color="#080608"/></linearGradient>
+ <linearGradient id="msteel" x2="0" y2="1"><stop stop-color="#fff0e8"/><stop offset=".5" stop-color="#bca9a8"/><stop offset="1" stop-color="#51434a"/></linearGradient>
+ <linearGradient id="mruby" x2=".8" y2="1"><stop stop-color="#ff6372"/><stop offset=".5" stop-color="#c20d30"/><stop offset="1" stop-color="#4c0616"/></linearGradient>
+</defs>
+<rect width="390" height="176" fill="url(#mbg)"/><rect x="4" y="4" width="382" height="168" rx="7" fill="none" stroke="#9b1835" stroke-width="1.5"/>
+<g transform="translate(15 95) scale(.43)" stroke-linejoin="round">
+ <path d="M28 52 12 10l42 19L78 0l24 30 39-22-9 49" fill="url(#mruby)" stroke="#f08b94" stroke-width="4"/>
+ <path d="M32 79c0-41 24-62 57-62s58 21 58 62c0 22-10 37-25 48v29H58v-29C42 115 32 100 32 79Z" fill="url(#msteel)" stroke="#e9d8d6" stroke-width="4"/>
+ <path d="M43 76q21-24 42 0l-8 30q-23 13-34-8zm55 0q21-24 42 0l-1 22q-14 21-34 8z" fill="#10090d" stroke="#5c333b" stroke-width="4"/>
+ <path d="m86 107 13-17 13 17-13 22z" fill="#1b0c11"/><path d="M64 143h52m-42 9h32" stroke="#27151a" stroke-width="6" stroke-linecap="round"/>
+</g>
+<g transform="translate(323 100) scale(.36)" fill="#10090d" stroke="#b53a4e" stroke-width="5" stroke-linejoin="round">
+ <path d="M4 139q4-39 34-56l-7-48 32 24 24-39 10 42q35 7 47 35l23-8-12 29q-1 34-31 43H36Z"/>
+ <path d="m65 79 15 15-17 6m43-8 16-10-4 20" fill="none" stroke="#d7b8bc" stroke-width="6"/>
+</g>
+<g transform="translate(50 143) scale(.45)" stroke="#4e0719" stroke-width="3"><path d="M25 67q-5-35 15-55m-14 33q-23-18-28-3 10 18 28 10m-3 1q24-18 31-4-10 18-31 12" fill="#31513b" stroke="#62835d"/><path d="M21 25C-7 12 0-12 20-6 28-25 53-11 45 4 67 11 52 39 33 34 21 47 1 36 21 25Z" fill="url(#mruby)"/></g>
+<g text-anchor="middle" font-family="Georgia,serif">
+ <text x="195" y="55" font-size="40" font-weight="bold" letter-spacing="3" fill="#e8dadd" stroke="#4e1723" stroke-width=".7" paint-order="stroke">BLOODY</text>
+ <path d="M105 67H285" stroke="#a52a40" stroke-width="1.5"/>
+ <text x="195" y="94" font-size="16" letter-spacing="2.2" fill="#e2cdd0">HAUSHALTSBUCH</text>
+ <text x="195" y="121" font-size="23" letter-spacing="4" fill="#ed344f">2027</text>
+ <text x="195" y="145" font-family="Arial,sans-serif" font-size="6.8" letter-spacing="1.15" fill="#d9bfc5">DEIN GELD · DEIN ÜBERBLICK · DEINE REGELN</text>
+</g>
 </svg></header>
 <main>
 <section class="panel" id="auth">
