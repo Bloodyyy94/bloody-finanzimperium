@@ -27,7 +27,7 @@ td input{max-width:125px;width:100%}.right{text-align:right}.danger{color:#ff696
 <main>
 <section class="panel" id="auth">
 <h2>🔐 Anmeldung</h2><p class="muted">Melde dich mit deinem bestehenden Konto an.</p>
-<div class="row"><input id="email" type="email" placeholder="E-Mail"><input id="password" type="password" placeholder="Passwort"><button id="login">Anmelden</button><button class="secondary" id="register">Registrieren</button></div><p id="authmsg" class="muted"></p>
+<div class="row"><input id="email" type="email" placeholder="E-Mail"><input id="password" type="password" placeholder="Passwort"><button id="login">Anmelden</button><button class="secondary" id="register">Registrieren</button></div><p><button class="secondary" id="forgot">Passwort vergessen?</button></p><div id="resetbox" class="hidden"><p class="muted">Neues Passwort festlegen:</p><div class="row"><input id="newpassword" type="password" placeholder="Neues Passwort"><button id="setpassword">Passwort speichern</button></div></div><p id="authmsg" class="muted"></p>
 </section>
 <div id="app" class="hidden">
 <section class="panel"><div class="row" style="justify-content:space-between"><div><h2>Finanzübersicht</h2><span class="muted" id="welcome"></span></div><button class="secondary" id="logout">Abmelden</button></div>
@@ -59,6 +59,9 @@ async function load(){const {data:r,error}=await db.from('user_finance_plans').s
 async function save(){const {error}=await db.from('user_finance_plans').upsert({user_id:user.id,data,updated_at:new Date().toISOString()});if(error)throw error;$('status').textContent='Gespeichert ✓';}
 $('login').onclick=async()=>{const {data:r,error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});$('authmsg').textContent=error?.message||'Angemeldet';if(!error){user=r.user;try{await load();}catch(e){$('authmsg').textContent=e.message;}}};
 $('register').onclick=async()=>{const {error}=await db.auth.signUp({email:$('email').value,password:$('password').value});$('authmsg').textContent=error?.message||'Registrierung gestartet – bitte E-Mail bestätigen.';};
+$('forgot').onclick=async()=>{const email=$('email').value.trim();if(!email){$('authmsg').textContent='Bitte zuerst deine E-Mail-Adresse eintragen.';return;}const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});$('authmsg').textContent=error?'Fehler: '+error.message:'Wenn ein Konto zu dieser Adresse besteht, erhältst du eine E-Mail zum Zurücksetzen des Passworts. Bitte auch den Spam-Ordner prüfen.';};
+$('setpassword').onclick=async()=>{const password=$('newpassword').value;if(password.length<8){$('authmsg').textContent='Das neue Passwort muss mindestens 8 Zeichen haben.';return;}const {error}=await db.auth.updateUser({password});$('authmsg').textContent=error?'Fehler: '+error.message:'Passwort geändert. Du kannst dich jetzt anmelden.';if(!error){$('resetbox').classList.add('hidden');$('password').value='';}};
+db.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){$('resetbox').classList.remove('hidden');$('authmsg').textContent='E-Mail bestätigt. Vergib jetzt dein neues Passwort.';}});
 $('logout').onclick=async()=>{await db.auth.signOut();location.reload();};
 $('month').onchange=()=>{monthIndex=+$('month').value;render();};
 $('addcat').onclick=()=>{const name=prompt('Name der neuen Kategorie?');if(name){const type=prompt('Art: Ausgabe, Einnahme, Sparen oder Rücklage','Ausgabe')||'Ausgabe';data.months[monthIndex].items.push({type,name,plan:0,actual:0});render();}};
