@@ -179,90 +179,17 @@ main{width:auto;max-width:1220px;margin:0 auto;padding:22px 24px 40px}
 @media(max-width:480px){.stats{grid-template-columns:1fr}}
 
 
-/* Desktop-only header finish: mobile header remains unchanged */
-.bloody-art-header{display:block!important;visibility:visible!important;position:relative;padding:0!important;min-height:0!important;height:auto!important;line-height:0;background:#090608;border-bottom:2px solid #94162d;box-shadow:0 12px 30px #000b;overflow:hidden}
-.bloody-header-art{display:block!important;visibility:visible!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain}
-.bloody-mobile-header-art{display:none!important;width:100%!important;height:auto!important}
-@media(min-width:701px){
- .bloody-art-header{background:radial-gradient(ellipse at 50% 45%,#300812 0%,#12070b 58%,#080608 100%);border-top:1px solid #5b1020;border-bottom:3px solid #a30d2b;box-shadow:0 14px 38px #000c,0 2px 18px #a20b2926}
- .bloody-header-art{display:block!important;width:100%!important;height:auto!important;max-height:none!important;filter:drop-shadow(0 0 7px #c30b2b35)}
-}
-@media(max-width:700px){
- .bloody-header-art{display:none!important}
- .bloody-mobile-header-art{display:block!important;visibility:visible!important;width:100%!important;height:auto!important}
- .bloody-art-header{min-height:0!important;height:auto!important}
-}
-
+/* Original user-approved SVG header, assembled from small source parts */
+.bloody-art-header{display:block!important;visibility:visible!important;position:relative;padding:0!important;margin:0!important;min-height:0!important;height:auto!important;line-height:0!important;overflow:hidden;background:#090608;border-bottom:2px solid #94162d;box-shadow:0 12px 30px #000b}
+.bloody-header-image{display:block!important;visibility:visible!important;width:100%!important;height:auto!important;max-width:none!important;max-height:none!important;object-fit:contain;object-position:center}
+@media(min-width:701px){.bloody-art-header{border-top:1px solid #5b1020;border-bottom:3px solid #a30d2b;box-shadow:0 14px 38px #000c,0 2px 18px #a20b2926}}
+@media(max-width:700px){.bloody-art-header{min-height:0!important;height:auto!important}.bloody-header-image{width:100%!important;height:auto!important;object-fit:contain}}
 </style>
 </head>
 <body>
 <header class="bloody-header bloody-art-header">
-<svg class="bloody-header-art" width="1648" height="258" viewBox="0 0 1648 258" role="img" aria-label="Bloody Haushaltsbuch 2027 – Gothic-Header mit gekröntem Totenkopf, roter Rose und Wolf vor Blutmond" xmlns="http://www.w3.org/2000/svg">
-<defs>
- <linearGradient id="bgBlood" x2="1" y2="1"><stop stop-color="#080709"/><stop offset=".48" stop-color="#25050d"/><stop offset="1" stop-color="#080608"/></linearGradient>
- <radialGradient id="moon"><stop stop-color="#ff6470"/><stop offset=".55" stop-color="#a20c25"/><stop offset="1" stop-color="#3b0712"/></radialGradient>
- <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0e8"/><stop offset=".25" stop-color="#bca9a8"/><stop offset=".58" stop-color="#51434a"/><stop offset="1" stop-color="#e7d4d1"/></linearGradient>
- <linearGradient id="ruby" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#ff6372"/><stop offset=".45" stop-color="#c20d30"/><stop offset="1" stop-color="#4c0616"/></linearGradient>
- <linearGradient id="titleMetal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4ee"/><stop offset=".45" stop-color="#d7c3c4"/><stop offset="1" stop-color="#80646c"/></linearGradient>
- <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
- <filter id="shadow"><feGaussianBlur stdDeviation="3"/></filter>
- <pattern id="scratches" width="47" height="31" patternUnits="userSpaceOnUse"><path d="M2 28 15 3M30 31 39 10" stroke="#e8a4ad" stroke-opacity=".08" stroke-width="1"/></pattern>
-</defs>
-<rect width="1648" height="258" fill="url(#bgBlood)"/>
-<rect width="1648" height="258" fill="url(#scratches)" opacity=".55"/>
-<path d="M0 12H1648M0 245H1648" stroke="#8e1830" stroke-width="2" opacity=".8"/>
-<path d="M0 18H1648M0 239H1648" stroke="#d34a5c" stroke-width=".7" opacity=".35"/>
-<g fill="none" stroke="#a72a40" opacity=".55" stroke-width="1.5"><path d="M0 50Q65 15 132 48T260 46M0 207Q80 242 145 206T280 212M1648 45Q1570 10 1510 48T1385 43M1648 211Q1570 245 1515 208T1380 213"/><path d="M12 32q42 40 82 0q-40 48-82 0m0 194q42-40 82 0q-40-48-82 0M1636 32q-42 40-82 0q40 48 82 0m0 194q-42-40-82 0q40-48 82 0"/></g>
-<circle cx="1450" cy="127" r="104" fill="#9c0a23" opacity=".16" filter="url(#glow)"/><circle cx="1450" cy="127" r="82" fill="url(#moon)" opacity=".92"/>
-<path d="M1377 95q28-24 47-8t31-5q25 14 42-4M1391 150q29-17 48 2t43-1" fill="none" stroke="#4c0714" stroke-width="7" opacity=".55"/>
-<!-- crowned skull -->
-<g transform="translate(78 19)" stroke-linejoin="round">
- <path d="M28 52 12 10l42 19L78 0l24 30 39-22-9 49" fill="url(#ruby)" stroke="#f08b94" stroke-width="3"/>
- <path d="m18 48 120 0-9 18H28z" fill="#21070d" stroke="#bd4053" stroke-width="3"/>
- <path d="M32 79c0-41 24-62 57-62s58 21 58 62c0 22-10 37-25 48v29H58v-29C42 115 32 100 32 79Z" fill="url(#steel)" stroke="#e9d8d6" stroke-width="3"/>
- <path d="M43 76q21-24 42 0l-8 30q-23 13-34-8zm55 0q21-24 42 0l-1 22q-14 21-34 8z" fill="#10090d" stroke="#5c333b" stroke-width="3"/>
- <path d="m86 107 13-17 13 17-13 22z" fill="#1b0c11"/><path d="M64 143h52m-42 9h32" stroke="#27151a" stroke-width="5" stroke-linecap="round"/>
- <path d="M42 70q-9 25 4 43M137 70q9 25-4 43" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3"/>
-</g>
-<!-- rose -->
-<g transform="translate(225 151)" stroke="#4e0719" stroke-width="2"><path d="M25 67q-5-35 15-55m-14 33q-23-18-28-3 10 18 28 10m-3 1q24-18 31-4-10 18-31 12" fill="#31513b" stroke="#62835d"/><path d="M21 25C-7 12 0-12 20-6 28-25 53-11 45 4 67 11 52 39 33 34 21 47 1 36 21 25Z" fill="url(#ruby)"/><path d="M22 18q-8-16 7-20 15 5 5 18-5 7-12 2" fill="#5a0718" stroke="#ed7180"/></g>
-<!-- wolf silhouette -->
-<g transform="translate(1500 69)" fill="#10090d" stroke="#b53a4e" stroke-width="2.4" stroke-linejoin="round"><path d="M4 139q4-39 34-56l-7-48 32 24 24-39 10 42q35 7 47 35l23-8-12 29q-1 34-31 43H36Z"/><path d="m65 79 15 15-17 6m43-8 16-10-4 20" fill="none" stroke="#d7b8bc" stroke-width="3"/><path d="m30 35 20 24-15-8m68-29-2 31 14-14" fill="#281018"/></g>
-<g fill="none" stroke="#8f2035" stroke-width="2" opacity=".75"><path d="M345 35q35-25 70 0t70 0M345 223q35 25 70 0t70 0M1230 34q-35-25-70 0t-70 0M1230 223q-35 25-70 0t-70 0"/></g>
-<text x="824" y="119" text-anchor="middle" fill="#390711" font-family="Georgia,serif" font-size="91" font-weight="bold" letter-spacing="9" opacity=".9">BLOODY</text>
-<text x="820" y="113" text-anchor="middle" fill="url(#titleMetal)" stroke="#4e1723" stroke-width="1.2" paint-order="stroke" font-family="Georgia,serif" font-size="91" font-weight="bold" letter-spacing="9" filter="url(#shadow)">BLOODY</text>
-<text x="820" y="112" text-anchor="middle" fill="url(#titleMetal)" font-family="Georgia,serif" font-size="91" font-weight="bold" letter-spacing="9">BLOODY</text>
-<path d="M493 135H1150" stroke="#a52a40" stroke-width="1.5"/><path d="M550 141H1090" stroke="#5c1727" stroke-width="1"/>
-<text x="820" y="174" text-anchor="middle" fill="#e2cdd0" font-family="Georgia,serif" font-size="29" letter-spacing="8">HAUSHALTSBUCH <tspan fill="#ed344f">2027</tspan></text>
-<text x="820" y="204" text-anchor="middle" fill="#c78b96" font-family="Arial,sans-serif" font-size="12" font-weight="bold" letter-spacing="5">DEIN GELD · DEIN ÜBERBLICK · DEINE REGELN</text>
-<g fill="#e33a53" opacity=".85"><circle cx="430" cy="90" r="2"/><circle cx="1215" cy="90" r="2"/><circle cx="470" cy="184" r="2"/><circle cx="1170" cy="184" r="2"/></g>
-</svg>
-<svg class="bloody-mobile-header-art" width="390" height="176" viewBox="0 0 390 176" role="img" aria-label="Bloody Haushaltsbuch 2027 – mobile Gothic-Kopfzeile" xmlns="http://www.w3.org/2000/svg">
-<defs>
- <linearGradient id="mbg" x2="1" y2="1"><stop stop-color="#080608"/><stop offset=".5" stop-color="#260710"/><stop offset="1" stop-color="#080608"/></linearGradient>
- <linearGradient id="msteel" x2="0" y2="1"><stop stop-color="#fff0e8"/><stop offset=".5" stop-color="#bca9a8"/><stop offset="1" stop-color="#51434a"/></linearGradient>
- <linearGradient id="mruby" x2=".8" y2="1"><stop stop-color="#ff6372"/><stop offset=".5" stop-color="#c20d30"/><stop offset="1" stop-color="#4c0616"/></linearGradient>
-</defs>
-<rect width="390" height="176" fill="url(#mbg)"/><rect x="4" y="4" width="382" height="168" rx="7" fill="none" stroke="#9b1835" stroke-width="1.5"/>
-<g transform="translate(15 95) scale(.43)" stroke-linejoin="round">
- <path d="M28 52 12 10l42 19L78 0l24 30 39-22-9 49" fill="url(#mruby)" stroke="#f08b94" stroke-width="4"/>
- <path d="M32 79c0-41 24-62 57-62s58 21 58 62c0 22-10 37-25 48v29H58v-29C42 115 32 100 32 79Z" fill="url(#msteel)" stroke="#e9d8d6" stroke-width="4"/>
- <path d="M43 76q21-24 42 0l-8 30q-23 13-34-8zm55 0q21-24 42 0l-1 22q-14 21-34 8z" fill="#10090d" stroke="#5c333b" stroke-width="4"/>
- <path d="m86 107 13-17 13 17-13 22z" fill="#1b0c11"/><path d="M64 143h52m-42 9h32" stroke="#27151a" stroke-width="6" stroke-linecap="round"/>
-</g>
-<g transform="translate(323 100) scale(.36)" fill="#10090d" stroke="#b53a4e" stroke-width="5" stroke-linejoin="round">
- <path d="M4 139q4-39 34-56l-7-48 32 24 24-39 10 42q35 7 47 35l23-8-12 29q-1 34-31 43H36Z"/>
- <path d="m65 79 15 15-17 6m43-8 16-10-4 20" fill="none" stroke="#d7b8bc" stroke-width="6"/>
-</g>
-<g transform="translate(50 143) scale(.45)" stroke="#4e0719" stroke-width="3"><path d="M25 67q-5-35 15-55m-14 33q-23-18-28-3 10 18 28 10m-3 1q24-18 31-4-10 18-31 12" fill="#31513b" stroke="#62835d"/><path d="M21 25C-7 12 0-12 20-6 28-25 53-11 45 4 67 11 52 39 33 34 21 47 1 36 21 25Z" fill="url(#mruby)"/></g>
-<g text-anchor="middle" font-family="Georgia,serif">
- <text x="195" y="55" font-size="40" font-weight="bold" letter-spacing="3" fill="#e8dadd" stroke="#4e1723" stroke-width=".7" paint-order="stroke">BLOODY</text>
- <path d="M105 67H285" stroke="#a52a40" stroke-width="1.5"/>
- <text x="195" y="94" font-size="16" letter-spacing="2.2" fill="#e2cdd0">HAUSHALTSBUCH</text>
- <text x="195" y="121" font-size="23" letter-spacing="4" fill="#ed344f">2027</text>
- <text x="195" y="145" font-family="Arial,sans-serif" font-size="6.8" letter-spacing="1.15" fill="#d9bfc5">DEIN GELD · DEIN ÜBERBLICK · DEINE REGELN</text>
-</g>
-</svg></header>
+<img id="bloodyHeaderImage" class="bloody-header-image" alt="Bloody Haushaltsbuch 2027 – Originalheader mit Totenkopf, Rose, BLOODY-Schriftzug und Wolf" />
+</header>
 <main>
 <section class="panel" id="auth">
 <h2>🔐 Anmeldung</h2><p class="muted">Melde dich mit deinem bestehenden Konto an.</p>
@@ -754,4 +681,13 @@ $('saveGrocery').onclick=async()=>{
 
 db.auth.getSession().then(async({data:r})=>{if(r.session&&!recoveryMode){user=r.session.user;try{await load();}catch(e){$('authmsg').textContent=e.message;}}else if(recoveryMode){$('auth').classList.remove('hidden');$('app').classList.add('hidden');$('resetbox').classList.remove('hidden');}});
 </script>
-</body></html>
+<script>
+(function(){
+ const image=document.getElementById('bloodyHeaderImage');
+ if(!image)return;
+ const files=Array.from({length:19},(_,i)=>'./assets/bloody-header-'+String(i+1).padStart(2,'0')+'.txt');
+ Promise.all(files.map(url=>fetch(url,{cache:'force-cache'}).then(response=>{if(!response.ok)throw new Error('Headerteil nicht geladen: '+url);return response.text();})))
+ .then(parts=>{const svg=parts.join('');const blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});image.src=URL.createObjectURL(blob);})
+ .catch(error=>{console.error('Bloody Header konnte nicht geladen werden:',error);image.alt='Bloody Header konnte nicht geladen werden';});
+})();
+</script></body></html>
