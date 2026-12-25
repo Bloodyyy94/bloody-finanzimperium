@@ -98,6 +98,7 @@ td input{max-width:125px;width:100%}.right{text-align:right}.danger{color:#ff696
 </div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
 <script>if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";</script>
@@ -180,6 +181,31 @@ $('uploadDoc').onclick=async()=>{
 };
 
 let invoiceDocs=[];
+function downloadInvoicePdf(inv){
+ if(!window.jspdf?.jsPDF){$('invoiceStatus').textContent='PDF-Modul konnte nicht geladen werden. Bitte Seite neu laden.';return;}
+ const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),left=18,right=192;
+ const fmtDate=v=>v?new Date(v+'T00:00:00').toLocaleDateString('de-DE'):'—';
+ const money=v=>Number(v||0).toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+ doc.setFillColor(16,16,16);doc.rect(0,0,210,39,'F');
+ doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(19);doc.text('BLOODY FINANZIMPERIUM',left,19);
+ doc.setFontSize(10);doc.setTextColor(224,32,32);doc.text('RECHNUNGSÜBERSICHT',left,29);
+ doc.setTextColor(35,35,35);doc.setFontSize(17);doc.text('Erfasste Rechnung',left,55);
+ doc.setDrawColor(224,32,32);doc.setLineWidth(1);doc.line(left,60,right,60);
+ let y=73;doc.setFontSize(10);doc.setTextColor(110,110,110);doc.text('RECHNUNGSSTELLER',left,y);doc.text('RECHNUNGSNUMMER',112,y);
+ y+=7;doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(30,30,30);
+ doc.text(String(inv.creditor||'—'),left,y);doc.text(String(inv.invoice_number||'—'),112,y);
+ y+=15;doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(110,110,110);
+ doc.text('BESCHREIBUNG',left,y);doc.text('RECHNUNGSDATUM',112,y);
+ y+=7;doc.setTextColor(35,35,35);doc.setFontSize(11);doc.text(doc.splitTextToSize(String(inv.description||'—'),85),left,y);doc.text(fmtDate(inv.invoice_date),112,y);
+ y+=17;doc.setTextColor(110,110,110);doc.setFontSize(10);doc.text('FÄLLIG AM',left,y);doc.text('ZAHLUNGSSTATUS',112,y);
+ y+=7;doc.setFont('helvetica','bold');doc.setTextColor(35,35,35);doc.text(fmtDate(inv.due_date),left,y);doc.text(inv.status==='bezahlt'?'Bezahlt':'Offen',112,y);
+ if(inv.paid_date){y+=7;doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text('Bezahlt am: '+fmtDate(inv.paid_date),112,y);}
+ y+=20;doc.setFillColor(247,247,247);doc.roundedRect(left,y,174,25,2,2,'F');doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(80,80,80);doc.text('ERFASSTER RECHNUNGSBETRAG',left+6,y+10);doc.setFontSize(17);doc.setTextColor(180,20,20);doc.text(money(inv.amount),right-6,y+18,{align:'right'});
+ y+=39;if(inv.notes){doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(70,70,70);doc.text('Notizen',left,y);doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(45,45,45);doc.text(doc.splitTextToSize(String(inv.notes),170),left,y+7);}
+ doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(130,130,130);doc.text('Interne Übersicht aus Bloody Finanzimperium – kein Originalbeleg und keine neu ausgestellte Rechnung.',left,282);
+ doc.text('Erstellt am '+new Date().toLocaleDateString('de-DE'),left,288);
+ const safe=String(inv.creditor||'Rechnung').replace(/[^a-z0-9_-]+/gi,'_');doc.save('Rechnungsuebersicht_'+safe+'.pdf');
+}
 function resetInvoiceForm(){
  $('invoiceId').value='';$('invoiceCreditor').value='';$('invoiceNumber').value='';$('invoiceDescription').value='';$('invoiceAmount').value='';$('invoiceDate').value='';$('invoiceDue').value='';$('invoiceNotes').value='';$('invoiceDocument').value='';$('invoiceFormTitle').textContent='Rechnung erfassen';$('saveInvoice').textContent='Rechnung speichern';
 }
@@ -208,6 +234,7 @@ async function loadInvoices(){
   if(inv.document_id){const linked=invoiceDocs.find(d=>d.id===inv.document_id);const p=document.createElement('p');p.className='muted';p.textContent=linked?'📎 Beleg: '+linked.file_name:'📎 Verknüpfter Beleg nicht gefunden';card.appendChild(p);}
   const actions=document.createElement('div');actions.className='doc-actions';
   const edit=document.createElement('button');edit.className='secondary';edit.textContent='Bearbeiten';edit.onclick=()=>{ $('invoiceId').value=inv.id;$('invoiceCreditor').value=inv.creditor;$('invoiceNumber').value=inv.invoice_number||'';$('invoiceDescription').value=inv.description||'';$('invoiceAmount').value=inv.amount;$('invoiceDate').value=inv.invoice_date||'';$('invoiceDue').value=inv.due_date;$('invoiceNotes').value=inv.notes||'';$('invoiceDocument').value=inv.document_id||'';$('invoiceFormTitle').textContent='Rechnung bearbeiten';$('saveInvoice').textContent='Änderungen speichern';$('invoiceStatus').textContent='Rechnung zum Bearbeiten geladen.';window.scrollTo({top:0,behavior:'smooth'});};actions.appendChild(edit);
+  const pdf=document.createElement('button');pdf.className='secondary';pdf.textContent='PDF herunterladen';pdf.onclick=()=>downloadInvoicePdf(inv);actions.appendChild(pdf);
   const toggle=document.createElement('button');toggle.textContent=inv.status==='offen'?'Als bezahlt markieren':'Wieder öffnen';toggle.onclick=async()=>{const next=inv.status==='offen'?'bezahlt':'offen';const {error:e}=await db.from('finance_invoices').update({status:next,paid_date:next==='bezahlt'?new Date().toISOString().slice(0,10):null,updated_at:new Date().toISOString()}).eq('id',inv.id).eq('user_id',user.id);if(e)alert('Änderung fehlgeschlagen: '+e.message);else await loadInvoices();};actions.appendChild(toggle);
   const del=document.createElement('button');del.className='secondary';del.textContent='Löschen';del.onclick=async()=>{if(!confirm('Diese Rechnung wirklich löschen?'))return;const {error:e}=await db.from('finance_invoices').delete().eq('id',inv.id).eq('user_id',user.id);if(e)alert(e.message);else await loadInvoices();};actions.appendChild(del);
   card.appendChild(actions);$('invoiceList').appendChild(card);
