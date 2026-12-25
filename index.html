@@ -168,22 +168,22 @@ $('importBtn').onclick=()=>$('importFile').click();
 $('importFile').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(!Array.isArray(parsed.months)||parsed.months.length!==12||!parsed.months.every(m=>Array.isArray(m.items)))throw new Error('Das Backup hat nicht das erwartete Format.');if(!confirm('Das aktuelle Finanzjahr durch dieses Backup ersetzen?'))return;data=parsed;render();await save();$('status').textContent='Backup importiert und gespeichert ✓';}catch(err){$('status').textContent='Import fehlgeschlagen: '+err.message;}finally{e.target.value='';}};
 
 let pendingGroceryFile=null,pendingGroceryText='';
-function moneyFromText(s){return Number(String(s).replace(/\\./g,'').replace(',','.'));}
+function moneyFromText(s){return Number(String(s).replace(/\./g,'').replace(',','.'));}
 function parseGroceryText(text){
- const lines=text.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
- const dateMatch=text.match(/\\b(\\d{2})[.\\/](\\d{2})[.\\/](\\d{2,4})\\b/);
+ const lines=text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ const dateMatch=text.match(/\b(\d{2})[.\/](\d{2})[.\/](\d{2,4})\b/);
  let date='';if(dateMatch){let y=dateMatch[3];if(y.length===2)y='20'+y;date=y+'-'+dateMatch[2]+'-'+dateMatch[1];}
  let store=lines.slice(0,4).find(x=>/(aldi|lidl|rewe|edeka|kaufland|netto|penny|dm|rossmann|real|trinkgut)/i.test(x))||lines[0]||'Supermarkt';
- const amounts=[...text.matchAll(/(\\d{1,4}[,.]\\d{2})\\s*€?/g)].map(m=>moneyFromText(m[1]));
+ const amounts=[...text.matchAll(/(\d{1,4}[,.]\d{2})\s*€?/g)].map(m=>moneyFromText(m[1]));
  let total=amounts.length?amounts[amounts.length-1]:0;
- for(const line of lines){if(/(summe|gesamt|zu zahlen|zahlbetrag|total|endbetrag)/i.test(line)){const m=line.match(/(\\d{1,4}[,.]\\d{2})\\s*€?/);if(m)total=moneyFromText(m[1]);}}
+ for(const line of lines){if(/(summe|gesamt|zu zahlen|zahlbetrag|total|endbetrag)/i.test(line)){const m=line.match(/(\d{1,4}[,.]\d{2})\s*€?/);if(m)total=moneyFromText(m[1]);}}
  const items=[];
  for(const line of lines){
   if(/(summe|gesamt|zu zahlen|zahlbetrag|total|endbetrag|mwst|ust|ec[- ]?cash|visa|mastercard|gegeben|rückgeld|kartenzahlung|barzahlung)/i.test(line))continue;
-  const m=line.match(/^(.{2,48}?)\\s+(\\d+(?:[,.]\\d+)?)\\s*(?:x|\\*)?\\s*(\\d{1,4}[,.]\\d{2})\\s*€?$/i);
-  if(m){const name=m[1].replace(/[|]/g,'').trim();const amount=moneyFromText(m[3]);if(name&&!/^\\d+$/.test(name)&&amount>0)items.push({name,quantity:Number(m[2].replace(',','.')),unit:amount,total:amount});continue;}
-  const end=line.match(/^(.{3,48}?)\\s+(\\d{1,4}[,.]\\d{2})\\s*€?$/);
-  if(end&&!/(\\d{2}[.\\/]\\d{2})/.test(end[1])){const name=end[1].replace(/[|]/g,'').trim();const amount=moneyFromText(end[2]);if(name&&!/^(summe|rabatt|pfand|mwst|steuer)/i.test(name)&&amount>0)items.push({name,quantity:1,unit:amount,total:amount});}
+  const m=line.match(/^(.{2,48}?)\s+(\d+(?:[,.]\d+)?)\s*(?:x|\*)?\s*(\d{1,4}[,.]\d{2})\s*€?$/i);
+  if(m){const name=m[1].replace(/[|]/g,'').trim();const amount=moneyFromText(m[3]);if(name&&!/^\d+$/.test(name)&&amount>0)items.push({name,quantity:Number(m[2].replace(',','.')),unit:amount,total:amount});continue;}
+  const end=line.match(/^(.{3,48}?)\s+(\d{1,4}[,.]\d{2})\s*€?$/);
+  if(end&&!/(\d{2}[.\/]\d{2})/.test(end[1])){const name=end[1].replace(/[|]/g,'').trim();const amount=moneyFromText(end[2]);if(name&&!/^(summe|rabatt|pfand|mwst|steuer)/i.test(name)&&amount>0)items.push({name,quantity:1,unit:amount,total:amount});}
  }
  return {store,date,total,items};
 }
@@ -207,7 +207,7 @@ $('scanGrocery').onclick=async()=>{
   }else sources=[file];
   const parts=[];
   for(const src of sources){const result=await Tesseract.recognize(src,'deu+eng');parts.push(result.data.text||'');}
-  pendingGroceryText=parts.join('\\n');const parsed=parseGroceryText(pendingGroceryText);
+  pendingGroceryText=parts.join('\n');const parsed=parseGroceryText(pendingGroceryText);
   $('groceryStore').value=parsed.store;$('groceryDate').value=parsed.date||new Date().toISOString().slice(0,10);$('groceryTotal').value=parsed.total||'';
   pendingGroceryItems=parsed.items;renderGroceryItems(pendingGroceryItems);$('groceryReview').classList.remove('hidden');
   $('groceryOcrStatus').textContent='Erkennung abgeschlossen. Bitte Supermarkt, Datum, Betrag und Produkte kontrollieren.';
