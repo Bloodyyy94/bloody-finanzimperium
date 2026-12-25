@@ -47,7 +47,7 @@ td input{max-width:125px;width:100%}.right{text-align:right}.danger{color:#ff696
 <div class="row"><input id="email" type="email" placeholder="E-Mail"><input id="password" type="password" placeholder="Passwort"><button id="login">Anmelden</button><button class="secondary" id="register">Registrieren</button></div><p><button class="secondary" id="forgot">Passwort vergessen?</button></p><div id="resetbox" class="hidden"><p class="muted"><strong>🔑 Neues Passwort erstellen</strong><br>Lege ein neues Passwort fest und bestätige es zur Sicherheit. Mindestens 8 Zeichen.</p><div class="row"><input id="newpassword" type="password" autocomplete="new-password" placeholder="Neues Passwort"><input id="confirmpassword" type="password" autocomplete="new-password" placeholder="Neues Passwort wiederholen"><button id="setpassword">Neues Passwort speichern</button></div></div><p id="authmsg" class="muted"></p>
 </section>
 <div id="app" class="hidden">
-<section class="panel"><div class="row" style="justify-content:space-between"><div><h2>Finanzübersicht</h2><span class="muted" id="welcome"></span></div><div class="row"><div class="top-menu"><button id="navMenuBtn" aria-label="Navigation öffnen" aria-expanded="false">⋮</button><div id="navMenu" class="dropup-menu hidden"><div class="menu-title">Navigation</div><button id="navDashboard">Dashboard</button><div class="menu-title">Monate 2027</div><div class="nav-months" id="monthLinks"></div><button id="navYear">Jahresübersicht</button><button id="navGroceries">🛒 Lebensmittel &amp; Einkäufe</button><button id="navDocs">Rechnungen &amp; Quittungen</button><button id="navSettings">Einstellungen</button><button id="navLogout">Abmelden</button></div></div></div></div>
+<section class="panel"><div class="row" style="justify-content:space-between"><div><h2>Finanzübersicht</h2><span class="muted" id="welcome"></span></div><div class="row"><div class="top-menu"><button id="navMenuBtn" aria-label="Navigation öffnen" aria-expanded="false">⋮</button><div id="navMenu" class="dropup-menu hidden"><div class="menu-title">Navigation</div><button id="navDashboard">Dashboard</button><div class="menu-title">Monate 2027</div><div class="nav-months" id="monthLinks"></div><button id="navYear">Jahresübersicht</button><button id="navInvoices">🧾 Offene Rechnungen</button><button id="navGroceries">🛒 Lebensmittel &amp; Einkäufe</button><button id="navDocs">Rechnungen &amp; Quittungen</button><button id="navSettings">Einstellungen</button><button id="navLogout">Abmelden</button></div></div></div></div>
 <div id="monthPage">
 <div class="row" style="justify-content:space-between;margin:12px 0"><strong id="currentMonthLabel">Januar 2027</strong><span class="muted">Monat über ⋮ wechseln</span></div>
 <div class="row" style="justify-content:flex-end;margin-bottom:12px"><div class="dropup"><button id="addcat" aria-expanded="false">+ Kategorie hinzufügen ▴</button><div id="categoryMenu" class="dropup-menu hidden">
@@ -60,6 +60,20 @@ td input{max-width:125px;width:100%}.right{text-align:right}.danger{color:#ff696
 <div class="stats"><div class="stat"><small>Geplante Einnahmen</small><strong id="income">0,00 €</strong></div><div class="stat"><small>Geplante Ausgaben</small><strong id="expenses">0,00 €</strong></div><div class="stat"><small>Geplanter Überschuss</small><strong id="balance">0,00 €</strong></div></div></section>
 </div>
 <section class="panel hidden" id="settingsPage"><h2>⚙️ Zentrale Einstellungen</h2><p class="muted">Feste Beträge werden in allen passenden Monaten aktualisiert. Einmalige Ausgaben bleiben unverändert.</p><div id="settingsFields" class="doc-grid"></div><div class="row" style="margin-top:14px"><button id="saveSettings">Einstellungen speichern</button></div><p id="settingsStatus" class="muted"></p></section><section class="panel hidden" id="documentsPage"><div class="row" style="justify-content:space-between"><h2>Rechnungen &amp; Quittungen</h2><span class="muted">Privat gespeichert</span></div><p class="muted">Lade Fotos oder PDF-Dateien deiner Belege hoch. Sie sind nur in deinem Konto sichtbar.</p><div class="row"><label for="docType">Belegart</label><select id="docType"><option>Rechnung</option><option>Quittung</option></select><input id="docDate" type="date" aria-label="Belegdatum"><input id="docAmount" type="number" step=".01" placeholder="Betrag €"><input id="docNotes" type="text" placeholder="Notiz (optional)"></div><div class="row" style="margin-top:10px"><input id="docFile" type="file" accept="image/*,application/pdf"><button id="uploadDoc">Beleg hochladen</button></div><p class="muted">JPG, PNG, WEBP oder PDF · maximal 10 MB je Datei.</p><div id="docStatus" class="muted"></div><h2 style="margin-top:20px">Deine Belege</h2><div id="docList" class="doc-grid"></div></section>
+<section class="panel hidden" id="invoicesPage">
+<div class="row" style="justify-content:space-between"><h2>🧾 Offene Rechnungen</h2><span class="muted" id="invoiceSummary">Wird geladen …</span></div>
+<p class="muted">Behalte Rechnungen, Fälligkeiten und Zahlungen im Blick. Verknüpfte Belege bleiben in deinem privaten Dokumentenbereich gespeichert.</p>
+<div class="doc-card">
+<h3 id="invoiceFormTitle">Rechnung erfassen</h3>
+<input id="invoiceId" type="hidden">
+<div class="row"><input id="invoiceCreditor" placeholder="Rechnungssteller / Anbieter *"><input id="invoiceNumber" placeholder="Rechnungsnummer (optional)"></div>
+<div class="row" style="margin-top:8px"><input id="invoiceDescription" placeholder="Beschreibung (optional)"><input id="invoiceAmount" type="number" min="0.01" step=".01" placeholder="Betrag € *"></div>
+<div class="row" style="margin-top:8px"><label>Rechnungsdatum <input id="invoiceDate" type="date"></label><label>Fällig am * <input id="invoiceDue" type="date"></label><label>Beleg verknüpfen <select id="invoiceDocument"><option value="">Kein Beleg verknüpft</option></select></label></div>
+<div class="row" style="margin-top:8px"><input id="invoiceNotes" placeholder="Notizen (optional)"><button id="saveInvoice">Rechnung speichern</button><button class="secondary" id="cancelInvoiceEdit" type="button">Zurücksetzen</button></div>
+<p id="invoiceStatus" class="muted"></p>
+</div>
+<h3 style="margin-top:20px">Deine Rechnungen</h3><div id="invoiceList" class="doc-grid"></div>
+</section>
 <section class="panel hidden" id="groceryPage">
 <div class="row" style="justify-content:space-between"><h2>🛒 Lebensmittel &amp; Einkäufe</h2><span class="muted">Quittungen privat gespeichert</span></div>
 <p class="muted">Quittung fotografieren oder PDF auswählen. Die Texterkennung läuft direkt in deinem Browser; das Bild wird nicht an einen OCR-Dienst geschickt. Prüfe die erkannten Angaben vor dem Speichern.</p>
@@ -126,7 +140,7 @@ function closeNav(){$('navMenu').classList.add('hidden');$('navMenuBtn').setAttr
 function showMonth(i){monthIndex=i;hidePages();$('monthPage').classList.remove('hidden');$('monthContent').classList.remove('hidden');closeNav();render();}
 $('navDashboard').onclick=()=>{showMonth(monthIndex);};
 $('navYear').onclick=()=>{hidePages();$('yearPage').classList.remove('hidden');closeNav();renderYear();}; $('navGroceries').onclick=async()=>{hidePages();$('groceryPage').classList.remove('hidden');closeNav();await loadGroceries();};
-$('navDocs').onclick=async()=>{hidePages();$('documentsPage').classList.remove('hidden');closeNav();await loadDocuments();}; $('navSettings').onclick=()=>{hidePages();$('settingsPage').classList.remove('hidden');closeNav();renderSettings();}; function hidePages(){$('monthPage').classList.add('hidden');$('monthContent').classList.add('hidden');$('yearPage').classList.add('hidden');$('groceryPage').classList.add('hidden');$('documentsPage').classList.add('hidden');$('settingsPage').classList.add('hidden');}
+$('navDocs').onclick=async()=>{hidePages();$('documentsPage').classList.remove('hidden');closeNav();await loadDocuments();}; $('navInvoices').onclick=async()=>{hidePages();$('invoicesPage').classList.remove('hidden');closeNav();await loadInvoices();}; $('navSettings').onclick=()=>{hidePages();$('settingsPage').classList.remove('hidden');closeNav();renderSettings();}; function hidePages(){$('monthPage').classList.add('hidden');$('monthContent').classList.add('hidden');$('yearPage').classList.add('hidden');$('groceryPage').classList.add('hidden');$('documentsPage').classList.add('hidden');$('settingsPage').classList.add('hidden');$('invoicesPage').classList.add('hidden');}
 function addCategory(type,name){const items=data.months[monthIndex].items;if(items.some(x=>x.type===type&&x.name.toLowerCase()===name.toLowerCase())){$('status').textContent='Diese Kategorie gibt es in diesem Monat bereits.';return;}items.push({type,name,plan:0,done:false});render();$('categoryMenu').classList.add('hidden');$('addcat').setAttribute('aria-expanded','false');$('status').textContent=name+' wurde hinzugefügt. Betrag eintragen und speichern.';}
 $('addcat').onclick=()=>{const menu=$('categoryMenu');menu.classList.toggle('hidden');$('addcat').setAttribute('aria-expanded',String(!menu.classList.contains('hidden')));};
 $('categoryMenu').querySelectorAll('[data-type]').forEach(btn=>btn.onclick=()=>addCategory(btn.dataset.type,btn.dataset.name));
@@ -165,6 +179,49 @@ $('uploadDoc').onclick=async()=>{
  $('docFile').value='';$('docAmount').value='';$('docNotes').value='';$('docStatus').textContent='Beleg sicher hochgeladen ✓';$('uploadDoc').disabled=false;await loadDocuments();
 };
 
+let invoiceDocs=[];
+function resetInvoiceForm(){
+ $('invoiceId').value='';$('invoiceCreditor').value='';$('invoiceNumber').value='';$('invoiceDescription').value='';$('invoiceAmount').value='';$('invoiceDate').value='';$('invoiceDue').value='';$('invoiceNotes').value='';$('invoiceDocument').value='';$('invoiceFormTitle').textContent='Rechnung erfassen';$('saveInvoice').textContent='Rechnung speichern';
+}
+async function loadInvoices(){
+ $('invoiceList').innerHTML='<p class="muted">Rechnungen werden geladen …</p>';
+ const [{data:rows,error},{data:docs,error:docError}]=await Promise.all([
+  db.from('finance_invoices').select('*').eq('user_id',user.id).order('due_date',{ascending:true}),
+  db.from('finance_documents').select('id,file_name,document_type,amount,document_date').eq('user_id',user.id).order('created_at',{ascending:false})
+ ]);
+ if(error){$('invoiceList').textContent='Fehler beim Laden: '+error.message;return;}
+ if(docError){$('invoiceStatus').textContent='Belegliste konnte nicht geladen werden: '+docError.message;return;}
+ invoiceDocs=docs||[];
+ $('invoiceDocument').innerHTML='<option value="">Kein Beleg verknüpft</option>'+invoiceDocs.map(d=>'<option value="'+d.id+'">'+esc(d.document_type+' · '+d.file_name)+'</option>').join('');
+ const invoices=rows||[],open=invoices.filter(x=>x.status==='offen'),sum=open.reduce((s,x)=>s+Number(x.amount||0),0);
+ $('invoiceSummary').textContent=open.length+' offen · '+euro(sum)+' ausstehend';
+ $('invoiceList').innerHTML='';
+ if(!invoices.length){$('invoiceList').innerHTML='<p class="muted">Noch keine Rechnungen erfasst. Nutze das Formular oben für deine erste Rechnung.</p>';return;}
+ const today=new Date().toISOString().slice(0,10);
+ invoices.sort((a,b)=>(a.status===b.status?String(a.due_date).localeCompare(String(b.due_date)):a.status==='offen'?-1:1));
+ for(const inv of invoices){
+  const card=document.createElement('article');card.className='doc-card';
+  const overdue=inv.status==='offen'&&inv.due_date<today;
+  const h=document.createElement('strong');h.textContent=inv.creditor+' · '+euro(inv.amount);card.appendChild(h);
+  const meta=document.createElement('p');meta.className='muted';meta.textContent=[inv.description||'',inv.invoice_number?'Nr. '+inv.invoice_number:'','Fällig: '+inv.due_date,inv.status==='bezahlt'?'Bezahlt'+(inv.paid_date?' am '+inv.paid_date:''):(overdue?'ÜBERFÄLLIG':'Offen')].filter(Boolean).join(' · ');if(overdue)meta.style.color='#ff6666';card.appendChild(meta);
+  if(inv.notes){const note=document.createElement('p');note.textContent=inv.notes;card.appendChild(note);}
+  if(inv.document_id){const linked=invoiceDocs.find(d=>d.id===inv.document_id);const p=document.createElement('p');p.className='muted';p.textContent=linked?'📎 Beleg: '+linked.file_name:'📎 Verknüpfter Beleg nicht gefunden';card.appendChild(p);}
+  const actions=document.createElement('div');actions.className='doc-actions';
+  const edit=document.createElement('button');edit.className='secondary';edit.textContent='Bearbeiten';edit.onclick=()=>{ $('invoiceId').value=inv.id;$('invoiceCreditor').value=inv.creditor;$('invoiceNumber').value=inv.invoice_number||'';$('invoiceDescription').value=inv.description||'';$('invoiceAmount').value=inv.amount;$('invoiceDate').value=inv.invoice_date||'';$('invoiceDue').value=inv.due_date;$('invoiceNotes').value=inv.notes||'';$('invoiceDocument').value=inv.document_id||'';$('invoiceFormTitle').textContent='Rechnung bearbeiten';$('saveInvoice').textContent='Änderungen speichern';$('invoiceStatus').textContent='Rechnung zum Bearbeiten geladen.';window.scrollTo({top:0,behavior:'smooth'});};actions.appendChild(edit);
+  const toggle=document.createElement('button');toggle.textContent=inv.status==='offen'?'Als bezahlt markieren':'Wieder öffnen';toggle.onclick=async()=>{const next=inv.status==='offen'?'bezahlt':'offen';const {error:e}=await db.from('finance_invoices').update({status:next,paid_date:next==='bezahlt'?new Date().toISOString().slice(0,10):null,updated_at:new Date().toISOString()}).eq('id',inv.id).eq('user_id',user.id);if(e)alert('Änderung fehlgeschlagen: '+e.message);else await loadInvoices();};actions.appendChild(toggle);
+  const del=document.createElement('button');del.className='secondary';del.textContent='Löschen';del.onclick=async()=>{if(!confirm('Diese Rechnung wirklich löschen?'))return;const {error:e}=await db.from('finance_invoices').delete().eq('id',inv.id).eq('user_id',user.id);if(e)alert(e.message);else await loadInvoices();};actions.appendChild(del);
+  card.appendChild(actions);$('invoiceList').appendChild(card);
+ }
+}
+$('saveInvoice').onclick=async()=>{
+ const id=$('invoiceId').value,creditor=$('invoiceCreditor').value.trim(),amount=Number($('invoiceAmount').value),due=$('invoiceDue').value;
+ if(!creditor||!(amount>0)||!due){$('invoiceStatus').textContent='Bitte Rechnungssteller, einen Betrag größer 0 und das Fälligkeitsdatum eintragen.';return;}
+ const payload={user_id:user.id,creditor,invoice_number:$('invoiceNumber').value.trim()||null,description:$('invoiceDescription').value.trim()||null,amount,invoice_date:$('invoiceDate').value||null,due_date:due,document_id:$('invoiceDocument').value||null,notes:$('invoiceNotes').value.trim()||null,updated_at:new Date().toISOString()};
+ const btn=$('saveInvoice');btn.disabled=true;
+ try{const q=id?db.from('finance_invoices').update(payload).eq('id',id).eq('user_id',user.id):db.from('finance_invoices').insert(payload);const {error:e}=await q;if(e)throw e;$('invoiceStatus').textContent=id?'Rechnung aktualisiert ✓':'Rechnung gespeichert ✓';resetInvoiceForm();await loadInvoices();}
+ catch(e){$('invoiceStatus').textContent='Speichern fehlgeschlagen: '+e.message;}finally{btn.disabled=false;}
+};
+$('cancelInvoiceEdit').onclick=()=>{resetInvoiceForm();$('invoiceStatus').textContent='Formular zurückgesetzt.';};
 const settingDefs=[['salaryJan','Gehalt Januar'],['salaryFromFeb','Gehalt Februar–Dezember'],['Miete','Miete'],['Strom','Strom'],['Handy','Handy'],['Festnetz','Festnetz'],['Ticket','Ticket'],['Abos','Abos'],['Bankgebühren','Bankgebühren'],['Lebensmittel','Lebensmittel'],['Tabak','Tabak'],['Sparen','Sparen'],['Nebenkosten-Rücklage','Nebenkosten-Rücklage']];
 function getSettings(){if(!data.settings){data.settings={};settingDefs.forEach(([key])=>{if(key==='salaryJan')data.settings[key]=Number(data.months[0].items.find(x=>x.name==='Gehalt')?.plan??1525.04);else if(key==='salaryFromFeb')data.settings[key]=Number(data.months[1].items.find(x=>x.name==='Gehalt')?.plan??1573.16);else data.settings[key]=Number(data.months[0].items.find(x=>x.name===key)?.plan??0);});}return data.settings;}
 function renderSettings(){const s=getSettings();$('settingsFields').innerHTML='';settingDefs.forEach(([key,label])=>{const box=document.createElement('label');box.className='doc-card';box.textContent=label;const input=document.createElement('input');input.type='number';input.step='.01';input.min='0';input.value=Number(s[key]||0).toFixed(2);input.dataset.setting=key;input.style.display='block';input.style.width='100%';input.style.marginTop='8px';box.appendChild(input);$('settingsFields').appendChild(box);});}
