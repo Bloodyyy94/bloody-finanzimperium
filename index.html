@@ -233,7 +233,7 @@ async function renderDashboard(){
  $('dashInvoiceList').textContent='Rechnungen werden geladen …';
  const {data:invoices,error}=await db.from('finance_invoices').select('id,creditor,amount,due_date,status').eq('user_id',user.id).eq('status','offen').order('due_date',{ascending:true}).limit(5);
  if(error){$('dashInvoices').textContent='Fehler';$('dashInvoiceList').textContent='Rechnungen konnten nicht geladen werden: '+error.message;return;}
- const all={data:countRows,error:countError}=await db.from('finance_invoices').select('id,amount').eq('user_id',user.id).eq('status','offen');
+ const {data:countRows,error:countError}=await db.from('finance_invoices').select('id,amount').eq('user_id',user.id).eq('status','offen');
  if(countError){$('dashInvoices').textContent='—';}else{$('dashInvoices').textContent=(countRows||[]).length+' · '+euro((countRows||[]).reduce((s,x)=>s+Number(x.amount||0),0));}
  if(!invoices?.length){$('dashInvoiceList').textContent='Keine offenen Rechnungen vorhanden ✓';return;}
  $('dashInvoiceList').innerHTML='';const today=new Date().toISOString().slice(0,10);
