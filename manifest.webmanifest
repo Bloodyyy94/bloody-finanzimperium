@@ -1,0 +1,9 @@
+{
+  "name": "Bloody Finanzimperium 2027",
+  "short_name": "Finanzimperium",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
