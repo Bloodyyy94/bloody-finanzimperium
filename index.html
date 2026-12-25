@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>Bloody Finanzimperium 2027</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:dark;--bg:#090909;--panel:#171717;--line:#303030;--red:#e02020;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font:15px system-ui,Arial,sans-serif}
+header{padding:24px 18px;background:linear-gradient(135deg,#210707,#090909 65%);border-bottom:1px solid #491313}
+.brand{font-size:26px;font-weight:900;letter-spacing:1px}.brand b{color:var(--red)}header p{color:#bbb;margin:5px 0 0}
+main{max-width:1050px;margin:auto;padding:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px}
+h2{font-size:18px;margin:0 0 12px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,select,button{background:#0d0d0d;color:white;border:1px solid #444;border-radius:8px;padding:10px;font:inherit}
+button{background:#8e1111;border-color:#b51c1c;font-weight:700;cursor:pointer}button.secondary{background:#292929;border-color:#444}
+input[type=number]{width:120px}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:#101010;border:1px solid #333;border-radius:10px;padding:12px}.stat small{color:#aaa;display:block}.stat strong{font-size:20px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid #333}th{color:#aaa;font-size:12px}
+td input{max-width:125px;width:100%}.right{text-align:right}.danger{color:#ff6969}.hidden{display:none}
+@media(max-width:600px){main{padding:12px}th:nth-child(2),td:nth-child(2){display:none}.brand{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><b>B</b>LOODY FINANZIMPERIUM <span style="color:#e02020">2027</span></div><p>Deine Finanzen. Deine Kontrolle. Dein Imperium.</p></header>
+<main>
+<section class="panel" id="auth">
+<h2>🔐 Anmeldung</h2><p class="muted">Melde dich mit deinem bestehenden Konto an.</p>
+<div class="row"><input id="email" type="email" placeholder="E-Mail"><input id="password" type="password" placeholder="Passwort"><button id="login">Anmelden</button><button class="secondary" id="register">Registrieren</button></div><p id="authmsg" class="muted"></p>
+</section>
+<div id="app" class="hidden">
+<section class="panel"><div class="row" style="justify-content:space-between"><div><h2>Finanzübersicht</h2><span class="muted" id="welcome"></span></div><button class="secondary" id="logout">Abmelden</button></div>
+<div class="row" style="margin:12px 0"><label for="month">Monat</label><select id="month"></select><button id="addcat">+ Kategorie</button><button class="secondary" id="save">Speichern</button></div>
+<div class="stats"><div class="stat"><small>Geplante Einnahmen</small><strong id="income">0,00 €</strong></div><div class="stat"><small>Geplante Ausgaben</small><strong id="expenses">0,00 €</strong></div><div class="stat"><small>Geplanter Überschuss</small><strong id="balance">0,00 €</strong></div></div></section>
+<section class="panel"><h2>Monatsplanung</h2><p class="muted">Plan und tatsächliche Werte sind getrennt und pro Monat bearbeitbar.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Art</th><th>Kategorie</th><th>Plan (€)</th><th>Ist (€)</th><th></th></tr></thead><tbody id="items"></tbody></table></div>
+</section>
+<p id="status" class="muted"></p>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://ejdzqdquunjcflozafyb.supabase.co';
+const SUPABASE_KEY='sb_publishable_iODMsIXcOeOgJTrckmw0IA_MBfa5CJn';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const names=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const defaults=[
+['Einnahme','Gehalt',1525.04],['Ausgabe','Miete',227.50],['Ausgabe','Strom',87],['Ausgabe','Handy',207.80],['Ausgabe','Festnetz',31.61],['Ausgabe','Ticket',66.80],['Ausgabe','Abos',38.98],['Ausgabe','Bankgebühren',31.50],['Ausgabe','Lebensmittel',300],['Ausgabe','Tabak',160],['Sparen','Sparen',100],['Rücklage','Nebenkosten-Rücklage',25]
+];
+let user=null,data={months:[]},monthIndex=0;
+const $=id=>document.getElementById(id), euro=n=>Number(n||0).toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+function fresh(){return {months:names.map((name,i)=>({name,items:defaults.map(([type,name2,plan])=>({type,name:name2,plan:(i===0?plan:(name2==='Gehalt'?1573.16:plan)),actual:0}))}))};}
+function seed(){data=fresh();data.months[0].items.push({type:'Ausgabe',name:'Einmalig: Handy',plan:162.82,actual:0});for(const i of [3,6,9])data.months[i].items.find(x=>x.name==='Bankgebühren').plan=31.50;}
+function render(){const m=data.months[monthIndex];$('month').value=monthIndex;$('items').innerHTML='';m.items.forEach((it,i)=>{const tr=document.createElement('tr');tr.innerHTML='<td>'+it.type+'</td><td><input aria-label="Kategorie" value="'+esc(it.name)+'" data-i="'+i+'" data-k="name"></td><td><input type="number" step=".01" value="'+Number(it.plan||0)+'" data-i="'+i+'" data-k="plan"></td><td><input type="number" step=".01" value="'+Number(it.actual||0)+'" data-i="'+i+'" data-k="actual"></td><td><button class="secondary" data-del="'+i+'">×</button></td>';$('items').appendChild(tr);});$('items').querySelectorAll('input').forEach(el=>el.onchange=()=>{m.items[+el.dataset.i][el.dataset.k]=el.dataset.k==='name'?el.value:Number(el.value);totals();});$('items').querySelectorAll('[data-del]').forEach(el=>el.onclick=()=>{m.items.splice(+el.dataset.del,1);render();});totals();}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function totals(){const a=data.months[monthIndex].items;const inc=a.filter(x=>x.type==='Einnahme').reduce((s,x)=>s+Number(x.plan||0),0);const out=a.filter(x=>x.type!=='Einnahme').reduce((s,x)=>s+Number(x.plan||0),0);$('income').textContent=euro(inc);$('expenses').textContent=euro(out);$('balance').textContent=euro(inc-out);}
+async function load(){const {data:r,error}=await db.from('user_finance_plans').select('data').eq('user_id',user.id).maybeSingle();if(error)throw error;if(r?.data?.months?.length===12)data=r.data;else{seed();await save();}names.forEach((n,i)=>{const o=document.createElement('option');o.value=i;o.textContent=n;$('month').appendChild(o);});$('auth').classList.add('hidden');$('app').classList.remove('hidden');$('welcome').textContent=user.email;render();}
+async function save(){const {error}=await db.from('user_finance_plans').upsert({user_id:user.id,data,updated_at:new Date().toISOString()});if(error)throw error;$('status').textContent='Gespeichert ✓';}
+$('login').onclick=async()=>{const {data:r,error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});$('authmsg').textContent=error?.message||'Angemeldet';if(!error){user=r.user;try{await load();}catch(e){$('authmsg').textContent=e.message;}}};
+$('register').onclick=async()=>{const {error}=await db.auth.signUp({email:$('email').value,password:$('password').value});$('authmsg').textContent=error?.message||'Registrierung gestartet – bitte E-Mail bestätigen.';};
+$('logout').onclick=async()=>{await db.auth.signOut();location.reload();};
+$('month').onchange=()=>{monthIndex=+$('month').value;render();};
+$('addcat').onclick=()=>{const name=prompt('Name der neuen Kategorie?');if(name){const type=prompt('Art: Ausgabe, Einnahme, Sparen oder Rücklage','Ausgabe')||'Ausgabe';data.months[monthIndex].items.push({type,name,plan:0,actual:0});render();}};
+$('save').onclick=async()=>{try{await save();}catch(e){$('status').textContent='Fehler: '+e.message;}};
+db.auth.getSession().then(async({data:r})=>{if(r.session){user=r.session.user;try{await load();}catch(e){$('authmsg').textContent=e.message;}}});
+</script>
+</body></html>
