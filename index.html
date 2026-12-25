@@ -109,9 +109,17 @@ async function save(){const {error}=await db.from('user_finance_plans').upsert({
 $('login').onclick=async()=>{const {data:r,error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});$('authmsg').textContent=error?.message||'Angemeldet';if(!error){user=r.user;try{await load();}catch(e){$('authmsg').textContent=e.message;}}};
 $('register').onclick=async()=>{const {error}=await db.auth.signUp({email:$('email').value,password:$('password').value});$('authmsg').textContent=error?.message||'Registrierung gestartet – bitte E-Mail bestätigen.';};
 $('forgot').onclick=async()=>{const email=$('email').value.trim();if(!email){$('authmsg').textContent='Bitte zuerst deine E-Mail-Adresse eintragen.';return;}const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:'https://bloodyyy94.github.io/bloody-finanzimperium/'});$('authmsg').textContent=error?'Fehler: '+error.message:'Wenn ein Konto zu dieser Adresse besteht, erhältst du eine E-Mail zum Zurücksetzen des Passworts. Bitte auch den Spam-Ordner prüfen.';};
-$('setpassword').onclick=async()=>{const password=$('newpassword').value;if(password.length<8){$('authmsg').textContent='Das neue Passwort muss mindestens 8 Zeichen haben.';return;}const {error}=await db.auth.updateUser({password});$('authmsg').textContent=error?'Fehler: '+error.message:'Passwort geändert. Du kannst dich jetzt anmelden.';if(!error){$('resetbox').classList.add('hidden');$('password').value='';}};
-db.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){$('resetbox').classList.remove('hidden');$('authmsg').textContent='E-Mail bestätigt. Vergib jetzt dein neues Passwort.';}});
-if(location.hash.includes('type=recovery')||location.search.includes('type=recovery')){$('resetbox').classList.remove('hidden');$('authmsg').textContent='Passwort-Reset erkannt. Bitte neues Passwort eingeben.';}
+$('setpassword').onclick=async()=>{const password=$('newpassword').value;if(password.length<8){$('authmsg').textContent='Das neue Passwort muss mindestens 8 Zeichen haben.';return;}const {error}=await db.auth.updateUser({password});$('authmsg').textContent=error?'Fehler: '+error.message:'Passwort erfolgreich geändert. Du wirst angemeldet …';if(!error){recoveryMode=false;$('resetbox').classList.add('hidden');$('password').value='';user=(await db.auth.getUser()).data.user;try{await load();}catch(e){$('authmsg').textContent='Passwort geändert, aber Anmeldung fehlgeschlagen: '+e.message;}}};
+let recoveryMode=false;
+function isRecoveryLink(){
+ const hash=new URLSearchParams(location.hash.replace(/^#/,''));
+ const query=new URLSearchParams(location.search);
+ return hash.get('type')==='recovery'||query.get('type')==='recovery'||hash.has('token_hash')&&hash.get('type')==='recovery'||query.has('token_hash')&&query.get('type')==='recovery';
+}
+recoveryMode=isRecoveryLink();
+if(recoveryMode){$('resetbox').classList.remove('hidden');$('authmsg').textContent='Passwort-Reset erkannt. Bitte neues Passwort eingeben.';}
+db.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){recoveryMode=true;$('auth').classList.remove('hidden');$('app').classList.add('hidden');$('resetbox').classList.remove('hidden');$('authmsg').textContent='E-Mail bestätigt. Vergib jetzt dein neues Passwort.';}});
+
 $('navLogout').onclick=async()=>{closeNav();await db.auth.signOut();location.reload();};
 $('navMenuBtn').onclick=()=>{$('navMenu').classList.toggle('hidden');$('navMenuBtn').setAttribute('aria-expanded',String(!$('navMenu').classList.contains('hidden')));};
 function closeNav(){$('navMenu').classList.add('hidden');$('navMenuBtn').setAttribute('aria-expanded','false');}
@@ -254,6 +262,6 @@ $('saveGrocery').onclick=async()=>{
  }catch(e){$('groceryOcrStatus').textContent='Speichern fehlgeschlagen: '+e.message;}finally{btn.disabled=false;}
 };
 
-db.auth.getSession().then(async({data:r})=>{if(r.session){user=r.session.user;try{await load();}catch(e){$('authmsg').textContent=e.message;}}});
+db.auth.getSession().then(async({data:r})=>{if(r.session&&!recoveryMode){user=r.session.user;try{await load();}catch(e){$('authmsg').textContent=e.message;}}else if(recoveryMode){$('auth').classList.remove('hidden');$('app').classList.add('hidden');$('resetbox').classList.remove('hidden');}});
 </script>
 </body></html>
