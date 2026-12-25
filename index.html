@@ -24,6 +24,17 @@ td input{max-width:125px;width:100%}.right{text-align:right}.danger{color:#ff696
 .dropup-menu{position:absolute;z-index:20;right:0;bottom:calc(100% + 8px);width:min(290px,calc(100vw - 48px));max-height:55vh;overflow:auto;background:#202020;border:1px solid #555;border-radius:12px;padding:8px;box-shadow:0 12px 30px #000b}
 .dropup-menu button{display:block;width:100%;text-align:left;margin:3px 0;background:#292929;border-color:#444;font-weight:600}
 .dropup-menu button:hover{border-color:#e02020;background:#3a1717}
+.top-menu{position:relative}.top-menu>button{font-size:22px;line-height:1;padding:8px 13px;background:#292929;border-color:#555}
+.top-menu .dropup-menu{top:calc(100% + 8px);bottom:auto;right:0;max-height:70vh}
+.top-menu .dropup-menu button{font-size:14px;padding:10px}
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.doc-card{background:#101010;border:1px solid #333;border-radius:10px;padding:12px}
+.doc-card img{width:100%;height:150px;object-fit:contain;background:#080808;border-radius:7px;margin-bottom:8px}
+.doc-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.doc-actions button{font-size:13px;padding:7px 10px}
+.nav-months{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.nav-months button{text-align:center}
+@media(max-width:600px){.nav-months{grid-template-columns:repeat(2,1fr)}}
 .menu-title{font-size:12px;color:#aaa;padding:7px 9px;text-transform:uppercase;letter-spacing:.08em}
 @media(max-width:600px){main{padding:12px}th:nth-child(2),td:nth-child(2){display:none}.brand{font-size:22px}}
 </style>
@@ -36,10 +47,9 @@ td input{max-width:125px;width:100%}.right{text-align:right}.danger{color:#ff696
 <div class="row"><input id="email" type="email" placeholder="E-Mail"><input id="password" type="password" placeholder="Passwort"><button id="login">Anmelden</button><button class="secondary" id="register">Registrieren</button></div><p><button class="secondary" id="forgot">Passwort vergessen?</button></p><div id="resetbox" class="hidden"><p class="muted">Neues Passwort festlegen:</p><div class="row"><input id="newpassword" type="password" placeholder="Neues Passwort"><button id="setpassword">Passwort speichern</button></div></div><p id="authmsg" class="muted"></p>
 </section>
 <div id="app" class="hidden">
-<section class="panel"><div class="row" style="justify-content:space-between"><div><h2>Finanzübersicht</h2><span class="muted" id="welcome"></span></div><button class="secondary" id="logout">Abmelden</button></div>
-<div class="page-nav row" style="margin:14px 0"><button class="secondary active" id="showMonth">Monatsseite</button><button class="secondary" id="showYear">Jahresübersicht</button></div>
+<section class="panel"><div class="row" style="justify-content:space-between"><div><h2>Finanzübersicht</h2><span class="muted" id="welcome"></span></div><div class="row"><div class="top-menu"><button id="navMenuBtn" aria-label="Navigation öffnen" aria-expanded="false">⋮</button><div id="navMenu" class="dropup-menu hidden"><div class="menu-title">Navigation</div><button id="navDashboard">Dashboard</button><div class="menu-title">Monate 2027</div><div class="nav-months" id="monthLinks"></div><button id="navYear">Jahresübersicht</button><button id="navDocs">Rechnungen &amp; Quittungen</button></div></div><button class="secondary" id="logout">Abmelden</button></div></div>
 <div id="monthPage">
-<div class="month-nav row" style="justify-content:space-between;margin:12px 0"><button class="secondary" id="prevMonth" aria-label="Vorheriger Monat">‹ Zurück</button><div class="row"><label for="month">Monat</label><select id="month"></select></div><button class="secondary" id="nextMonth" aria-label="Nächster Monat">Weiter ›</button></div>
+<div class="row" style="justify-content:space-between;margin:12px 0"><strong id="currentMonthLabel">Januar 2027</strong><span class="muted">Monat über ⋮ wechseln</span></div>
 <div class="row" style="justify-content:flex-end;margin-bottom:12px"><div class="dropup"><button id="addcat" aria-expanded="false">+ Kategorie hinzufügen ▴</button><div id="categoryMenu" class="dropup-menu hidden">
 <div class="menu-title">Schnell hinzufügen</div>
 <button type="button" data-type="Einnahme" data-name="Nebenjob">+ Nebenjob</button><button type="button" data-type="Einnahme" data-name="Sonstige Einnahmen">+ Sonstige Einnahmen</button>
@@ -49,6 +59,7 @@ td input{max-width:125px;width:100%}.right{text-align:right}.danger{color:#ff696
 </div></div><button class="secondary" id="save">Speichern</button></div>
 <div class="stats"><div class="stat"><small>Geplante Einnahmen</small><strong id="income">0,00 €</strong></div><div class="stat"><small>Geplante Ausgaben</small><strong id="expenses">0,00 €</strong></div><div class="stat"><small>Geplanter Überschuss</small><strong id="balance">0,00 €</strong></div><div class="stat"><small>Tatsächliche Einnahmen</small><strong id="actualIncome">0,00 €</strong></div><div class="stat"><small>Tatsächliche Ausgaben</small><strong id="actualExpenses">0,00 €</strong></div><div class="stat"><small>Tatsächlicher Saldo</small><strong id="actualBalance">0,00 €</strong></div></div></section>
 </div>
+<section class="panel hidden" id="documentsPage"><div class="row" style="justify-content:space-between"><h2>Rechnungen &amp; Quittungen</h2><span class="muted">Privat gespeichert</span></div><p class="muted">Lade Fotos oder PDF-Dateien deiner Belege hoch. Sie sind nur in deinem Konto sichtbar.</p><div class="row"><label for="docType">Belegart</label><select id="docType"><option>Rechnung</option><option>Quittung</option></select><input id="docDate" type="date" aria-label="Belegdatum"><input id="docAmount" type="number" step=".01" placeholder="Betrag €"><input id="docNotes" type="text" placeholder="Notiz (optional)"></div><div class="row" style="margin-top:10px"><input id="docFile" type="file" accept="image/*,application/pdf"><button id="uploadDoc">Beleg hochladen</button></div><p class="muted">JPG, PNG, WEBP oder PDF · maximal 10 MB je Datei.</p><div id="docStatus" class="muted"></div><h2 style="margin-top:20px">Deine Belege</h2><div id="docList" class="doc-grid"></div></section>
 <section class="panel hidden" id="yearPage"><div class="row" style="justify-content:space-between"><h2>Jahresübersicht 2027</h2><div class="row"><button class="secondary" id="export">Backup exportieren</button><button class="secondary" id="importBtn">Backup importieren</button><input id="importFile" type="file" accept="application/json" class="hidden"></div></div><div class="stats" style="margin-bottom:14px"><div class="stat"><small>Jahresplan Einnahmen</small><strong id="yearIncome">0,00 €</strong></div><div class="stat"><small>Jahresplan Ausgaben</small><strong id="yearExpenses">0,00 €</strong></div><div class="stat"><small>Jahresplan Überschuss</small><strong id="yearBalance">0,00 €</strong></div><div class="stat"><small>Jahres-Ist Einnahmen</small><strong id="yearActualIncome">0,00 €</strong></div><div class="stat"><small>Jahres-Ist Ausgaben</small><strong id="yearActualExpenses">0,00 €</strong></div><div class="stat"><small>Jahres-Ist Saldo</small><strong id="yearActualBalance">0,00 €</strong></div></div><div style="overflow-x:auto"><table><thead><tr><th>Monat</th><th>Plan Einnahmen</th><th>Plan Ausgaben</th><th>Plan Saldo</th><th>Ist Einnahmen</th><th>Ist Ausgaben</th><th>Ist Saldo</th></tr></thead><tbody id="yearRows"></tbody></table></div></section>
 <div id="monthContent">
 <section class="panel"><h2 id="monthHeading">Monatsplanung</h2><p class="muted">Plan und tatsächliche Werte sind getrennt und pro Monat bearbeitbar.</p>
@@ -71,12 +82,12 @@ let user=null,data={months:[]},monthIndex=0;
 const $=id=>document.getElementById(id), euro=n=>Number(n||0).toLocaleString('de-DE',{style:'currency',currency:'EUR'});
 function fresh(){return {months:names.map((name,i)=>({name,items:defaults.map(([type,name2,plan])=>({type,name:name2,plan:(name2==='Bankgebühren'?([0,3,6,9].includes(i)?31.50:0):(i===0?plan:(name2==='Gehalt'?1573.16:plan))),actual:0}))}))};}
 function seed(){data=fresh();data.months[0].items.push({type:'Ausgabe',name:'Einmalig: Handy',plan:162.82,actual:0});for(const i of [3,6,9])data.months[i].items.find(x=>x.name==='Bankgebühren').plan=31.50;}
-function render(){const m=data.months[monthIndex];$('month').value=monthIndex;$('monthHeading').textContent='Monatsplanung – '+m.name+' 2027';$('prevMonth').disabled=monthIndex===0;$('nextMonth').disabled=monthIndex===11;$('items').innerHTML='';m.items.forEach((it,i)=>{const tr=document.createElement('tr');tr.innerHTML='<td>'+it.type+'</td><td><input aria-label="Kategorie" value="'+esc(it.name)+'" data-i="'+i+'" data-k="name"></td><td><input type="number" step=".01" value="'+Number(it.plan||0)+'" data-i="'+i+'" data-k="plan"></td><td><input type="number" step=".01" value="'+Number(it.actual||0)+'" data-i="'+i+'" data-k="actual"></td><td><button class="secondary" data-del="'+i+'">×</button></td>';$('items').appendChild(tr);});$('items').querySelectorAll('input').forEach(el=>el.onchange=()=>{m.items[+el.dataset.i][el.dataset.k]=el.dataset.k==='name'?el.value:Number(el.value);totals();});$('items').querySelectorAll('[data-del]').forEach(el=>el.onclick=()=>{m.items.splice(+el.dataset.del,1);render();});totals();}
+function render(){const m=data.months[monthIndex];$('monthHeading').textContent='Monatsplanung – '+m.name+' 2027';$('currentMonthLabel').textContent=m.name+' 2027';$('items').innerHTML='';m.items.forEach((it,i)=>{const tr=document.createElement('tr');tr.innerHTML='<td>'+it.type+'</td><td><input aria-label="Kategorie" value="'+esc(it.name)+'" data-i="'+i+'" data-k="name"></td><td><input type="number" step=".01" value="'+Number(it.plan||0)+'" data-i="'+i+'" data-k="plan"></td><td><input type="number" step=".01" value="'+Number(it.actual||0)+'" data-i="'+i+'" data-k="actual"></td><td><button class="secondary" data-del="'+i+'">×</button></td>';$('items').appendChild(tr);});$('items').querySelectorAll('input').forEach(el=>el.onchange=()=>{m.items[+el.dataset.i][el.dataset.k]=el.dataset.k==='name'?el.value:Number(el.value);totals();});$('items').querySelectorAll('[data-del]').forEach(el=>el.onclick=()=>{m.items.splice(+el.dataset.del,1);render();});totals();}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function sums(items,key){const inc=items.filter(x=>x.type==='Einnahme').reduce((s,x)=>s+Number(x[key]||0),0);const out=items.filter(x=>x.type!=='Einnahme').reduce((s,x)=>s+Number(x[key]||0),0);return {inc,out,balance:inc-out};}
 function totals(){const a=data.months[monthIndex].items;const p=sums(a,'plan'),v=sums(a,'actual');$('income').textContent=euro(p.inc);$('expenses').textContent=euro(p.out);$('balance').textContent=euro(p.balance);$('actualIncome').textContent=euro(v.inc);$('actualExpenses').textContent=euro(v.out);$('actualBalance').textContent=euro(v.balance);renderYear();}
 function renderYear(){let yp={inc:0,out:0,balance:0},yi={inc:0,out:0,balance:0};$('yearRows').innerHTML='';data.months.forEach(m=>{const p=sums(m.items,'plan'),v=sums(m.items,'actual');yp.inc+=p.inc;yp.out+=p.out;yp.balance+=p.balance;yi.inc+=v.inc;yi.out+=v.out;yi.balance+=v.balance;const tr=document.createElement('tr');tr.innerHTML='<td>'+esc(m.name)+'</td><td>'+euro(p.inc)+'</td><td>'+euro(p.out)+'</td><td>'+euro(p.balance)+'</td><td>'+euro(v.inc)+'</td><td>'+euro(v.out)+'</td><td>'+euro(v.balance)+'</td>';$('yearRows').appendChild(tr);});$('yearIncome').textContent=euro(yp.inc);$('yearExpenses').textContent=euro(yp.out);$('yearBalance').textContent=euro(yp.balance);$('yearActualIncome').textContent=euro(yi.inc);$('yearActualExpenses').textContent=euro(yi.out);$('yearActualBalance').textContent=euro(yi.balance);}
-async function load(){const {data:r,error}=await db.from('user_finance_plans').select('data').eq('user_id',user.id).maybeSingle();if(error)throw error;if(r?.data?.months?.length===12)data=r.data;else{seed();await save();}names.forEach((n,i)=>{const o=document.createElement('option');o.value=i;o.textContent=n;$('month').appendChild(o);});$('auth').classList.add('hidden');$('app').classList.remove('hidden');$('welcome').textContent=user.email;render();}
+async function load(){const {data:r,error}=await db.from('user_finance_plans').select('data').eq('user_id',user.id).maybeSingle();if(error)throw error;if(r?.data?.months?.length===12)data=r.data;else{seed();await save();}$('monthLinks').innerHTML='';names.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>showMonth(i);$('monthLinks').appendChild(b);});$('auth').classList.add('hidden');$('app').classList.remove('hidden');$('welcome').textContent=user.email;render();}
 async function save(){const {error}=await db.from('user_finance_plans').upsert({user_id:user.id,data,updated_at:new Date().toISOString()});if(error)throw error;$('status').textContent='Gespeichert ✓';}
 $('login').onclick=async()=>{const {data:r,error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});$('authmsg').textContent=error?.message||'Angemeldet';if(!error){user=r.user;try{await load();}catch(e){$('authmsg').textContent=e.message;}}};
 $('register').onclick=async()=>{const {error}=await db.auth.signUp({email:$('email').value,password:$('password').value});$('authmsg').textContent=error?.message||'Registrierung gestartet – bitte E-Mail bestätigen.';};
@@ -85,15 +96,49 @@ $('setpassword').onclick=async()=>{const password=$('newpassword').value;if(pass
 db.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){$('resetbox').classList.remove('hidden');$('authmsg').textContent='E-Mail bestätigt. Vergib jetzt dein neues Passwort.';}});
 if(location.hash.includes('type=recovery')||location.search.includes('type=recovery')){$('resetbox').classList.remove('hidden');$('authmsg').textContent='Passwort-Reset erkannt. Bitte neues Passwort eingeben.';}
 $('logout').onclick=async()=>{await db.auth.signOut();location.reload();};
-$('month').onchange=()=>{monthIndex=+$('month').value;render();};
+$('navMenuBtn').onclick=()=>{$('navMenu').classList.toggle('hidden');$('navMenuBtn').setAttribute('aria-expanded',String(!$('navMenu').classList.contains('hidden')));};
+function closeNav(){$('navMenu').classList.add('hidden');$('navMenuBtn').setAttribute('aria-expanded','false');}
+function showMonth(i){monthIndex=i;$('monthPage').classList.remove('hidden');$('monthContent').classList.remove('hidden');$('yearPage').classList.add('hidden');$('documentsPage').classList.add('hidden');closeNav();render();}
+$('navDashboard').onclick=()=>{showMonth(monthIndex);};
+$('navYear').onclick=()=>{$('monthPage').classList.add('hidden');$('monthContent').classList.add('hidden');$('documentsPage').classList.add('hidden');$('yearPage').classList.remove('hidden');closeNav();renderYear();};
+$('navDocs').onclick=async()=>{$('monthPage').classList.add('hidden');$('monthContent').classList.add('hidden');$('yearPage').classList.add('hidden');$('documentsPage').classList.remove('hidden');closeNav();await loadDocuments();};
 function addCategory(type,name){const items=data.months[monthIndex].items;if(items.some(x=>x.type===type&&x.name.toLowerCase()===name.toLowerCase())){$('status').textContent='Diese Kategorie gibt es in diesem Monat bereits.';return;}items.push({type,name,plan:0,actual:0});render();$('categoryMenu').classList.add('hidden');$('addcat').setAttribute('aria-expanded','false');$('status').textContent=name+' wurde hinzugefügt. Betrag eintragen und speichern.';}
 $('addcat').onclick=()=>{const menu=$('categoryMenu');menu.classList.toggle('hidden');$('addcat').setAttribute('aria-expanded',String(!menu.classList.contains('hidden')));};
 $('categoryMenu').querySelectorAll('[data-type]').forEach(btn=>btn.onclick=()=>addCategory(btn.dataset.type,btn.dataset.name));
 $('customCategory').onclick=()=>{const name=prompt('Wie soll die neue Kategorie heißen?');if(!name?.trim())return;const type=prompt('Art eingeben: Ausgabe, Einnahme, Sparen oder Rücklage','Ausgabe')||'Ausgabe';const allowed=['Ausgabe','Einnahme','Sparen','Rücklage'];if(!allowed.includes(type)){alert('Bitte eine gültige Art eingeben.');return;}addCategory(type,name.trim());};
-$('showMonth').onclick=()=>{ $('monthPage').classList.remove('hidden');$('monthContent').classList.remove('hidden');$('yearPage').classList.add('hidden');$('showMonth').classList.add('active');$('showYear').classList.remove('active');};
-$('showYear').onclick=()=>{ $('monthPage').classList.add('hidden');$('monthContent').classList.add('hidden');$('yearPage').classList.remove('hidden');$('showYear').classList.add('active');$('showMonth').classList.remove('active');renderYear();};
-$('prevMonth').onclick=()=>{if(monthIndex>0){monthIndex--;render();}};
-$('nextMonth').onclick=()=>{if(monthIndex<11){monthIndex++;render();}};
+
+
+async function loadDocuments(){
+ $('docList').innerHTML='<p class="muted">Belege werden geladen …</p>';
+ const {data:docs,error}=await db.from('finance_documents').select('*').eq('user_id',user.id).order('created_at',{ascending:false});
+ if(error){$('docList').textContent='Fehler beim Laden: '+error.message;return;}
+ $('docList').innerHTML='';
+ if(!docs?.length){$('docList').innerHTML='<p class="muted">Noch keine Rechnungen oder Quittungen hochgeladen.</p>';return;}
+ for(const d of docs){
+  const {data:signed,error:signErr}=await db.storage.from('finance-documents').createSignedUrl(d.file_path,3600);
+  const card=document.createElement('article');card.className='doc-card';
+  const isImage=/^image\//i.test(d.file_type||'');
+  if(isImage&&!signErr){const img=document.createElement('img');img.src=signed.signedUrl;img.alt=d.file_name;card.appendChild(img);}
+  const title=document.createElement('strong');title.textContent=d.document_type+' · '+d.file_name;card.appendChild(title);
+  const meta=document.createElement('p');meta.className='muted';meta.textContent=[d.document_date||'',d.amount!=null?euro(d.amount):'',d.notes||''].filter(Boolean).join(' · ');card.appendChild(meta);
+  const actions=document.createElement('div');actions.className='doc-actions';
+  if(!signErr){const open=document.createElement('button');open.className='secondary';open.textContent='Öffnen';open.onclick=()=>window.open(signed.signedUrl,'_blank','noopener');actions.appendChild(open);}
+  const del=document.createElement('button');del.className='secondary';del.textContent='Löschen';del.onclick=async()=>{if(!confirm('Diesen Beleg wirklich löschen?'))return;const {error:re}=await db.storage.from('finance-documents').remove([d.file_path]);if(re){alert(re.message);return;}const {error:de}=await db.from('finance_documents').delete().eq('id',d.id);if(de){alert(de.message);return;}await loadDocuments();};actions.appendChild(del);card.appendChild(actions);$('docList').appendChild(card);
+ }
+}
+$('uploadDoc').onclick=async()=>{
+ const file=$('docFile').files?.[0];if(!file){$('docStatus').textContent='Bitte zuerst ein Bild oder PDF auswählen.';return;}
+ if(file.size>10*1024*1024){$('docStatus').textContent='Die Datei ist größer als 10 MB.';return;}
+ if(!(['image/jpeg','image/png','image/webp','application/pdf'].includes(file.type))){$('docStatus').textContent='Bitte JPG, PNG, WEBP oder PDF verwenden.';return;}
+ $('uploadDoc').disabled=true;$('docStatus').textContent='Upload läuft …';
+ const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+ const path=user.id+'/'+Date.now()+'_'+safeName;
+ const {error:upErr}=await db.storage.from('finance-documents').upload(path,file,{contentType:file.type,upsert:false});
+ if(upErr){$('docStatus').textContent='Upload fehlgeschlagen: '+upErr.message;$('uploadDoc').disabled=false;return;}
+ const {error:metaErr}=await db.from('finance_documents').insert({user_id:user.id,document_type:$('docType').value,file_path:path,file_name:file.name,file_type:file.type,document_date:$('docDate').value||null,amount:$('docAmount').value?Number($('docAmount').value):null,notes:$('docNotes').value.trim()||null});
+ if(metaErr){await db.storage.from('finance-documents').remove([path]);$('docStatus').textContent='Speichern fehlgeschlagen: '+metaErr.message;$('uploadDoc').disabled=false;return;}
+ $('docFile').value='';$('docAmount').value='';$('docNotes').value='';$('docStatus').textContent='Beleg sicher hochgeladen ✓';$('uploadDoc').disabled=false;await loadDocuments();
+};
 $('save').onclick=async()=>{try{await save();}catch(e){$('status').textContent='Fehler: '+e.message;}};
 $('export').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='bloody-finanzimperium-2027-backup.json';a.click();URL.revokeObjectURL(url);$('status').textContent='Backup exportiert ✓';};
 $('importBtn').onclick=()=>$('importFile').click();
