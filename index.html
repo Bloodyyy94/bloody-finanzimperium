@@ -75,7 +75,12 @@ td input{max-width:125px;width:100%}.right{text-align:right}.danger{color:#ff696
 </div></div><button class="secondary" id="save">Speichern</button></div>
 <div class="stats"><div class="stat"><small>Geplante Einnahmen</small><strong id="income">0,00 €</strong></div><div class="stat"><small>Geplante Ausgaben</small><strong id="expenses">0,00 €</strong></div><div class="stat"><small>Geplanter Überschuss</small><strong id="balance">0,00 €</strong></div></div></section>
 </div>
-<section class="panel hidden" id="settingsPage"><h2>⚙️ Zentrale Einstellungen</h2><p class="muted">Feste Beträge werden in allen passenden Monaten aktualisiert. Einmalige Ausgaben bleiben unverändert.</p><div id="settingsFields" class="doc-grid"></div><div class="row" style="margin-top:14px"><button id="saveSettings">Einstellungen speichern</button></div><p id="settingsStatus" class="muted"></p></section><section class="panel hidden" id="documentsPage"><div class="row" style="justify-content:space-between"><h2>Rechnungen &amp; Quittungen</h2><span class="muted">Privat gespeichert</span></div><p class="muted">Lade Fotos oder PDF-Dateien deiner Belege hoch. Sie sind nur in deinem Konto sichtbar.</p><div class="row"><label for="docType">Belegart</label><select id="docType"><option>Rechnung</option><option>Quittung</option></select><input id="docDate" type="date" aria-label="Belegdatum"><input id="docAmount" type="number" step=".01" placeholder="Betrag €"><input id="docNotes" type="text" placeholder="Notiz (optional)"></div><div class="row" style="margin-top:10px"><input id="docFile" type="file" accept="image/*,application/pdf"><button id="uploadDoc">Beleg hochladen</button></div><p class="muted">JPG, PNG, WEBP oder PDF · maximal 10 MB je Datei.</p><div id="docStatus" class="muted"></div><h2 style="margin-top:20px">Deine Belege</h2><div id="docList" class="doc-grid"></div></section>
+<section class="panel hidden" id="settingsPage"><h2>⚙️ Zentrale Einstellungen</h2><p class="muted">Feste Beträge werden in allen passenden Monaten aktualisiert. Einmalige Ausgaben bleiben unverändert.</p><div id="settingsFields" class="doc-grid"></div>
+<div class="doc-card" style="margin-top:16px"><h3>➕ Eigene Kategorien hinzufügen</h3><p class="muted">Neue Einnahmen oder Ausgaben werden in allen zwölf Monaten angelegt. Den Betrag kannst du anschließend pro Monat anpassen.</p>
+<div class="row"><select id="newCategoryType" aria-label="Kategorieart"><option value="Einnahme">Einnahme</option><option value="Ausgabe">Ausgabe</option></select><input id="newCategoryName" placeholder="Name der Kategorie" maxlength="60"><input id="newCategoryAmount" type="number" min="0" step=".01" value="0" placeholder="Monatsbetrag €"><button id="addCategory">Kategorie hinzufügen</button></div>
+<div id="customCategoryList" style="margin-top:12px"></div>
+</div>
+<div class="row" style="margin-top:14px"><button id="saveSettings">Einstellungen speichern</button></div><p id="settingsStatus" class="muted"></p></section><section class="panel hidden" id="documentsPage"><div class="row" style="justify-content:space-between"><h2>Rechnungen &amp; Quittungen</h2><span class="muted">Privat gespeichert</span></div><p class="muted">Lade Fotos oder PDF-Dateien deiner Belege hoch. Sie sind nur in deinem Konto sichtbar.</p><div class="row"><label for="docType">Belegart</label><select id="docType"><option>Rechnung</option><option>Quittung</option></select><input id="docDate" type="date" aria-label="Belegdatum"><input id="docAmount" type="number" step=".01" placeholder="Betrag €"><input id="docNotes" type="text" placeholder="Notiz (optional)"></div><div class="row" style="margin-top:10px"><input id="docFile" type="file" accept="image/*,application/pdf"><button id="uploadDoc">Beleg hochladen</button></div><p class="muted">JPG, PNG, WEBP oder PDF · maximal 10 MB je Datei.</p><div id="docStatus" class="muted"></div><h2 style="margin-top:20px">Deine Belege</h2><div id="docList" class="doc-grid"></div></section>
 <section class="panel hidden" id="savingsPage">
 <div class="row" style="justify-content:space-between"><h2>🎯 Sparziele</h2><span class="muted">Deine Rücklagen im Blick</span></div>
 <div class="stats" style="margin:12px 0"><div class="stat"><small>Gesamt gespart</small><strong id="savingsCurrent">0,00 €</strong></div><div class="stat"><small>Zielsumme</small><strong id="savingsTarget">0,00 €</strong></div><div class="stat"><small>Noch benötigt</small><strong id="savingsRemaining">0,00 €</strong></div></div>
@@ -374,7 +379,36 @@ $('saveInvoice').onclick=async()=>{
 $('cancelInvoiceEdit').onclick=()=>{resetInvoiceForm();$('invoiceStatus').textContent='Formular zurückgesetzt.';};
 const settingDefs=[['salaryJan','Gehalt Januar'],['salaryFromFeb','Gehalt Februar–Dezember'],['Miete','Miete'],['Strom','Strom'],['Handy','Handy'],['Festnetz','Festnetz'],['Ticket','Ticket'],['Abos','Abos'],['Bankgebühren','Bankgebühren'],['Lebensmittel','Lebensmittel'],['Tabak','Tabak'],['Sparen','Sparen'],['Nebenkosten-Rücklage','Nebenkosten-Rücklage']];
 function getSettings(){if(!data.settings){data.settings={};settingDefs.forEach(([key])=>{if(key==='salaryJan')data.settings[key]=Number(data.months[0].items.find(x=>x.name==='Gehalt')?.plan??1525.04);else if(key==='salaryFromFeb')data.settings[key]=Number(data.months[1].items.find(x=>x.name==='Gehalt')?.plan??1573.16);else data.settings[key]=Number(data.months[0].items.find(x=>x.name===key)?.plan??0);});}return data.settings;}
-function renderSettings(){const s=getSettings();$('settingsFields').innerHTML='';settingDefs.forEach(([key,label])=>{const box=document.createElement('label');box.className='doc-card';box.textContent=label;const input=document.createElement('input');input.type='number';input.step='.01';input.min='0';input.value=Number(s[key]||0).toFixed(2);input.dataset.setting=key;input.style.display='block';input.style.width='100%';input.style.marginTop='8px';box.appendChild(input);$('settingsFields').appendChild(box);});}
+function renderCustomCategories(){
+ const box=$('customCategoryList');box.innerHTML='';
+ const cats=getSettings().customCategories||[];
+ if(!cats.length){box.textContent='Noch keine eigenen Kategorien angelegt.';return;}
+ cats.forEach(cat=>{
+  const row=document.createElement('div');row.className='row';row.style.justifyContent='space-between';row.style.padding='7px 0';
+  const label=document.createElement('span');label.textContent=(cat.type==='Einnahme'?'🟢 Einnahme: ':'🔴 Ausgabe: ')+cat.name;row.appendChild(label);
+  const del=document.createElement('button');del.className='secondary';del.textContent='Kategorie entfernen';del.onclick=async()=>{
+   if(!confirm('Kategorie „'+cat.name+'“ aus allen Monaten entfernen?'))return;
+   data.months.forEach(m=>{m.items=m.items.filter(it=>!(it.customCategoryId===cat.id));});
+   data.settings.customCategories=cats.filter(x=>x.id!==cat.id);
+   try{await save();renderCustomCategories();render();$('settingsStatus').textContent='Kategorie aus allen Monaten entfernt ✓';}catch(e){$('settingsStatus').textContent='Fehler: '+e.message;}
+  };row.appendChild(del);box.appendChild(row);
+ });
+}
+function renderSettings(){const s=getSettings();$('settingsFields').innerHTML='';settingDefs.forEach(([key,label])=>{const box=document.createElement('label');box.className='doc-card';box.textContent=label;const input=document.createElement('input');input.type='number';input.step='.01';input.min='0';input.value=Number(s[key]||0).toFixed(2);input.dataset.setting=key;input.style.display='block';input.style.width='100%';input.style.marginTop='8px';box.appendChild(input);$('settingsFields').appendChild(box);});renderCustomCategories();}
+$('addCategory').onclick=async()=>{
+ const type=$('newCategoryType').value,name=$('newCategoryName').value.trim(),amount=Number($('newCategoryAmount').value||0);
+ if(!name){$('settingsStatus').textContent='Bitte einen Kategorienamen eingeben.';return;}
+ if(!Number.isFinite(amount)||amount<0){$('settingsStatus').textContent='Bitte einen gültigen Betrag eingeben.';return;}
+ const cats=getSettings().customCategories||(getSettings().customCategories=[]);
+ if(cats.some(x=>x.name.toLocaleLowerCase()===name.toLocaleLowerCase())){$('settingsStatus').textContent='Diese Kategorie existiert bereits.';return;}
+ const id='custom-'+Date.now();
+ cats.push({id,type,name});
+ data.months.forEach(m=>m.items.push({type,name,plan:amount,done:false,customCategoryId:id}));
+ const btn=$('addCategory');btn.disabled=true;
+ try{await save();$('newCategoryName').value='';$('newCategoryAmount').value='0';renderCustomCategories();render();$('settingsStatus').textContent='Kategorie in allen zwölf Monaten angelegt ✓';}
+ catch(e){data.months.forEach(m=>{m.items=m.items.filter(it=>it.customCategoryId!==id);});cats.pop();$('settingsStatus').textContent='Speichern fehlgeschlagen: '+e.message;}
+ finally{btn.disabled=false;}
+};
 $('saveSettings').onclick=async()=>{const s=getSettings();$('settingsFields').querySelectorAll('[data-setting]').forEach(el=>s[el.dataset.setting]=Number(el.value||0));data.months.forEach((m,i)=>m.items.forEach(it=>{if(it.name==='Gehalt')it.plan=i===0?s.salaryJan:s.salaryFromFeb;else if(Object.prototype.hasOwnProperty.call(s,it.name))it.plan=it.name==='Bankgebühren'?([0,3,6,9].includes(i)?s[it.name]:0):s[it.name];}));try{await save();$('settingsStatus').textContent='Zentrale Beträge gespeichert und in allen Monaten aktualisiert ✓';renderYear();}catch(e){$('settingsStatus').textContent='Fehler: '+e.message;}};
 
 $('save').onclick=async()=>{try{await save();}catch(e){$('status').textContent='Fehler: '+e.message;}};
