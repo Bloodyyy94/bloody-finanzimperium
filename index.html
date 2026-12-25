@@ -47,7 +47,7 @@ td input{max-width:125px;width:100%}.right{text-align:right}.danger{color:#ff696
 <div class="row"><input id="email" type="email" placeholder="E-Mail"><input id="password" type="password" placeholder="Passwort"><button id="login">Anmelden</button><button class="secondary" id="register">Registrieren</button></div><p><button class="secondary" id="forgot">Passwort vergessen?</button></p><div id="resetbox" class="hidden"><p class="muted">Neues Passwort festlegen:</p><div class="row"><input id="newpassword" type="password" placeholder="Neues Passwort"><button id="setpassword">Passwort speichern</button></div></div><p id="authmsg" class="muted"></p>
 </section>
 <div id="app" class="hidden">
-<section class="panel"><div class="row" style="justify-content:space-between"><div><h2>Finanzübersicht</h2><span class="muted" id="welcome"></span></div><div class="row"><div class="top-menu"><button id="navMenuBtn" aria-label="Navigation öffnen" aria-expanded="false">⋮</button><div id="navMenu" class="dropup-menu hidden"><div class="menu-title">Navigation</div><button id="navDashboard">Dashboard</button><div class="menu-title">Monate 2027</div><div class="nav-months" id="monthLinks"></div><button id="navYear">Jahresübersicht</button><button id="navDocs">Rechnungen &amp; Quittungen</button><button id="navSettings">Einstellungen</button><button id="navLogout">Abmelden</button></div></div></div></div>
+<section class="panel"><div class="row" style="justify-content:space-between"><div><h2>Finanzübersicht</h2><span class="muted" id="welcome"></span></div><div class="row"><div class="top-menu"><button id="navMenuBtn" aria-label="Navigation öffnen" aria-expanded="false">⋮</button><div id="navMenu" class="dropup-menu hidden"><div class="menu-title">Navigation</div><button id="navDashboard">Dashboard</button><div class="menu-title">Monate 2027</div><div class="nav-months" id="monthLinks"></div><button id="navYear">Jahresübersicht</button><button id="navGroceries">🛒 Lebensmittel &amp; Einkäufe</button><button id="navDocs">Rechnungen &amp; Quittungen</button><button id="navSettings">Einstellungen</button><button id="navLogout">Abmelden</button></div></div></div></div>
 <div id="monthPage">
 <div class="row" style="justify-content:space-between;margin:12px 0"><strong id="currentMonthLabel">Januar 2027</strong><span class="muted">Monat über ⋮ wechseln</span></div>
 <div class="row" style="justify-content:flex-end;margin-bottom:12px"><div class="dropup"><button id="addcat" aria-expanded="false">+ Kategorie hinzufügen ▴</button><div id="categoryMenu" class="dropup-menu hidden">
@@ -60,6 +60,20 @@ td input{max-width:125px;width:100%}.right{text-align:right}.danger{color:#ff696
 <div class="stats"><div class="stat"><small>Geplante Einnahmen</small><strong id="income">0,00 €</strong></div><div class="stat"><small>Geplante Ausgaben</small><strong id="expenses">0,00 €</strong></div><div class="stat"><small>Geplanter Überschuss</small><strong id="balance">0,00 €</strong></div></div></section>
 </div>
 <section class="panel hidden" id="settingsPage"><h2>⚙️ Zentrale Einstellungen</h2><p class="muted">Feste Beträge werden in allen passenden Monaten aktualisiert. Einmalige Ausgaben bleiben unverändert.</p><div id="settingsFields" class="doc-grid"></div><div class="row" style="margin-top:14px"><button id="saveSettings">Einstellungen speichern</button></div><p id="settingsStatus" class="muted"></p></section><section class="panel hidden" id="documentsPage"><div class="row" style="justify-content:space-between"><h2>Rechnungen &amp; Quittungen</h2><span class="muted">Privat gespeichert</span></div><p class="muted">Lade Fotos oder PDF-Dateien deiner Belege hoch. Sie sind nur in deinem Konto sichtbar.</p><div class="row"><label for="docType">Belegart</label><select id="docType"><option>Rechnung</option><option>Quittung</option></select><input id="docDate" type="date" aria-label="Belegdatum"><input id="docAmount" type="number" step=".01" placeholder="Betrag €"><input id="docNotes" type="text" placeholder="Notiz (optional)"></div><div class="row" style="margin-top:10px"><input id="docFile" type="file" accept="image/*,application/pdf"><button id="uploadDoc">Beleg hochladen</button></div><p class="muted">JPG, PNG, WEBP oder PDF · maximal 10 MB je Datei.</p><div id="docStatus" class="muted"></div><h2 style="margin-top:20px">Deine Belege</h2><div id="docList" class="doc-grid"></div></section>
+<section class="panel hidden" id="groceryPage">
+<div class="row" style="justify-content:space-between"><h2>🛒 Lebensmittel &amp; Einkäufe</h2><span class="muted">Quittungen privat gespeichert</span></div>
+<p class="muted">Quittung fotografieren oder PDF auswählen. Die Texterkennung läuft direkt in deinem Browser; das Bild wird nicht an einen OCR-Dienst geschickt. Prüfe die erkannten Angaben vor dem Speichern.</p>
+<div class="stats" style="margin:12px 0"><div class="stat"><small>Monatsbudget Lebensmittel</small><strong id="groceryBudget">0,00 €</strong></div><div class="stat"><small>Erfasste Einkäufe</small><strong id="grocerySpent">0,00 €</strong></div><div class="stat"><small>Restbudget</small><strong id="groceryRemaining">0,00 €</strong></div></div>
+<div class="doc-card">
+<div class="row"><input id="groceryFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><button id="scanGrocery">Quittung auslesen</button></div>
+<p id="groceryOcrStatus" class="muted">Noch keine Quittung ausgewählt.</p>
+<div id="groceryReview" class="hidden">
+<div class="row" style="margin:10px 0"><label>Supermarkt <input id="groceryStore" placeholder="z. B. Aldi, Lidl, Rewe"></label><label>Datum <input id="groceryDate" type="date"></label><label>Gesamtbetrag € <input id="groceryTotal" type="number" step=".01"></label></div>
+<h3>Erkannte Produkte (bitte kontrollieren)</h3><div style="overflow-x:auto"><table><thead><tr><th>Produkt</th><th>Menge</th><th>Einzelpreis €</th><th>Gesamt €</th><th></th></tr></thead><tbody id="groceryItems"></tbody></table></div>
+<div class="row" style="margin-top:10px"><button class="secondary" id="addGroceryItem">+ Produkt</button><button id="saveGrocery">Einkauf speichern</button></div>
+</div></div>
+<h2 style="margin-top:20px">Erfasste Einkäufe</h2><div id="groceryList" class="doc-grid"></div>
+</section>
 <section class="panel hidden" id="yearPage"><div class="row" style="justify-content:space-between"><h2>Jahresübersicht 2027</h2><div class="row"><button class="secondary" id="export">Backup exportieren</button><button class="secondary" id="importBtn">Backup importieren</button><input id="importFile" type="file" accept="application/json" class="hidden"></div></div><div class="stats" style="margin-bottom:14px"><div class="stat"><small>Jahresplan Einnahmen</small><strong id="yearIncome">0,00 €</strong></div><div class="stat"><small>Jahresplan Ausgaben</small><strong id="yearExpenses">0,00 €</strong></div><div class="stat"><small>Jahresplan Überschuss</small><strong id="yearBalance">0,00 €</strong></div></div><div style="overflow-x:auto"><table><thead><tr><th>Monat</th><th>Plan Einnahmen</th><th>Plan Ausgaben</th><th>Plan Saldo</th></tr></thead><tbody id="yearRows"></tbody></table></div></section>
 <div id="monthContent">
 <section class="panel"><h2 id="monthHeading">Monatsplanung</h2><p class="muted">Deine geplanten Beträge und der Erledigt-Status – getrennt pro Monat.</p>
@@ -70,6 +84,9 @@ td input{max-width:125px;width:100%}.right{text-align:right}.danger{color:#ff696
 </div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script>if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";</script>
 <script>
 const SUPABASE_URL='https://ejdzqdquunjcflozafyb.supabase.co';
 const SUPABASE_KEY='sb_publishable_iODMsIXcOeOgJTrckmw0IA_MBfa5CJn';
@@ -100,8 +117,8 @@ $('navMenuBtn').onclick=()=>{$('navMenu').classList.toggle('hidden');$('navMenuB
 function closeNav(){$('navMenu').classList.add('hidden');$('navMenuBtn').setAttribute('aria-expanded','false');}
 function showMonth(i){monthIndex=i;hidePages();$('monthPage').classList.remove('hidden');$('monthContent').classList.remove('hidden');closeNav();render();}
 $('navDashboard').onclick=()=>{showMonth(monthIndex);};
-$('navYear').onclick=()=>{hidePages();$('yearPage').classList.remove('hidden');closeNav();renderYear();};
-$('navDocs').onclick=async()=>{hidePages();$('documentsPage').classList.remove('hidden');closeNav();await loadDocuments();}; $('navSettings').onclick=()=>{hidePages();$('settingsPage').classList.remove('hidden');closeNav();renderSettings();}; function hidePages(){$('monthPage').classList.add('hidden');$('monthContent').classList.add('hidden');$('yearPage').classList.add('hidden');$('documentsPage').classList.add('hidden');$('settingsPage').classList.add('hidden');}
+$('navYear').onclick=()=>{hidePages();$('yearPage').classList.remove('hidden');closeNav();renderYear();}; $('navGroceries').onclick=async()=>{hidePages();$('groceryPage').classList.remove('hidden');closeNav();await loadGroceries();};
+$('navDocs').onclick=async()=>{hidePages();$('documentsPage').classList.remove('hidden');closeNav();await loadDocuments();}; $('navSettings').onclick=()=>{hidePages();$('settingsPage').classList.remove('hidden');closeNav();renderSettings();}; function hidePages(){$('monthPage').classList.add('hidden');$('monthContent').classList.add('hidden');$('yearPage').classList.add('hidden');$('groceryPage').classList.add('hidden');$('documentsPage').classList.add('hidden');$('settingsPage').classList.add('hidden');}
 function addCategory(type,name){const items=data.months[monthIndex].items;if(items.some(x=>x.type===type&&x.name.toLowerCase()===name.toLowerCase())){$('status').textContent='Diese Kategorie gibt es in diesem Monat bereits.';return;}items.push({type,name,plan:0,done:false});render();$('categoryMenu').classList.add('hidden');$('addcat').setAttribute('aria-expanded','false');$('status').textContent=name+' wurde hinzugefügt. Betrag eintragen und speichern.';}
 $('addcat').onclick=()=>{const menu=$('categoryMenu');menu.classList.toggle('hidden');$('addcat').setAttribute('aria-expanded',String(!menu.classList.contains('hidden')));};
 $('categoryMenu').querySelectorAll('[data-type]').forEach(btn=>btn.onclick=()=>addCategory(btn.dataset.type,btn.dataset.name));
@@ -149,6 +166,94 @@ $('save').onclick=async()=>{try{await save();}catch(e){$('status').textContent='
 $('export').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='bloody-finanzimperium-2027-backup.json';a.click();URL.revokeObjectURL(url);$('status').textContent='Backup exportiert ✓';};
 $('importBtn').onclick=()=>$('importFile').click();
 $('importFile').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(!Array.isArray(parsed.months)||parsed.months.length!==12||!parsed.months.every(m=>Array.isArray(m.items)))throw new Error('Das Backup hat nicht das erwartete Format.');if(!confirm('Das aktuelle Finanzjahr durch dieses Backup ersetzen?'))return;data=parsed;render();await save();$('status').textContent='Backup importiert und gespeichert ✓';}catch(err){$('status').textContent='Import fehlgeschlagen: '+err.message;}finally{e.target.value='';}};
+
+let pendingGroceryFile=null,pendingGroceryText='';
+function moneyFromText(s){return Number(String(s).replace(/\\./g,'').replace(',','.'));}
+function parseGroceryText(text){
+ const lines=text.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
+ const dateMatch=text.match(/\\b(\\d{2})[.\\/](\\d{2})[.\\/](\\d{2,4})\\b/);
+ let date='';if(dateMatch){let y=dateMatch[3];if(y.length===2)y='20'+y;date=y+'-'+dateMatch[2]+'-'+dateMatch[1];}
+ let store=lines.slice(0,4).find(x=>/(aldi|lidl|rewe|edeka|kaufland|netto|penny|dm|rossmann|real|trinkgut)/i.test(x))||lines[0]||'Supermarkt';
+ const amounts=[...text.matchAll(/(\\d{1,4}[,.]\\d{2})\\s*€?/g)].map(m=>moneyFromText(m[1]));
+ let total=amounts.length?amounts[amounts.length-1]:0;
+ for(const line of lines){if(/(summe|gesamt|zu zahlen|zahlbetrag|total|endbetrag)/i.test(line)){const m=line.match(/(\\d{1,4}[,.]\\d{2})\\s*€?/);if(m)total=moneyFromText(m[1]);}}
+ const items=[];
+ for(const line of lines){
+  if(/(summe|gesamt|zu zahlen|zahlbetrag|total|endbetrag|mwst|ust|ec[- ]?cash|visa|mastercard|gegeben|rückgeld|kartenzahlung|barzahlung)/i.test(line))continue;
+  const m=line.match(/^(.{2,48}?)\\s+(\\d+(?:[,.]\\d+)?)\\s*(?:x|\\*)?\\s*(\\d{1,4}[,.]\\d{2})\\s*€?$/i);
+  if(m){const name=m[1].replace(/[|]/g,'').trim();const amount=moneyFromText(m[3]);if(name&&!/^\\d+$/.test(name)&&amount>0)items.push({name,quantity:Number(m[2].replace(',','.')),unit:amount,total:amount});continue;}
+  const end=line.match(/^(.{3,48}?)\\s+(\\d{1,4}[,.]\\d{2})\\s*€?$/);
+  if(end&&!/(\\d{2}[.\\/]\\d{2})/.test(end[1])){const name=end[1].replace(/[|]/g,'').trim();const amount=moneyFromText(end[2]);if(name&&!/^(summe|rabatt|pfand|mwst|steuer)/i.test(name)&&amount>0)items.push({name,quantity:1,unit:amount,total:amount});}
+ }
+ return {store,date,total,items};
+}
+function renderGroceryItems(items){
+ $('groceryItems').innerHTML='';
+ items.forEach((it,i)=>{const tr=document.createElement('tr');tr.innerHTML='<td><input data-g="name" data-i="'+i+'" value="'+esc(it.name||'')+'" aria-label="Produkt"></td><td><input data-g="quantity" data-i="'+i+'" type="number" step=".01" value="'+Number(it.quantity||1)+'"></td><td><input data-g="unit" data-i="'+i+'" type="number" step=".01" value="'+Number(it.unit||0)+'"></td><td><input data-g="total" data-i="'+i+'" type="number" step=".01" value="'+Number(it.total||0)+'"></td><td><button class="secondary" data-gdel="'+i+'">×</button></td>';$('groceryItems').appendChild(tr);});
+ $('groceryItems').querySelectorAll('[data-g]').forEach(el=>el.onchange=()=>{const it=items[+el.dataset.i],k=el.dataset.g;it[k]=k==='name'?el.value:Number(el.value);});
+ $('groceryItems').querySelectorAll('[data-gdel]').forEach(el=>el.onclick=()=>{items.splice(+el.dataset.gdel,1);renderGroceryItems(items);});
+}
+let pendingGroceryItems=[];
+$('scanGrocery').onclick=async()=>{
+ const file=$('groceryFile').files?.[0];if(!file){$('groceryOcrStatus').textContent='Bitte zuerst eine Quittung auswählen.';return;}
+ if(file.size>10*1024*1024){$('groceryOcrStatus').textContent='Die Datei ist größer als 10 MB.';return;}
+ pendingGroceryFile=file;$('scanGrocery').disabled=true;$('groceryOcrStatus').textContent='Texterkennung läuft …';
+ try{
+  let sources=[];
+  if(file.type==='application/pdf'){
+   if(!window.pdfjsLib)throw new Error('PDF-Erkennung konnte nicht geladen werden. Bitte als Foto (JPG/PNG) versuchen.');
+   const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+   for(let p=1;p<=Math.min(pdf.numPages,5);p++){const page=await pdf.getPage(p),vp=page.getViewport({scale:2}),canvas=document.createElement('canvas');canvas.width=vp.width;canvas.height=vp.height;await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;sources.push(canvas);}
+  }else sources=[file];
+  const parts=[];
+  for(const src of sources){const result=await Tesseract.recognize(src,'deu+eng');parts.push(result.data.text||'');}
+  pendingGroceryText=parts.join('\\n');const parsed=parseGroceryText(pendingGroceryText);
+  $('groceryStore').value=parsed.store;$('groceryDate').value=parsed.date||new Date().toISOString().slice(0,10);$('groceryTotal').value=parsed.total||'';
+  pendingGroceryItems=parsed.items;renderGroceryItems(pendingGroceryItems);$('groceryReview').classList.remove('hidden');
+  $('groceryOcrStatus').textContent='Erkennung abgeschlossen. Bitte Supermarkt, Datum, Betrag und Produkte kontrollieren.';
+ }catch(e){$('groceryOcrStatus').textContent='Texterkennung fehlgeschlagen: '+e.message;}finally{$('scanGrocery').disabled=false;}
+};
+$('addGroceryItem').onclick=()=>{pendingGroceryItems.push({name:'',quantity:1,unit:0,total:0});renderGroceryItems(pendingGroceryItems);};
+function groceryMonthKey(date){return String(date||'').slice(0,7);}
+async function loadGroceries(){
+ $('groceryList').innerHTML='<p class="muted">Einkäufe werden geladen …</p>';
+ const month='2027-'+String(monthIndex+1).padStart(2,'0');
+ const {data:docs,error}=await db.from('grocery_receipts').select('*').eq('user_id',user.id).order('receipt_date',{ascending:false});
+ if(error){$('groceryList').textContent='Fehler: '+error.message;return;}
+ const inMonth=(docs||[]).filter(d=>groceryMonthKey(d.receipt_date)===month),spent=inMonth.reduce((s,d)=>s+Number(d.total_amount||0),0);
+ const budget=Number(data.months[monthIndex].items.find(x=>x.name.toLowerCase()==='lebensmittel')?.plan||0);
+ $('groceryBudget').textContent=euro(budget);$('grocerySpent').textContent=euro(spent);$('groceryRemaining').textContent=euro(budget-spent);
+ $('groceryList').innerHTML='';
+ if(!docs?.length){$('groceryList').innerHTML='<p class="muted">Noch keine Einkäufe erfasst.</p>';return;}
+ for(const d of docs){
+  const card=document.createElement('article');card.className='doc-card';
+  const h=document.createElement('strong');h.textContent=(d.store_name||'Supermarkt')+' · '+euro(d.total_amount);card.appendChild(h);
+  const meta=document.createElement('p');meta.className='muted';meta.textContent=d.receipt_date||'';card.appendChild(meta);
+  const {data:items}=await db.from('grocery_receipt_items').select('*').eq('receipt_id',d.id).eq('user_id',user.id);
+  if(items?.length){const list=document.createElement('ul');items.forEach(it=>{const li=document.createElement('li');li.textContent=it.item_name+' · '+Number(it.quantity||1)+' × '+euro(it.unit_price)+' = '+euro(it.line_total);list.appendChild(li);});card.appendChild(list);}
+  const actions=document.createElement('div');actions.className='doc-actions';
+  if(d.file_path){const {data:signed}=await db.storage.from('finance-documents').createSignedUrl(d.file_path,3600);if(signed?.signedUrl){const open=document.createElement('button');open.className='secondary';open.textContent='Quittung öffnen';open.onclick=()=>window.open(signed.signedUrl,'_blank','noopener');actions.appendChild(open);}}
+  const del=document.createElement('button');del.className='secondary';del.textContent='Löschen';del.onclick=async()=>{if(!confirm('Diesen Einkauf samt Produkten löschen?'))return;if(d.file_path)await db.storage.from('finance-documents').remove([d.file_path]);await db.from('grocery_receipt_items').delete().eq('receipt_id',d.id).eq('user_id',user.id);const {error:de}=await db.from('grocery_receipts').delete().eq('id',d.id).eq('user_id',user.id);if(de)alert(de.message);else await loadGroceries();};actions.appendChild(del);card.appendChild(actions);$('groceryList').appendChild(card);
+ }
+}
+$('saveGrocery').onclick=async()=>{
+ const store=$('groceryStore').value.trim(),date=$('groceryDate').value,total=Number($('groceryTotal').value);
+ if(!pendingGroceryFile||!store||!date||!(total>0)){alert('Bitte Quittung, Supermarkt, Datum und Gesamtbetrag prüfen.');return;}
+ const btn=$('saveGrocery');btn.disabled=true;
+ try{
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await pendingGroceryFile.arrayBuffer()))).map(x=>x.toString(16).padStart(2,'0')).join('');
+  const {data:dup}=await db.from('grocery_receipts').select('id').eq('user_id',user.id).eq('file_hash',hash).maybeSingle();
+  if(dup)throw new Error('Diese Quittung wurde bereits erfasst.');
+  const safe=pendingGroceryFile.name.replace(/[^a-zA-Z0-9._-]/g,'_'),path=user.id+'/groceries/'+Date.now()+'_'+safe;
+  const {error:up}=await db.storage.from('finance-documents').upload(path,pendingGroceryFile,{contentType:pendingGroceryFile.type,upsert:false});if(up)throw up;
+  const {data:receipt,error:ins}=await db.from('grocery_receipts').insert({user_id:user.id,store_name:store,receipt_date:date,total_amount:total,file_path:path,file_hash:hash,ocr_text:pendingGroceryText}).select().single();
+  if(ins){await db.storage.from('finance-documents').remove([path]);throw ins;}
+  const rows=pendingGroceryItems.filter(x=>x.name.trim()).map(x=>({receipt_id:receipt.id,user_id:user.id,item_name:x.name.trim(),quantity:Number(x.quantity||1),unit_price:Number(x.unit||0),line_total:Number(x.total||0)}));
+  if(rows.length){const {error:ie}=await db.from('grocery_receipt_items').insert(rows);if(ie)throw ie;}
+  $('groceryOcrStatus').textContent='Einkauf gespeichert ✓';$('groceryReview').classList.add('hidden');$('groceryFile').value='';pendingGroceryFile=null;pendingGroceryItems=[];await loadGroceries();
+ }catch(e){$('groceryOcrStatus').textContent='Speichern fehlgeschlagen: '+e.message;}finally{btn.disabled=false;}
+};
+
 db.auth.getSession().then(async({data:r})=>{if(r.session){user=r.session.user;try{await load();}catch(e){$('authmsg').textContent=e.message;}}});
 </script>
 </body></html>
