@@ -472,7 +472,7 @@ async function renderDashboard(){
  const month=data.months[monthIndex],p=sums(month.items);
  $('dashboardMonth').textContent=month.name+' 2027';
  $('dashIncome').textContent=euro(p.inc);$('dashExpenses').textContent=euro(p.out);$('dashBalance').textContent=euro(p.balance);
- const done=month.items.filter(x=>x.done).reduce((s,x)=>s+Number(x.plan||0),0),remaining=month.items.filter(x=>!x.done).reduce((s,x)=>s+Number(x.plan||0),0);
+ const expenseItems=month.items.filter(x=>x.type!=='Einnahme'),done=expenseItems.filter(x=>x.done).reduce((s,x)=>s+Number(x.plan||0),0),remaining=expenseItems.filter(x=>!x.done).reduce((s,x)=>s+Number(x.plan||0),0);
  $('dashDone').textContent=euro(done);$('dashRemaining').textContent=euro(remaining);
  await renderBudgetWarnings();
  $('dashInvoiceList').textContent='Rechnungen werden geladen …';
