@@ -36,7 +36,7 @@ td input{max-width:125px;width:100%}.right{text-align:right}.danger{color:#ff696
 .nav-months button{text-align:center}
 @media(max-width:600px){.nav-months{grid-template-columns:repeat(2,1fr)}}
 .menu-title{font-size:12px;color:#aaa;padding:7px 9px;text-transform:uppercase;letter-spacing:.08em}
-@media(max-width:600px){main{padding:12px}th:nth-child(2),td:nth-child(2){display:none}.brand{font-size:22px}}
+@media(max-width:600px){main{padding:12px}.brand{font-size:22px}}
 
 /* BLOODY HAUSHALTSBUCH — red/black visual refresh */
 :root{--bg:#080707;--panel:#151112;--line:#3a2529;--red:#ed1835;--muted:#b9aeb1;--blood:#9d071d}
@@ -177,6 +177,7 @@ main{width:auto;max-width:1220px;margin:0 auto;padding:22px 24px 40px}
  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:480px){.stats{grid-template-columns:1fr}}
+@media(max-width:600px){.month-table-scroll table{min-width:520px}.month-table-scroll th:nth-child(2),.month-table-scroll td:nth-child(2){display:table-cell}}
 
 
 /* Original user-approved SVG header, assembled from small source parts */
@@ -268,7 +269,7 @@ main{width:auto;max-width:1220px;margin:0 auto;padding:22px 24px 40px}
 <section class="panel hidden" id="yearPage"><div class="row" style="justify-content:space-between"><h2>Jahresübersicht 2027</h2><div class="row"><button class="secondary" id="export">JSON-Backup</button><button class="secondary" id="exportExcel">Excel-Backup (.xlsx)</button><button class="secondary" id="importBtn">Backup importieren</button><input id="importFile" type="file" accept="application/json" class="hidden"></div></div><div class="stats" style="margin-bottom:14px"><div class="stat"><small>Jahresplan Einnahmen</small><strong id="yearIncome">0,00 €</strong></div><div class="stat"><small>Jahresplan Ausgaben</small><strong id="yearExpenses">0,00 €</strong></div><div class="stat"><small>Jahresplan Überschuss</small><strong id="yearBalance">0,00 €</strong></div></div><div style="overflow-x:auto"><table><thead><tr><th>Monat</th><th>Plan Einnahmen</th><th>Plan Ausgaben</th><th>Plan Saldo</th></tr></thead><tbody id="yearRows"></tbody></table></div></section>
 <div id="monthContent">
 <section class="panel"><h2 id="monthHeading">Monatsplanung</h2><p class="muted">Deine geplanten Beträge und der Erledigt-Status – getrennt pro Monat.</p>
-<div style="overflow-x:auto"><table><thead><tr><th>Art</th><th>Kategorie</th><th>Plan (€)</th><th>Erledigt</th><th></th></tr></thead><tbody id="items"></tbody></table></div>
+<div class="month-table-scroll" style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table><thead><tr><th>Art</th><th>Kategorie</th><th>Plan (€)</th><th>Erledigt</th><th></th></tr></thead><tbody id="items"></tbody></table></div>
 </section>
 </div>
 <p id="status" class="muted"></p>
