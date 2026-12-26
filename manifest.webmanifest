@@ -1,6 +1,6 @@
 {
-  "name": "Bloody Haushaltsbuch 2027",
-  "short_name": "Bloody Haushalt",
+  "name": "Bloody Hausplan",
+  "short_name": "Bloody Hausplan",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#080707",
