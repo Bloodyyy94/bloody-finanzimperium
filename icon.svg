@@ -1,1 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="90" fill="#090909"/><path d="M125 85h155c91 0 139 45 139 119 0 47-24 81-66 99l83 124H319l-66-105h-35v105H125V85zm93 80v80h58c30 0 48-13 48-40s-18-40-48-40h-58z" fill="#e02020"/><path d="M82 430h348" stroke="#e02020" stroke-width="14" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#211317"/><stop offset=".52" stop-color="#080708"/><stop offset="1" stop-color="#260710"/></linearGradient>
+ <linearGradient id="silver" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#9b9b9b"/><stop offset="1" stop-color="#414141"/></linearGradient>
+ <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff314b"/><stop offset="1" stop-color="#790016"/></linearGradient>
+ <linearGradient id="cash" x2="1" y2="1"><stop stop-color="#d8e6b6"/><stop offset="1" stop-color="#5a8150"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <clipPath id="clip"><rect x="8" y="8" width="496" height="496" rx="76"/></clipPath>
+</defs>
+<g clip-path="url(#clip)">
+ <rect width="512" height="512" fill="url(#bg)"/>
+ <path d="M0 400L512 300M0 440L512 340M0 480L512 380" stroke="#51454a" stroke-width="2" opacity=".3"/>
+ <g fill="#b00022" opacity=".9">
+  <circle cx="52" cy="170" r="8"/><circle cx="82" cy="195" r="4"/><circle cx="460" cy="170" r="7"/><circle cx="435" cy="205" r="4"/><circle cx="466" cy="300" r="9"/><circle cx="38" cy="320" r="5"/>
+  <path d="M50 180q-12 24 0 39q12-15 0-39M456 180q-12 24 0 39q12-15 0-39M470 310q-10 22 0 35q10-13 0-35"/>
+ </g>
+ <path d="M95 240L256 98L417 240" fill="none" stroke="#4a101c" stroke-width="30" stroke-linejoin="round"/>
+ <path d="M95 230L256 88L417 230" fill="none" stroke="url(#silver)" stroke-width="17" stroke-linejoin="round"/>
+ <path d="M135 225V350H377V225" fill="#100c0e" stroke="url(#silver)" stroke-width="10"/>
+ <path d="M225 350V270Q256 235 287 270V350" fill="#1a0b10" stroke="#777" stroke-width="6"/>
+ <g filter="url(#glow)"><rect x="236" y="257" width="16" height="16" fill="#ed1835"/><rect x="260" y="257" width="16" height="16" fill="#ed1835"/><rect x="236" y="281" width="16" height="16" fill="#ed1835"/><rect x="260" y="281" width="16" height="16" fill="#ed1835"/></g>
+ <text x="256" y="67" text-anchor="middle" fill="#f32340" stroke="#650014" stroke-width="1.5" paint-order="stroke" font-family="Georgia,serif" font-size="54" font-weight="900" font-style="italic" letter-spacing="1">Bloody</text>
+ <text x="256" y="390" text-anchor="middle" fill="url(#silver)" stroke="#26070d" stroke-width="5" paint-order="stroke" font-family="Georgia,serif" font-size="67" font-weight="900">Hausplan</text>
+ <g transform="translate(30 402) rotate(-13)">
+  <rect x="0" y="0" width="142" height="72" rx="5" fill="#e0e6c6" stroke="#263b2b" stroke-width="4"/>
+  <rect x="13" y="8" width="142" height="72" rx="5" fill="url(#cash)" stroke="#263b2b" stroke-width="4"/>
+  <rect x="26" y="16" width="142" height="72" rx="5" fill="url(#cash)" stroke="#263b2b" stroke-width="4"/>
+  <circle cx="97" cy="52" r="25" fill="none" stroke="#34563a" stroke-width="3"/>
+  <text x="97" y="65" text-anchor="middle" font-family="Georgia,serif" font-size="44" font-weight="bold" fill="#25452e">100</text>
+  <text x="35" y="43" font-size="16" fill="#25452e">€</text>
+ </g>
+ <text x="373" y="467" text-anchor="middle" fill="url(#silver)" stroke="#610018" stroke-width="5" paint-order="stroke" font-family="Arial,sans-serif" font-size="112" font-weight="900">€</text>
+ <g fill="#e01636"><path d="M165 92q-15 22 0 35q15-13 0-35M340 112q-12 18 0 29q12-11 0-29M420 385q-10 17 0 27q10-10 0-27"/></g>
+ <rect x="8" y="8" width="496" height="496" rx="76" fill="none" stroke="#c41431" stroke-width="7"/>
+</g></svg>
