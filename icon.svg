@@ -1,35 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
 <defs>
- <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#211317"/><stop offset=".52" stop-color="#080708"/><stop offset="1" stop-color="#260710"/></linearGradient>
- <linearGradient id="silver" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#9b9b9b"/><stop offset="1" stop-color="#414141"/></linearGradient>
- <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff314b"/><stop offset="1" stop-color="#790016"/></linearGradient>
- <linearGradient id="cash" x2="1" y2="1"><stop stop-color="#d8e6b6"/><stop offset="1" stop-color="#5a8150"/></linearGradient>
- <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
- <clipPath id="clip"><rect x="8" y="8" width="496" height="496" rx="76"/></clipPath>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#211014"/><stop offset=".48" stop-color="#080709"/><stop offset="1" stop-color="#260710"/></linearGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="0.15" y2="1"><stop stop-color="#fff"/><stop offset=".28" stop-color="#c9c5c6"/><stop offset=".58" stop-color="#777174"/><stop offset=".82" stop-color="#e6dfe1"/><stop offset="1" stop-color="#555054"/></linearGradient>
+ <linearGradient id="blood" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff3652"/><stop offset=".55" stop-color="#c4002b"/><stop offset="1" stop-color="#650015"/></linearGradient>
+ <linearGradient id="bill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dce8bd"/><stop offset=".5" stop-color="#91b17d"/><stop offset="1" stop-color="#43694a"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".75"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="redglow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <clipPath id="round"><rect x="8" y="8" width="496" height="496" rx="78"/></clipPath>
 </defs>
-<g clip-path="url(#clip)">
+<g clip-path="url(#round)">
  <rect width="512" height="512" fill="url(#bg)"/>
- <path d="M0 400L512 300M0 440L512 340M0 480L512 380" stroke="#51454a" stroke-width="2" opacity=".3"/>
- <g fill="#b00022" opacity=".9">
-  <circle cx="52" cy="170" r="8"/><circle cx="82" cy="195" r="4"/><circle cx="460" cy="170" r="7"/><circle cx="435" cy="205" r="4"/><circle cx="466" cy="300" r="9"/><circle cx="38" cy="320" r="5"/>
-  <path d="M50 180q-12 24 0 39q12-15 0-39M456 180q-12 24 0 39q12-15 0-39M470 310q-10 22 0 35q10-13 0-35"/>
+ <path d="M0 110L512 28M0 150L512 68M0 470L512 388" stroke="#8e263b" stroke-width="2" opacity=".16"/>
+ <g fill="#a90025" opacity=".95">
+  <path d="M38 104c-13-20 1-37 8-54 9 23 25 37 10 57-5 7-13 6-18-3zM456 132c-12-17 1-32 8-47 8 19 21 32 9 49-5 7-12 5-17-2zM46 328c-12-17 0-30 7-45 8 18 21 30 9 47-5 7-12 5-16-2zM467 345c-14-19 1-34 8-51 9 21 23 34 10 53-5 7-13 5-18-2z"/>
+  <circle cx="69" cy="79" r="7"/><circle cx="95" cy="118" r="4"/><circle cx="423" cy="92" r="6"/><circle cx="444" cy="184" r="4"/><circle cx="32" cy="250" r="5"/><circle cx="485" cy="264" r="6"/><circle cx="81" cy="389" r="4"/><circle cx="423" cy="420" r="7"/><circle cx="388" cy="67" r="3"/><circle cx="119" cy="70" r="3"/>
  </g>
- <path d="M95 240L256 98L417 240" fill="none" stroke="#4a101c" stroke-width="30" stroke-linejoin="round"/>
- <path d="M95 230L256 88L417 230" fill="none" stroke="url(#silver)" stroke-width="17" stroke-linejoin="round"/>
- <path d="M135 225V350H377V225" fill="#100c0e" stroke="url(#silver)" stroke-width="10"/>
- <path d="M225 350V270Q256 235 287 270V350" fill="#1a0b10" stroke="#777" stroke-width="6"/>
- <g filter="url(#glow)"><rect x="236" y="257" width="16" height="16" fill="#ed1835"/><rect x="260" y="257" width="16" height="16" fill="#ed1835"/><rect x="236" y="281" width="16" height="16" fill="#ed1835"/><rect x="260" y="281" width="16" height="16" fill="#ed1835"/></g>
- <text x="256" y="67" text-anchor="middle" fill="#f32340" stroke="#650014" stroke-width="1.5" paint-order="stroke" font-family="Georgia,serif" font-size="54" font-weight="900" font-style="italic" letter-spacing="1">Bloody</text>
- <text x="256" y="390" text-anchor="middle" fill="url(#silver)" stroke="#26070d" stroke-width="5" paint-order="stroke" font-family="Georgia,serif" font-size="67" font-weight="900">Hausplan</text>
- <g transform="translate(30 402) rotate(-13)">
-  <rect x="0" y="0" width="142" height="72" rx="5" fill="#e0e6c6" stroke="#263b2b" stroke-width="4"/>
-  <rect x="13" y="8" width="142" height="72" rx="5" fill="url(#cash)" stroke="#263b2b" stroke-width="4"/>
-  <rect x="26" y="16" width="142" height="72" rx="5" fill="url(#cash)" stroke="#263b2b" stroke-width="4"/>
-  <circle cx="97" cy="52" r="25" fill="none" stroke="#34563a" stroke-width="3"/>
-  <text x="97" y="65" text-anchor="middle" font-family="Georgia,serif" font-size="44" font-weight="bold" fill="#25452e">100</text>
-  <text x="35" y="43" font-size="16" fill="#25452e">€</text>
+ <text x="256" y="78" text-anchor="middle" font-family="Georgia,serif" font-size="60" font-weight="900" font-style="italic" letter-spacing="1.5" fill="url(#blood)" stroke="#4c0012" stroke-width="2" paint-order="stroke" filter="url(#shadow)">Bloody</text>
+ <path d="M177 83q-4 17 2 24q7-8 4-24M330 83q-4 17 2 24q7-8 4-24" fill="#b00028"/>
+ <g filter="url(#shadow)">
+  <path d="M119 246L256 130L393 246" fill="none" stroke="#3b111c" stroke-width="31" stroke-linejoin="round"/>
+  <path d="M119 237L256 121L393 237" fill="none" stroke="url(#steel)" stroke-width="17" stroke-linejoin="round"/>
+  <path d="M146 229V365H366V229" fill="#171014" stroke="url(#steel)" stroke-width="11"/>
+  <path d="M216 365V280Q256 235 296 280V365" fill="#080709" stroke="#aaa2a5" stroke-width="7"/>
+  <path d="M170 264h35v35h-35zM307 264h35v35h-35z" fill="#2b1018" stroke="#a9a0a3" stroke-width="5"/>
+  <g filter="url(#redglow)" fill="#f32243"><path d="M177 271h21v21h-21zM314 271h21v21h-21zM177 306h21v21h-21zM314 306h21v21h-21z"/></g>
  </g>
- <text x="373" y="467" text-anchor="middle" fill="url(#silver)" stroke="#610018" stroke-width="5" paint-order="stroke" font-family="Arial,sans-serif" font-size="112" font-weight="900">€</text>
- <g fill="#e01636"><path d="M165 92q-15 22 0 35q15-13 0-35M340 112q-12 18 0 29q12-11 0-29M420 385q-10 17 0 27q10-10 0-27"/></g>
- <rect x="8" y="8" width="496" height="496" rx="76" fill="none" stroke="#c41431" stroke-width="7"/>
+ <g fill="none" stroke="#9e2339" stroke-width="2" opacity=".8"><path d="M92 250h30m-15-15v30M390 250h30m-15-15v30M105 370h35m-17-17v34M372 370h35m-17-17v34"/></g>
+ <g filter="url(#shadow)" transform="translate(22 382) rotate(-13 90 45)">
+  <rect x="15" y="5" width="145" height="75" rx="5" fill="#d6e0bd" stroke="#253b2b" stroke-width="4"/>
+  <rect x="5" y="0" width="145" height="75" rx="5" fill="url(#bill)" stroke="#263e2b" stroke-width="4"/>
+  <rect x="14" y="8" width="127" height="59" rx="3" fill="none" stroke="#d7e5bd" stroke-width="2"/>
+  <circle cx="78" cy="37" r="23" fill="none" stroke="#365d3d" stroke-width="3"/>
+  <text x="78" y="49" text-anchor="middle" font-family="Georgia,serif" font-size="37" font-weight="bold" fill="#294a32">€</text>
+  <text x="24" y="27" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#294a32">100 EURO</text>
+  <text x="107" y="59" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#294a32">100</text>
+ </g>
+ <g filter="url(#shadow)">
+  <circle cx="414" cy="433" r="53" fill="#140b0e" stroke="#8c142d" stroke-width="4"/>
+  <text x="414" y="469" text-anchor="middle" font-family="Arial,sans-serif" font-size="100" font-weight="900" fill="url(#steel)" stroke="#3d0714" stroke-width="3" paint-order="stroke">€</text>
+ </g>
+ <text x="256" y="393" text-anchor="middle" font-family="Georgia,serif" font-size="51" font-weight="900" letter-spacing="-.8" fill="url(#steel)" stroke="#26070f" stroke-width="7" paint-order="stroke" filter="url(#shadow)">Hausplan</text>
+ <path d="M151 405H359" stroke="#b10b2b" stroke-width="3" opacity=".9"/>
+ <rect x="8" y="8" width="496" height="496" rx="78" fill="none" stroke="#c41431" stroke-width="7"/>
 </g></svg>
