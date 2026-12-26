@@ -177,7 +177,27 @@ main{width:auto;max-width:1220px;margin:0 auto;padding:22px 24px 40px}
  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:480px){.stats{grid-template-columns:1fr}}
-@media(max-width:600px){.month-table-scroll table{min-width:520px}.month-table-scroll th:nth-child(2),.month-table-scroll td:nth-child(2){display:table-cell}}
+/* Monatsblatt: auf kleinen Displays kompakte, lesbare Zeilen statt horizontalem Scrollen */
+.month-table-scroll{overflow-x:visible!important}
+@media(max-width:700px){
+ .month-table-scroll table{min-width:0!important;width:100%;display:block;border:0;overflow:visible}
+ .month-table-scroll thead{display:none}
+ .month-table-scroll tbody{display:block;width:100%}
+ .month-table-scroll tbody tr:not(.month-group-heading){display:grid;grid-template-columns:minmax(0,1fr) 92px 52px 34px;gap:6px;align-items:center;padding:7px 4px;border-bottom:1px solid #40242c}
+ .month-table-scroll tbody tr:not(.month-group-heading) td{display:block;min-width:0;padding:2px;border:0}
+ .month-table-scroll tbody tr:not(.month-group-heading) td:first-child{display:none}
+ .month-table-scroll tbody tr:not(.month-group-heading) td:nth-child(2){grid-column:1;grid-row:1}
+ .month-table-scroll tbody tr:not(.month-group-heading) td:nth-child(2) input{width:100%;max-width:none;min-width:0;padding:8px 7px;font-size:13px}
+ .month-table-scroll tbody tr:not(.month-group-heading) td:nth-child(3){grid-column:2;grid-row:1}
+ .month-table-scroll tbody tr:not(.month-group-heading) td:nth-child(3) input{width:100%;max-width:none;min-width:0;padding:8px 5px;text-align:right;font-size:13px}
+ .month-table-scroll tbody tr:not(.month-group-heading) td:nth-child(4){grid-column:3;grid-row:1;text-align:center!important}
+ .month-table-scroll tbody tr:not(.month-group-heading) td:nth-child(5){grid-column:4;grid-row:1}
+ .month-table-scroll tbody tr:not(.month-group-heading) td:nth-child(5) button{padding:7px 9px;min-width:32px}
+ .month-table-scroll tbody tr.month-group-heading{display:block;padding:11px 5px 5px;border-bottom:1px solid #7d263c}
+ .month-table-scroll tbody tr.month-group-heading td{display:block;padding:4px 2px;border:0;font-size:13px;letter-spacing:.04em}
+ .month-table-scroll tbody tr.month-group-heading td:after{content:"Kategorie                         Plan       ✓"}
+ .month-table-scroll{font-size:13px}
+}
 
 
 /* Original user-approved SVG header, assembled from small source parts */
@@ -296,7 +316,7 @@ function fresh(){return {months:names.map((name,i)=>({name,items:defaults.map(([
 function seed(){data=fresh();data.months[0].items.push({type:'Ausgabe',name:'Einmalig: Handy',plan:162.82});for(const i of [3,6,9])data.months[i].items.find(x=>x.name==='Bankgebühren').plan=31.50;}
 function categoryGroup(it){if(it.type==='Einnahme')return 'Einnahmen';const p=getSettings().categoryPrefs?.[it.name];if(p?.group)return p.group;if(it.type==='Sparen'||it.type==='Rücklage')return 'Sinking Funds';if(['Miete','Strom','Handy','Festnetz','Ticket','Abos','Bankgebühren','Versicherung'].includes(it.name))return 'Fixkosten';return 'Variable Kosten';}
 function categoryMethod(it){return getSettings().categoryPrefs?.[it.name]?.method||'Überweisung';}
-function render(){const m=data.months[monthIndex];$('monthHeading').textContent='Monatsplanung – '+m.name+' 2027';$('currentMonthLabel').textContent=m.name+' 2027';$('items').innerHTML='';const order=['Einnahmen','Fixkosten','Variable Kosten','Sinking Funds'];const sorted=m.items.map((it,i)=>({it,i})).sort((a,b)=>order.indexOf(categoryGroup(a.it))-order.indexOf(categoryGroup(b.it)));let last='';sorted.forEach(({it,i})=>{const group=categoryGroup(it);if(group!==last){const sep=document.createElement('tr');sep.innerHTML='<td colspan="5" style="font-weight:700;color:#f06b8c;padding-top:14px">'+group+'</td>';$('items').appendChild(sep);last=group;}const tr=document.createElement('tr');tr.innerHTML='<td>'+it.type+'</td><td><input aria-label="Kategorie" value="'+esc(it.name)+'" data-i="'+i+'" data-k="name"></td><td><input type="number" step=".01" value="'+Number(it.plan||0)+'" data-i="'+i+'" data-k="plan"></td><td style="text-align:center"><input type="checkbox" aria-label="Erledigt" data-i="'+i+'" data-k="done" '+(it.done?'checked':'')+' style="width:22px;height:22px;accent-color:#e02020"></td><td><button class="secondary" data-del="'+i+'">×</button></td>';$('items').appendChild(tr);});$('items').querySelectorAll('input').forEach(el=>el.onchange=()=>{m.items[+el.dataset.i][el.dataset.k]=el.dataset.k==='name'?el.value:(el.dataset.k==='done'?el.checked:Number(el.value));totals();});$('items').querySelectorAll('[data-del]').forEach(el=>el.onclick=()=>{m.items.splice(+el.dataset.del,1);render();});totals();}
+function render(){const m=data.months[monthIndex];$('monthHeading').textContent='Monatsplanung – '+m.name+' 2027';$('currentMonthLabel').textContent=m.name+' 2027';$('items').innerHTML='';const order=['Einnahmen','Fixkosten','Variable Kosten','Sinking Funds'];const sorted=m.items.map((it,i)=>({it,i})).sort((a,b)=>order.indexOf(categoryGroup(a.it))-order.indexOf(categoryGroup(b.it)));let last='';sorted.forEach(({it,i})=>{const group=categoryGroup(it);if(group!==last){const sep=document.createElement('tr');sep.className='month-group-heading';sep.innerHTML='<td colspan="5" style="font-weight:700;color:#f06b8c;padding-top:14px">'+group+'</td>';$('items').appendChild(sep);last=group;}const tr=document.createElement('tr');tr.innerHTML='<td>'+it.type+'</td><td><input aria-label="Kategorie" value="'+esc(it.name)+'" data-i="'+i+'" data-k="name"></td><td><input type="number" step=".01" value="'+Number(it.plan||0)+'" data-i="'+i+'" data-k="plan"></td><td style="text-align:center"><input type="checkbox" aria-label="Erledigt" data-i="'+i+'" data-k="done" '+(it.done?'checked':'')+' style="width:22px;height:22px;accent-color:#e02020"></td><td><button class="secondary" data-del="'+i+'">×</button></td>';$('items').appendChild(tr);});$('items').querySelectorAll('input').forEach(el=>el.onchange=()=>{m.items[+el.dataset.i][el.dataset.k]=el.dataset.k==='name'?el.value:(el.dataset.k==='done'?el.checked:Number(el.value));totals();});$('items').querySelectorAll('[data-del]').forEach(el=>el.onclick=()=>{m.items.splice(+el.dataset.del,1);render();});totals();}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function sums(items,key='plan'){const inc=items.filter(x=>x.type==='Einnahme').reduce((s,x)=>s+Number(x[key]||0),0);const out=items.filter(x=>x.type!=='Einnahme').reduce((s,x)=>s+Number(x[key]||0),0);return {inc,out,balance:inc-out};}
 function totals(){const p=sums(data.months[monthIndex].items);$('income').textContent=euro(p.inc);$('expenses').textContent=euro(p.out);$('balance').textContent=euro(p.balance);renderYear();}
