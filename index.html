@@ -209,7 +209,7 @@ main{width:auto;max-width:1220px;margin:0 auto;padding:22px 24px 40px}
 <div class="stat"><small>Bereits erledigt</small><strong id="dashDone">0,00 €</strong></div>
 <div class="stat"><small>Noch offen im Monatsplan</small><strong id="dashRemaining">0,00 €</strong></div>
 <div class="stat"><small>Offene Rechnungen</small><strong id="dashInvoices">—</strong></div>
-<div class="stat"><small>💶 Bar abheben</small><strong id="dashCash">0,00 €</strong></div>
+<div class="stat"><small>💶 Am Monatsende abheben</small><strong id="dashCash">0,00 €</strong></div>
 </div>
 <div class="doc-card" style="margin-bottom:12px"><h3>⚠️ Budgetwarnungen</h3><div id="budgetWarnings" class="muted">Budget wird geprüft …</div></div>
 <div class="doc-card"><div class="row" style="justify-content:space-between"><h3>Nächste Rechnungen</h3><button class="secondary" id="dashGoInvoices">Alle Rechnungen</button></div><div id="dashInvoiceList" class="muted">Rechnungen werden geladen …</div></div>
@@ -471,7 +471,7 @@ $('calendarMonth').onchange=loadCalendar;$('savePayment').onclick=async()=>{cons
  box.innerHTML='';
  warnings.forEach(w=>{const p=document.createElement('p');p.style.margin='7px 0';p.textContent=(w.level==='danger'?'🔴 ':w.level==='warning'?'🟠 ':w.level==='ok'?'🟢 ':'ℹ️ ')+w.text;box.appendChild(p);});
 }
-function expenseItemsForCash(items){return items.filter(it=>it.type!=='Einnahme'&&!it.done&&categoryMethod(it)==='Barzahlung').reduce((sum,it)=>sum+Number(it.plan||0),0);}
+function expenseItemsForCash(items){const income=items.filter(it=>it.type==='Einnahme').reduce((sum,it)=>sum+Number(it.plan||0),0);const bankTransfers=items.filter(it=>it.type!=='Einnahme'&&categoryMethod(it)==='Überweisung').reduce((sum,it)=>sum+Number(it.plan||0),0);return Math.max(0,income-bankTransfers);}
 async function renderDashboard(){
  const month=data.months[monthIndex],p=sums(month.items);
  $('dashboardMonth').textContent=month.name+' 2027';
