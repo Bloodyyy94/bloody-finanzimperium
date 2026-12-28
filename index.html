@@ -354,52 +354,65 @@ $('customCategory').onclick=()=>{const name=prompt('Wie soll die neue Kategorie 
 
 
 async function loadDocuments(){
- $('docList').innerHTML='<p class="muted">Belege werden geladen …</p>';
- const [{data:docs,error},{data:invoices,error:invoiceError}]=await Promise.all([
-  db.from('finance_documents').select('*').eq('user_id',user.id).order('created_at',{ascending:false}),
-  db.from('finance_invoices').select('id,creditor,invoice_number,document_id').eq('user_id',user.id).order('due_date',{ascending:true})
- ]);
- if(error){$('docList').textContent='Fehler beim Laden: '+error.message;return;}
- if(invoiceError){$('docStatus').textContent='Rechnungsverknüpfungen konnten nicht geladen werden: '+invoiceError.message;return;}
- $('docList').innerHTML='';
- if(!docs?.length){$('docList').innerHTML='<p class="muted">Noch keine Rechnungen oder Quittungen hochgeladen.</p>';return;}
- const invoiceRows=invoices||[];
- for(const d of docs){
-  const {data:signed,error:signErr}=await db.storage.from('finance-documents').createSignedUrl(d.file_path,3600);
-  const card=document.createElement('article');card.className='doc-card';
-  const isImage=/^image\\//i.test(d.file_type||'');
-  if(isImage&&!signErr){const img=document.createElement('img');img.src=signed.signedUrl;img.alt=d.file_name;card.appendChild(img);}
-  const title=document.createElement('strong');title.textContent=d.document_type+' · '+d.file_name;card.appendChild(title);
-  const meta=document.createElement('p');meta.className='muted';meta.textContent=[d.document_date||'',d.amount!=null?euro(d.amount):'',d.notes||''].filter(Boolean).join(' · ');card.appendChild(meta);
-  const linkedInvoice=invoiceRows.find(inv=>inv.document_id===d.id);
-  const linkInfo=document.createElement('p');linkInfo.className='muted';linkInfo.textContent=linkedInvoice?'🔗 Verknüpft mit: '+linkedInvoice.creditor+(linkedInvoice.invoice_number?' · Nr. '+linkedInvoice.invoice_number:''):'Noch keiner Rechnung zugeordnet';card.appendChild(linkInfo);
-  const actions=document.createElement('div');actions.className='doc-actions';
-  if(!signErr){const open=document.createElement('button');open.className='secondary';open.textContent='Öffnen';open.onclick=()=>window.open(signed.signedUrl,'_blank','noopener');actions.appendChild(open);}
-  const selector=document.createElement('select');selector.setAttribute('aria-label','Rechnung für diesen Beleg auswählen');
-  const none=document.createElement('option');none.value='';none.textContent='Keine Rechnung';selector.appendChild(none);
-  invoiceRows.forEach(inv=>{const option=document.createElement('option');option.value=inv.id;option.textContent=inv.creditor+(inv.invoice_number?' · '+inv.invoice_number:'');if(inv.document_id===d.id)option.selected=true;selector.appendChild(option);});
-  actions.appendChild(selector);
-  const linkBtn=document.createElement('button');linkBtn.textContent='Verknüpfung speichern';linkBtn.onclick=async()=>{
-   const target=selector.value;
-   linkBtn.disabled=true;
-   try{
-    if(target){
-     const existing=invoiceRows.find(inv=>inv.id===target);
-     if(existing?.document_id&&existing.document_id!==d.id&&!confirm('Diese Rechnung hat bereits einen anderen Beleg. Soll er ersetzt werden?'))return;
-     const {error:e}=await db.from('finance_invoices').update({document_id:d.id,updated_at:new Date().toISOString()}).eq('id',target).eq('user_id',user.id);
-     if(e)throw e;
-    }else if(linkedInvoice){
-     const {error:e}=await db.from('finance_invoices').update({document_id:null,updated_at:new Date().toISOString()}).eq('id',linkedInvoice.id).eq('user_id',user.id);
-     if(e)throw e;
-    }
-    $('docStatus').textContent='Belegverknüpfung gespeichert ✓';
-    await loadDocuments();await loadInvoices();
-   }catch(e){$('docStatus').textContent='Verknüpfung fehlgeschlagen: '+e.message;}
-   finally{linkBtn.disabled=false;}
-  };actions.appendChild(linkBtn);
-  const del=document.createElement('button');del.className='secondary';del.textContent='Löschen';del.onclick=async()=>{if(linkedInvoice&&!confirm('Dieser Beleg ist mit einer Rechnung verknüpft. Beleg trotzdem löschen und Verknüpfung entfernen?'))return;if(!confirm('Diesen Beleg wirklich löschen?'))return;const {error:re}=await db.storage.from('finance-documents').remove([d.file_path]);if(re){alert(re.message);return;}if(linkedInvoice){const {error:ue}=await db.from('finance_invoices').update({document_id:null,updated_at:new Date().toISOString()}).eq('id',linkedInvoice.id).eq('user_id',user.id);if(ue){alert('Datei entfernt, Verknüpfung konnte nicht gelöst werden: '+ue.message);return;}}const {error:de}=await db.from('finance_documents').delete().eq('id',d.id);if(de){alert(de.message);return;}await loadDocuments();};actions.appendChild(del);
-  card.appendChild(actions);$('docList').appendChild(card);
- }
+ const list=$('docList');
+ list.innerHTML='<p class="muted">Belege werden geladen …</p>';
+ $('docStatus').textContent='';
+ try{
+  const {data:docs,error}=await db.from('finance_documents').select('*').eq('user_id',user.id).order('created_at',{ascending:false});
+  if(error)throw new Error('Belegliste: '+error.message);
+  let invoiceRows=[];
+  const invResult=await db.from('finance_invoices').select('id,creditor,invoice_number,document_id').eq('user_id',user.id).order('due_date',{ascending:true});
+  if(invResult.error){$('docStatus').textContent='Hinweis: Rechnungsverknüpfungen derzeit nicht verfügbar: '+invResult.error.message;}
+  else invoiceRows=invResult.data||[];
+  list.innerHTML='';
+  if(!docs?.length){list.innerHTML='<p class="muted">Noch keine Rechnungen oder Quittungen hochgeladen.</p>';return;}
+  for(const d of docs){
+   const card=document.createElement('article');card.className='doc-card';
+   const isImage=/^image\\//i.test(d.file_type||'');
+   const {data:signed,error:signErr}=await db.storage.from('finance-documents').createSignedUrl(d.file_path,3600);
+   if(isImage&&signed?.signedUrl){
+    const img=document.createElement('img');img.src=signed.signedUrl;img.alt=d.file_name;img.loading='lazy';
+    img.onerror=()=>{img.replaceWith(Object.assign(document.createElement('p'),{className:'muted',textContent:'Bildvorschau konnte nicht geladen werden.'}));};
+    card.appendChild(img);
+   }else if(isImage){
+    const previewError=document.createElement('p');previewError.className='muted';previewError.textContent='Bild gespeichert, Vorschau derzeit nicht verfügbar'+(signErr?': '+signErr.message:'');card.appendChild(previewError);
+   }
+   const title=document.createElement('strong');title.textContent=d.document_type+' · '+d.file_name;card.appendChild(title);
+   const meta=document.createElement('p');meta.className='muted';meta.textContent=[d.document_date||'',d.amount!=null?euro(d.amount):'',d.notes||''].filter(Boolean).join(' · ');card.appendChild(meta);
+   const linkedInvoice=invoiceRows.find(inv=>inv.document_id===d.id);
+   const linkInfo=document.createElement('p');linkInfo.className='muted';linkInfo.textContent=linkedInvoice?'🔗 Verknüpft mit: '+linkedInvoice.creditor+(linkedInvoice.invoice_number?' · Nr. '+linkedInvoice.invoice_number:''):'Noch keiner Rechnung zugeordnet';card.appendChild(linkInfo);
+   const actions=document.createElement('div');actions.className='doc-actions';
+   if(signed?.signedUrl){const open=document.createElement('button');open.className='secondary';open.textContent='Öffnen';open.onclick=()=>window.open(signed.signedUrl,'_blank','noopener');actions.appendChild(open);}
+   const selector=document.createElement('select');selector.setAttribute('aria-label','Rechnung für diesen Beleg auswählen');
+   const none=document.createElement('option');none.value='';none.textContent='Keine Rechnung';selector.appendChild(none);
+   invoiceRows.forEach(inv=>{const option=document.createElement('option');option.value=inv.id;option.textContent=inv.creditor+(inv.invoice_number?' · '+inv.invoice_number:'');if(inv.document_id===d.id)option.selected=true;selector.appendChild(option);});
+   actions.appendChild(selector);
+   const linkBtn=document.createElement('button');linkBtn.textContent='Verknüpfung speichern';linkBtn.disabled=!!invResult.error;linkBtn.onclick=async()=>{
+    const target=selector.value;linkBtn.disabled=true;
+    try{
+     if(target){
+      const existing=invoiceRows.find(inv=>inv.id===target);
+      if(existing?.document_id&&existing.document_id!==d.id&&!confirm('Diese Rechnung hat bereits einen anderen Beleg. Soll er ersetzt werden?'))return;
+      const {error:e}=await db.from('finance_invoices').update({document_id:d.id,updated_at:new Date().toISOString()}).eq('id',target).eq('user_id',user.id);
+      if(e)throw e;
+     }else if(linkedInvoice){
+      const {error:e}=await db.from('finance_invoices').update({document_id:null,updated_at:new Date().toISOString()}).eq('id',linkedInvoice.id).eq('user_id',user.id);
+      if(e)throw e;
+     }
+     $('docStatus').textContent='Belegverknüpfung gespeichert ✓';await loadDocuments();await loadInvoices();
+    }catch(e){$('docStatus').textContent='Verknüpfung fehlgeschlagen: '+e.message;}
+    finally{linkBtn.disabled=false;}
+   };actions.appendChild(linkBtn);
+   const del=document.createElement('button');del.className='secondary';del.textContent='Löschen';del.onclick=async()=>{
+    if(linkedInvoice&&!confirm('Dieser Beleg ist mit einer Rechnung verknüpft. Beleg trotzdem löschen und Verknüpfung entfernen?'))return;
+    if(!confirm('Diesen Beleg wirklich löschen?'))return;
+    const {error:re}=await db.storage.from('finance-documents').remove([d.file_path]);if(re){alert(re.message);return;}
+    if(linkedInvoice){const {error:ue}=await db.from('finance_invoices').update({document_id:null,updated_at:new Date().toISOString()}).eq('id',linkedInvoice.id).eq('user_id',user.id);if(ue){alert('Datei entfernt, Verknüpfung konnte nicht gelöst werden: '+ue.message);return;}}
+    const {error:de}=await db.from('finance_documents').delete().eq('id',d.id);if(de){alert(de.message);return;}await loadDocuments();
+   };actions.appendChild(del);
+   card.appendChild(actions);list.appendChild(card);
+  }
+ }catch(e){list.textContent='Fehler beim Laden der Belege: '+e.message;}
 }
 $('uploadDoc').onclick=async()=>{
  const file=$('docFile').files?.[0];if(!file){$('docStatus').textContent='Bitte zuerst ein Bild oder PDF auswählen.';return;}
