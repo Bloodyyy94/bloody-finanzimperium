@@ -377,7 +377,7 @@ async function loadDocuments(){
   if(!visibleDocs.length){list.innerHTML='<p class="muted">Keine passenden Belege gefunden.</p>';return;}
   for(const d of visibleDocs){
    const card=document.createElement('article');card.className='doc-card';
-   const isImage=/^image\//i.test(d.file_type||'');
+   const isImage=String(d.file_type||'').toLowerCase().startsWith('image/');
    const {data:signed,error:signErr}=await db.storage.from('finance-documents').createSignedUrl(d.file_path,3600);
    if(isImage&&signed?.signedUrl){
     const img=document.createElement('img');img.src=signed.signedUrl;img.alt=d.file_name;img.loading='lazy';
