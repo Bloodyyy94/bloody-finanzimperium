@@ -22,6 +22,8 @@ td input{max-width:125px;width:100%}.right{text-align:right}.danger{color:#ff696
 .page-nav .active{background:#8e1111;border-color:#b51c1c}
 .dropup{position:relative}
 .dropup-menu{position:absolute;z-index:20;right:0;bottom:calc(100% + 8px);width:min(290px,calc(100vw - 48px));max-height:55vh;overflow:auto;background:#202020;border:1px solid #555;border-radius:12px;padding:8px;box-shadow:0 12px 30px #000b}
+/* Monats-Kategorien: Dropdown unter den Aktionsbuttons öffnen */
+.dropup .dropup-menu{top:calc(100% + 8px);bottom:auto;left:0;right:auto;}
 .dropup-menu button{display:block;width:100%;text-align:left;margin:3px 0;background:#292929;border-color:#444;font-weight:600}
 .dropup-menu button:hover{border-color:#e02020;background:#3a1717}
 .top-menu{position:relative}.top-menu>button{font-size:22px;line-height:1;padding:8px 13px;background:#292929;border-color:#555}
@@ -236,13 +238,13 @@ main{width:auto;max-width:1220px;margin:0 auto;padding:22px 24px 40px}
 </section>
 <div id="monthPage">
 <div class="row" style="justify-content:space-between;margin:12px 0"><strong id="currentMonthLabel">Januar 2027</strong><span class="muted">Monat über ⋮ wechseln</span></div>
-<div class="row" style="justify-content:flex-end;margin-bottom:12px"><div class="dropup"><button id="addcat" aria-expanded="false">+ Kategorie hinzufügen ▴</button><div id="categoryMenu" class="dropup-menu hidden">
+<div class="row" style="justify-content:flex-end;margin-bottom:12px"><button class="secondary" id="save">Speichern</button><div class="dropup"><button id="addcat" aria-expanded="false">+ Kategorie hinzufügen ▾</button><div id="categoryMenu" class="dropup-menu hidden">
 <div class="menu-title">Schnell hinzufügen</div>
 <button type="button" data-type="Einnahme" data-name="Nebenjob">+ Nebenjob</button><button type="button" data-type="Einnahme" data-name="Sonstige Einnahmen">+ Sonstige Einnahmen</button>
 <button type="button" data-type="Ausgabe" data-name="Versicherung">+ Versicherung</button><button type="button" data-type="Ausgabe" data-name="Gesundheit">+ Gesundheit</button><button type="button" data-type="Ausgabe" data-name="Kleidung">+ Kleidung</button><button type="button" data-type="Ausgabe" data-name="Freizeit">+ Freizeit</button><button type="button" data-type="Ausgabe" data-name="Haushalt">+ Haushalt</button><button type="button" data-type="Ausgabe" data-name="Sonstige Ausgaben">+ Sonstige Ausgaben</button>
 <button type="button" data-type="Sparen" data-name="Notgroschen">+ Notgroschen</button><button type="button" data-type="Rücklage" data-name="Reparaturen">+ Reparaturen</button>
 <button type="button" id="customCategory">＋ Eigene Kategorie</button>
-</div></div><button class="secondary" id="save">Speichern</button></div>
+</div></div></div>
 <div class="stats"><div class="stat"><small>Geplante Einnahmen</small><strong id="income">0,00 €</strong></div><div class="stat"><small>Geplante Ausgaben</small><strong id="expenses">0,00 €</strong></div><div class="stat"><small>Geplanter Überschuss</small><strong id="balance">0,00 €</strong></div></div></section>
 </div>
 <section class="panel hidden" id="settingsPage"><h2>⚙️ Zentrale Einstellungen</h2><p class="muted">Feste Beträge werden in allen passenden Monaten aktualisiert. Einmalige Ausgaben bleiben unverändert.</p><div id="settingsFields" class="doc-grid"></div><div class="doc-card" style="margin-top:16px"><h3>🗂️ Kategorien zuordnen</h3><p class="muted">Lege für jede Kategorie fest, ob sie Fixkosten, variable Kosten oder ein Sinking Fund ist – und ob du per Überweisung oder bar zahlst.</p><div id="categoryPrefs" class="doc-grid"></div></div>
