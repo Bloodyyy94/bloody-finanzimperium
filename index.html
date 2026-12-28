@@ -225,6 +225,7 @@ main{width:auto;max-width:1220px;margin:0 auto;padding:22px 24px 40px}
 <div class="stat"><small>Geplante Einnahmen</small><strong id="dashIncome">0,00 €</strong></div>
 <div class="stat"><small>Geplante Ausgaben</small><strong id="dashExpenses">0,00 €</strong></div>
 <div class="stat"><small>Geplanter Überschuss</small><strong id="dashBalance">0,00 €</strong></div>
+<div class="stat"><small>💰 Nach Abzug der Fixkosten übrig</small><strong id="dashAfterFixed">0,00 €</strong></div>
 </div>
 <div class="stats" style="margin:12px 0">
 <div class="stat"><small>Bereits erledigt</small><strong id="dashDone">0,00 €</strong></div>
@@ -567,6 +568,7 @@ async function renderDashboard(){
  const month=data.months[monthIndex],p=sums(month.items);
  $('dashboardMonth').textContent=month.name+' 2027';$('cashMonthLabel').textContent=month.name+' 2027';$('cashDate').value=cashMonthKey()+'-01';
  $('dashIncome').textContent=euro(p.inc);$('dashExpenses').textContent=euro(p.out);$('dashBalance').textContent=euro(p.balance);
+ const fixedCosts=month.items.filter(x=>x.type!=='Einnahme'&&categoryGroup(x)==='Fixkosten').reduce((sum,x)=>sum+Number(x.plan||0),0);$('dashAfterFixed').textContent=euro(p.inc-fixedCosts);
  const expenseItems=month.items.filter(x=>x.type!=='Einnahme'),done=expenseItems.filter(x=>x.done).reduce((s,x)=>s+Number(x.plan||0),0),remaining=expenseItems.filter(x=>!x.done).reduce((s,x)=>s+Number(x.plan||0),0);
  $('dashDone').textContent=euro(done);$('dashRemaining').textContent=euro(remaining);const cash=expenseItemsForCash(month.items);$('dashCash').textContent=euro(cash);
  await renderBudgetWarnings();
