@@ -231,7 +231,7 @@ main{width:auto;max-width:1220px;margin:0 auto;padding:22px 24px 40px}
 <div class="stat"><small>Noch offen im Monatsplan</small><strong id="dashRemaining">0,00 €</strong></div>
 <div class="stat"><small>Offene Rechnungen</small><strong id="dashInvoices">—</strong></div>
 <div class="stat"><small>💶 Am Monatsende abheben</small><strong id="dashCash">0,00 €</strong></div>
-<div class="stat"><small>💵 Bereits abgehobenes Bargeld</small><strong id="cashAvailable">0,00 €</strong></div>
+
 </div>
 
 <div class="doc-card" style="margin-bottom:12px"><h3>⚠️ Budgetwarnungen</h3><div id="budgetWarnings" class="muted">Budget wird geprüft …</div></div>
@@ -540,7 +540,7 @@ function cashTotal(rows){return rows.reduce((sum,x)=>sum+Number(x.amount||0),0);
 function renderCash(){
  const all=data.cashWithdrawals||[],key=cashMonthKey(),rows=all.filter(x=>String(x.date||'').slice(0,7)===key),total=cashTotal(rows);
  const monthName=data.months[monthIndex].name;
- $('cashAvailable').textContent=euro(total);$('cashBalance').textContent=euro(total);$('cashCount').textContent=String(rows.length);
+ $('cashBalance').textContent=euro(total);$('cashCount').textContent=String(rows.length);
  $('cashHistory').innerHTML='';
  if(!rows.length){$('cashHistory').textContent='Für '+monthName+' wurden noch keine Abhebungen erfasst.';return;}
  rows.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).forEach(item=>{
@@ -568,7 +568,7 @@ async function renderDashboard(){
  $('dashboardMonth').textContent=month.name+' 2027';$('cashMonthLabel').textContent=month.name+' 2027';$('cashDate').value=cashMonthKey()+'-01';
  $('dashIncome').textContent=euro(p.inc);$('dashExpenses').textContent=euro(p.out);$('dashBalance').textContent=euro(p.balance);
  const expenseItems=month.items.filter(x=>x.type!=='Einnahme'),done=expenseItems.filter(x=>x.done).reduce((s,x)=>s+Number(x.plan||0),0),remaining=expenseItems.filter(x=>!x.done).reduce((s,x)=>s+Number(x.plan||0),0);
- $('dashDone').textContent=euro(done);$('dashRemaining').textContent=euro(remaining);const cash=expenseItemsForCash(month.items);$('dashCash').textContent=euro(cash);renderCash();
+ $('dashDone').textContent=euro(done);$('dashRemaining').textContent=euro(remaining);const cash=expenseItemsForCash(month.items);$('dashCash').textContent=euro(cash);
  await renderBudgetWarnings();
  $('dashInvoiceList').textContent='Rechnungen werden geladen …';
  const {data:invoices,error}=await db.from('finance_invoices').select('id,creditor,amount,due_date,status').eq('user_id',user.id).eq('status','offen').order('due_date',{ascending:true}).limit(5);
