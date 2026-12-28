@@ -539,7 +539,7 @@ function expenseItemsForCash(items){const bankIncome=items.filter(it=>it.type===
 function cashMonthKey(){return '2027-'+String(monthIndex+1).padStart(2,'0');}
 function cashTotal(rows){return rows.reduce((sum,x)=>sum+Number(x.amount||0),0);}
 function renderCash(){
- const all=data.cashWithdrawals||[],key=cashMonthKey(),rows=all.filter(x=>String(x.date||'').slice(0,7)===key),total=cashTotal(rows);
+ const all=data.cashWithdrawals||[],key=cashMonthKey(),rows=all.filter(x=>groceryMonthKey(x.date)===key),total=cashTotal(rows);
  const monthName=data.months[monthIndex].name;
  $('cashBalance').textContent=euro(total);$('cashCount').textContent=String(rows.length);
  $('cashHistory').innerHTML='';
@@ -555,7 +555,7 @@ function renderCash(){
 $('cashAdd').onclick=async()=>{
  const amount=Number($('cashAmount').value),date=$('cashDate').value;
  if(!Number.isFinite(amount)||amount<=0||!date){$('cashStatus').textContent='Bitte einen gültigen Betrag und ein Datum eintragen.';return;}
- if(date.slice(0,7)!==cashMonthKey()){$('cashStatus').textContent='Das Abhebungsdatum muss im ausgewählten Monat liegen ('+data.months[monthIndex].name+' 2027).';return;}
+ if(groceryMonthKey(date)!==cashMonthKey()){$('cashStatus').textContent='Das Abhebungsdatum muss diesem Monat zugeordnet sein. Ab dem 28. zählt es zum Folgemonat.';return;}
  const entry={id:'cash-'+Date.now(),amount:Math.round(amount*100)/100,date};
  data.cashWithdrawals=data.cashWithdrawals||[];data.cashWithdrawals.push(entry);
  const btn=$('cashAdd');btn.disabled=true;
