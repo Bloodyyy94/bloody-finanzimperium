@@ -231,7 +231,23 @@ main{width:auto;max-width:1220px;margin:0 auto;padding:22px 24px 40px}
 <div class="stat"><small>Noch offen im Monatsplan</small><strong id="dashRemaining">0,00 €</strong></div>
 <div class="stat"><small>Offene Rechnungen</small><strong id="dashInvoices">—</strong></div>
 <div class="stat"><small>💶 Am Monatsende abheben</small><strong id="dashCash">0,00 €</strong></div>
+<div class="stat"><small>💵 Bereits abgehobenes Bargeld</small><strong id="cashAvailable">0,00 €</strong></div>
 </div>
+<section class="doc-card" id="cashPanel" style="margin:14px 0">
+<h3>💵 Bargeldverwaltung</h3>
+<p class="muted">Trage hier ein, wenn du Geld vom Konto abgehoben hast. Die Abhebung wird als verfügbares Bargeld geführt und nicht als zusätzliche Ausgabe gezählt.</p>
+<div class="stats" style="margin:10px 0">
+<div class="stat"><small>Aktuell als Bargeld verfügbar</small><strong id="cashBalance">0,00 €</strong></div>
+<div class="stat"><small>Abhebungen erfasst</small><strong id="cashCount">0</strong></div>
+</div>
+<div class="row">
+<label style="flex:1;min-width:120px">Betrag (€)<input id="cashAmount" type="number" min="0.01" step="0.01" placeholder="z. B. 100,00" style="display:block;width:100%"></label>
+<label style="flex:1;min-width:140px">Abhebungsdatum<input id="cashDate" type="date" style="display:block;width:100%"></label>
+<button id="cashAdd">Abhebung bestätigen</button>
+</div>
+<p id="cashStatus" class="muted" aria-live="polite"></p>
+<div id="cashHistory" class="muted">Noch keine Abhebungen erfasst.</div>
+</section>
 <div class="doc-card" style="margin-bottom:12px"><h3>⚠️ Budgetwarnungen</h3><div id="budgetWarnings" class="muted">Budget wird geprüft …</div></div>
 <div class="doc-card"><div class="row" style="justify-content:space-between"><h3>Nächste Rechnungen</h3><button class="secondary" id="dashGoInvoices">Alle Rechnungen</button></div><div id="dashInvoiceList" class="muted">Rechnungen werden geladen …</div></div>
 <p class="muted" id="dashboardHint">Die Übersicht basiert auf deinem Monatsplan und den separat erfassten Rechnungen.</p>
@@ -322,7 +338,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 function sums(items,key='plan'){const inc=items.filter(x=>x.type==='Einnahme').reduce((s,x)=>s+Number(x[key]||0),0);const out=items.filter(x=>x.type!=='Einnahme').reduce((s,x)=>s+Number(x[key]||0),0);return {inc,out,balance:inc-out};}
 function totals(){const p=sums(data.months[monthIndex].items);$('income').textContent=euro(p.inc);$('expenses').textContent=euro(p.out);$('balance').textContent=euro(p.balance);renderYear();}
 function renderYear(){let yp={inc:0,out:0,balance:0};$('yearRows').innerHTML='';data.months.forEach(m=>{const p=sums(m.items);yp.inc+=p.inc;yp.out+=p.out;yp.balance+=p.balance;const tr=document.createElement('tr');tr.innerHTML='<td>'+esc(m.name)+'</td><td>'+euro(p.inc)+'</td><td>'+euro(p.out)+'</td><td>'+euro(p.balance)+'</td>';$('yearRows').appendChild(tr);});$('yearIncome').textContent=euro(yp.inc);$('yearExpenses').textContent=euro(yp.out);$('yearBalance').textContent=euro(yp.balance);}
-async function load(){const {data:r,error}=await db.from('user_finance_plans').select('data').eq('user_id',user.id).maybeSingle();if(error)throw error;if(r?.data?.months?.length===12)data=r.data;else{seed();await save();}$('monthLinks').innerHTML='';names.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>showMonth(i);$('monthLinks').appendChild(b);});$('auth').classList.add('hidden');$('app').classList.remove('hidden');$('welcome').textContent=user.email;render();showDashboard();}
+async function load(){const {data:r,error}=await db.from('user_finance_plans').select('data').eq('user_id',user.id).maybeSingle();if(error)throw error;if(r?.data?.months?.length===12)data=r.data;else{seed();await save();}if(!Array.isArray(data.cashWithdrawals))data.cashWithdrawals=[];$('monthLinks').innerHTML='';names.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>showMonth(i);$('monthLinks').appendChild(b);});$('auth').classList.add('hidden');$('app').classList.remove('hidden');$('welcome').textContent=user.email;render();showDashboard();}
 async function save(){const {error}=await db.from('user_finance_plans').upsert({user_id:user.id,data,updated_at:new Date().toISOString()});if(error)throw error;$('status').textContent='Gespeichert ✓';}
 $('login').onclick=async()=>{const {data:r,error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});$('authmsg').textContent=error?.message||'Angemeldet';if(!error){user=r.user;try{await load();}catch(e){$('authmsg').textContent=e.message;}}};
 $('register').onclick=async()=>{const {error}=await db.auth.signUp({email:$('email').value,password:$('password').value});$('authmsg').textContent=error?.message||'Registrierung gestartet – bitte E-Mail bestätigen.';};
@@ -518,12 +534,38 @@ $('calendarMonth').onchange=loadCalendar;$('savePayment').onclick=async()=>{cons
  warnings.forEach(w=>{const p=document.createElement('p');p.style.margin='7px 0';p.textContent=(w.level==='danger'?'🔴 ':w.level==='warning'?'🟠 ':w.level==='ok'?'🟢 ':'ℹ️ ')+w.text;box.appendChild(p);});
 }
 function expenseItemsForCash(items){const bankIncome=items.filter(it=>it.type==='Einnahme'&&categoryMethod(it)==='Überweisung').reduce((sum,it)=>sum+Number(it.plan||0),0);const bankTransfers=items.filter(it=>it.type!=='Einnahme'&&categoryMethod(it)==='Überweisung').reduce((sum,it)=>sum+Number(it.plan||0),0);return Math.max(0,bankIncome-bankTransfers);}
+function cashTotal(){return (data.cashWithdrawals||[]).reduce((sum,x)=>sum+Number(x.amount||0),0);}
+function renderCash(){
+ const rows=data.cashWithdrawals||[],total=cashTotal();
+ $('cashAvailable').textContent=euro(total);$('cashBalance').textContent=euro(total);$('cashCount').textContent=String(rows.length);
+ $('cashHistory').innerHTML='';
+ if(!rows.length){$('cashHistory').textContent='Noch keine Abhebungen erfasst.';return;}
+ rows.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).forEach(item=>{
+  const row=document.createElement('div');row.className='row';row.style.justifyContent='space-between';row.style.padding='7px 0';row.style.borderBottom='1px solid #3a252b';
+  const info=document.createElement('span');info.textContent='Abhebung · '+(item.date?new Date(item.date+'T00:00:00').toLocaleDateString('de-DE'):'ohne Datum');
+  const amount=document.createElement('strong');amount.textContent=euro(item.amount);
+  const del=document.createElement('button');del.className='secondary';del.textContent='Löschen';del.onclick=async()=>{if(!confirm('Diese Bargeld-Abhebung löschen?'))return;const old=data.cashWithdrawals;data.cashWithdrawals=old.filter(x=>x.id!==item.id);try{await save();renderCash();}catch(e){data.cashWithdrawals=old;$('cashStatus').textContent='Löschen fehlgeschlagen: '+e.message;}};
+  row.append(info,amount,del);$('cashHistory').appendChild(row);
+ });
+}
+$('cashDate').value=new Date().toISOString().slice(0,10);
+$('cashAdd').onclick=async()=>{
+ const amount=Number($('cashAmount').value),date=$('cashDate').value;
+ if(!Number.isFinite(amount)||amount<=0||!date){$('cashStatus').textContent='Bitte einen gültigen Betrag und ein Datum eintragen.';return;}
+ const entry={id:'cash-'+Date.now(),amount:Math.round(amount*100)/100,date};
+ data.cashWithdrawals=data.cashWithdrawals||[];data.cashWithdrawals.push(entry);
+ const btn=$('cashAdd');btn.disabled=true;
+ try{await save();$('cashAmount').value='';$('cashStatus').textContent='Abhebung gespeichert – als Bargeld verfügbar ✓';renderCash();}
+ catch(e){data.cashWithdrawals=data.cashWithdrawals.filter(x=>x.id!==entry.id);$('cashStatus').textContent='Speichern fehlgeschlagen: '+e.message;}
+ finally{btn.disabled=false;}
+};
+
 async function renderDashboard(){
  const month=data.months[monthIndex],p=sums(month.items);
  $('dashboardMonth').textContent=month.name+' 2027';
  $('dashIncome').textContent=euro(p.inc);$('dashExpenses').textContent=euro(p.out);$('dashBalance').textContent=euro(p.balance);
  const expenseItems=month.items.filter(x=>x.type!=='Einnahme'),done=expenseItems.filter(x=>x.done).reduce((s,x)=>s+Number(x.plan||0),0),remaining=expenseItems.filter(x=>!x.done).reduce((s,x)=>s+Number(x.plan||0),0);
- $('dashDone').textContent=euro(done);$('dashRemaining').textContent=euro(remaining);const cash=expenseItemsForCash(month.items);$('dashCash').textContent=euro(cash);
+ $('dashDone').textContent=euro(done);$('dashRemaining').textContent=euro(remaining);const cash=expenseItemsForCash(month.items);$('dashCash').textContent=euro(cash);renderCash();
  await renderBudgetWarnings();
  $('dashInvoiceList').textContent='Rechnungen werden geladen …';
  const {data:invoices,error}=await db.from('finance_invoices').select('id,creditor,amount,due_date,status').eq('user_id',user.id).eq('status','offen').order('due_date',{ascending:true}).limit(5);
