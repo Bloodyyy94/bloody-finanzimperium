@@ -738,7 +738,7 @@ $('scanGrocery').onclick=async()=>{
  }catch(e){$('groceryOcrStatus').textContent='Texterkennung fehlgeschlagen: '+e.message;}finally{$('scanGrocery').disabled=false;}
 };
 $('addGroceryItem').onclick=()=>{pendingGroceryItems.push({name:'',quantity:1,unit:0,total:0});renderGroceryItems(pendingGroceryItems);};
-function groceryMonthKey(date){const raw=String(date||'');if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(raw))return raw.slice(0,7);const [year,month,day]=raw.split('-').map(Number);const assigned=new Date(Date.UTC(year,month-1+(day>=28?1:0),1));return assigned.getUTCFullYear()+'-'+String(assigned.getUTCMonth()+1).padStart(2,'0');}
+function groceryMonthKey(date){const raw=String(date||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(raw))return raw.slice(0,7);const [year,month,day]=raw.split('-').map(Number);const assigned=new Date(Date.UTC(year,month-1+(day>=28?1:0),1));return assigned.getUTCFullYear()+'-'+String(assigned.getUTCMonth()+1).padStart(2,'0');}
 async function loadGroceries(){
  $('groceryList').innerHTML='<p class="muted">Einkäufe werden geladen …</p>';
  const month='2027-'+String(monthIndex+1).padStart(2,'0');
