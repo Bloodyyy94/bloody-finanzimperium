@@ -300,6 +300,7 @@ main{width:auto;max-width:1220px;margin:0 auto;padding:22px 24px 40px}
 <h3>💵 Bargeldverwaltung – <span id="cashMonthLabel">Januar 2027</span></h3>
 <p class="muted">Hier siehst du nur die Abhebungen des ausgewählten Monats. Jeder Monat hat seinen eigenen Bargeldbestand; Abhebungen werden nicht als zusätzliche Ausgabe gezählt.</p>
 <div class="stats" style="margin:10px 0">
+<div class="stat"><small>💶 Noch vom Konto abzuheben</small><strong id="cashToWithdraw">0,00 €</strong></div>
 <div class="stat"><small>Aktuell als Bargeld verfügbar</small><strong id="cashBalance">0,00 €</strong></div>
 <div class="stat"><small>Abhebungen erfasst</small><strong id="cashCount">0</strong></div>
 </div>
@@ -540,8 +541,8 @@ function cashMonthKey(){return '2027-'+String(monthIndex+1).padStart(2,'0');}
 function cashTotal(rows){return rows.reduce((sum,x)=>sum+Number(x.amount||0),0);}
 function renderCash(){
  const all=data.cashWithdrawals||[],key=cashMonthKey(),rows=all.filter(x=>groceryMonthKey(x.date)===key),total=cashTotal(rows);
- const monthName=data.months[monthIndex].name;
- $('cashBalance').textContent=euro(total);$('cashCount').textContent=String(rows.length);
+ const monthName=data.months[monthIndex].name,plannedWithdrawal=expenseItemsForCash(data.months[monthIndex].items);
+ $('cashToWithdraw').textContent=euro(plannedWithdrawal);$('cashBalance').textContent=euro(total);$('cashCount').textContent=String(rows.length);
  $('cashHistory').innerHTML='';
  if(!rows.length){$('cashHistory').textContent='Für '+monthName+' wurden noch keine Abhebungen erfasst.';return;}
  rows.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).forEach(item=>{
