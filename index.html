@@ -527,7 +527,7 @@ $('calendarMonth').onchange=loadCalendar;$('savePayment').onclick=async()=>{cons
  if(planned.balance<0)warnings.push({level:'danger',text:'Dein Monatsplan ist im Minus: Die geplanten Ausgaben übersteigen deine Einnahmen um '+euro(Math.abs(planned.balance))+'.'});
  if(error)warnings.push({level:'muted',text:'Lebensmittelbudget konnte nicht geprüft werden: '+error.message});
  else if(budget>0){
-  const spent=(receipts||[]).filter(r=>String(r.receipt_date||'').slice(0,7)===key).reduce((s,r)=>s+Number(r.total_amount||0),0),ratio=spent/budget;
+  const spent=(receipts||[]).filter(r=>groceryMonthKey(r.receipt_date)===key).reduce((s,r)=>s+Number(r.total_amount||0),0),ratio=spent/budget;
   if(ratio>=1)warnings.push({level:'danger',text:'Lebensmittelbudget überschritten: '+euro(spent)+' von '+euro(budget)+' ausgegeben ('+Math.round(ratio*100)+' %).'});
   else if(ratio>=.8)warnings.push({level:'warning',text:'Achtung: '+Math.round(ratio*100)+' % deines Lebensmittelbudgets sind verbraucht ('+euro(spent)+' von '+euro(budget)+').'});
   else warnings.push({level:'ok',text:'Lebensmittelbudget im grünen Bereich: '+euro(spent)+' von '+euro(budget)+' verbraucht ('+Math.round(ratio*100)+' %).'});
@@ -738,7 +738,7 @@ $('scanGrocery').onclick=async()=>{
  }catch(e){$('groceryOcrStatus').textContent='Texterkennung fehlgeschlagen: '+e.message;}finally{$('scanGrocery').disabled=false;}
 };
 $('addGroceryItem').onclick=()=>{pendingGroceryItems.push({name:'',quantity:1,unit:0,total:0});renderGroceryItems(pendingGroceryItems);};
-function groceryMonthKey(date){return String(date||'').slice(0,7);}
+function groceryMonthKey(date){const raw=String(date||'');if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(raw))return raw.slice(0,7);const [year,month,day]=raw.split('-').map(Number);const assigned=new Date(Date.UTC(year,month-1+(day>=28?1:0),1));return assigned.getUTCFullYear()+'-'+String(assigned.getUTCMonth()+1).padStart(2,'0');}
 async function loadGroceries(){
  $('groceryList').innerHTML='<p class="muted">Einkäufe werden geladen …</p>';
  const month='2027-'+String(monthIndex+1).padStart(2,'0');
