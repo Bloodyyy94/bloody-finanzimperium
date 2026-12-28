@@ -233,21 +233,7 @@ main{width:auto;max-width:1220px;margin:0 auto;padding:22px 24px 40px}
 <div class="stat"><small>💶 Am Monatsende abheben</small><strong id="dashCash">0,00 €</strong></div>
 <div class="stat"><small>💵 Bereits abgehobenes Bargeld</small><strong id="cashAvailable">0,00 €</strong></div>
 </div>
-<section class="doc-card" id="cashPanel" style="margin:14px 0">
-<h3>💵 Bargeldverwaltung – <span id="cashMonthLabel">Januar 2027</span></h3>
-<p class="muted">Hier siehst du nur die Abhebungen des ausgewählten Monats. Jeder Monat hat seinen eigenen Bargeldbestand; Abhebungen werden nicht als zusätzliche Ausgabe gezählt.</p>
-<div class="stats" style="margin:10px 0">
-<div class="stat"><small>Aktuell als Bargeld verfügbar</small><strong id="cashBalance">0,00 €</strong></div>
-<div class="stat"><small>Abhebungen erfasst</small><strong id="cashCount">0</strong></div>
-</div>
-<div class="row">
-<label style="flex:1;min-width:120px">Betrag (€)<input id="cashAmount" type="number" min="0.01" step="0.01" placeholder="z. B. 100,00" style="display:block;width:100%"></label>
-<label style="flex:1;min-width:140px">Abhebungsdatum<input id="cashDate" type="date" style="display:block;width:100%"></label>
-<button id="cashAdd">Abhebung bestätigen</button>
-</div>
-<p id="cashStatus" class="muted" aria-live="polite"></p>
-<div id="cashHistory" class="muted">Noch keine Abhebungen erfasst.</div>
-</section>
+
 <div class="doc-card" style="margin-bottom:12px"><h3>⚠️ Budgetwarnungen</h3><div id="budgetWarnings" class="muted">Budget wird geprüft …</div></div>
 <div class="doc-card"><div class="row" style="justify-content:space-between"><h3>Nächste Rechnungen</h3><button class="secondary" id="dashGoInvoices">Alle Rechnungen</button></div><div id="dashInvoiceList" class="muted">Rechnungen werden geladen …</div></div>
 <p class="muted" id="dashboardHint">Die Übersicht basiert auf deinem Monatsplan und den separat erfassten Rechnungen.</p>
@@ -309,6 +295,21 @@ main{width:auto;max-width:1220px;margin:0 auto;padding:22px 24px 40px}
 <section class="panel"><h2 id="monthHeading">Monatsplanung</h2><p class="muted">Deine geplanten Beträge und der Erledigt-Status – getrennt pro Monat.</p>
 <div class="month-table-scroll" style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table><thead><tr><th>Art</th><th>Kategorie</th><th>Plan (€)</th><th>Erledigt</th><th></th></tr></thead><tbody id="items"></tbody></table></div>
 </section>
+<section class="doc-card" id="cashPanel" style="margin:14px 0">
+<h3>💵 Bargeldverwaltung – <span id="cashMonthLabel">Januar 2027</span></h3>
+<p class="muted">Hier siehst du nur die Abhebungen des ausgewählten Monats. Jeder Monat hat seinen eigenen Bargeldbestand; Abhebungen werden nicht als zusätzliche Ausgabe gezählt.</p>
+<div class="stats" style="margin:10px 0">
+<div class="stat"><small>Aktuell als Bargeld verfügbar</small><strong id="cashBalance">0,00 €</strong></div>
+<div class="stat"><small>Abhebungen erfasst</small><strong id="cashCount">0</strong></div>
+</div>
+<div class="row">
+<label style="flex:1;min-width:120px">Betrag (€)<input id="cashAmount" type="number" min="0.01" step="0.01" placeholder="z. B. 100,00" style="display:block;width:100%"></label>
+<label style="flex:1;min-width:140px">Abhebungsdatum<input id="cashDate" type="date" style="display:block;width:100%"></label>
+<button id="cashAdd">Abhebung bestätigen</button>
+</div>
+<p id="cashStatus" class="muted" aria-live="polite"></p>
+<div id="cashHistory" class="muted">Noch keine Abhebungen erfasst.</div>
+</section>
 </div>
 <p id="status" class="muted"></p>
 </div>
@@ -333,7 +334,7 @@ function fresh(){return {months:names.map((name,i)=>({name,items:defaults.map(([
 function seed(){data=fresh();data.months[0].items.push({type:'Ausgabe',name:'Einmalig: Handy',plan:162.82});for(const i of [3,6,9])data.months[i].items.find(x=>x.name==='Bankgebühren').plan=31.50;}
 function categoryGroup(it){if(it.type==='Einnahme')return 'Einnahmen';const p=getSettings().categoryPrefs?.[it.name];if(p?.group)return p.group;if(it.type==='Sparen'||it.type==='Rücklage')return 'Sinking Funds';if(['Miete','Strom','Handy','Festnetz','Ticket','Abos','Bankgebühren','Versicherung'].includes(it.name))return 'Fixkosten';return 'Variable Kosten';}
 function categoryMethod(it){return getSettings().categoryPrefs?.[it.name]?.method||'Überweisung';}
-function render(){const m=data.months[monthIndex];$('monthHeading').textContent='Monatsplanung – '+m.name+' 2027';$('currentMonthLabel').textContent=m.name+' 2027';$('items').innerHTML='';const order=['Einnahmen','Fixkosten','Variable Kosten','Sinking Funds'];const sorted=m.items.map((it,i)=>({it,i})).sort((a,b)=>order.indexOf(categoryGroup(a.it))-order.indexOf(categoryGroup(b.it)));let last='';sorted.forEach(({it,i})=>{const group=categoryGroup(it);if(group!==last){const sep=document.createElement('tr');sep.className='month-group-heading';sep.innerHTML='<td colspan="5" style="font-weight:700;color:#f06b8c;padding-top:14px">'+group+'</td>';$('items').appendChild(sep);last=group;}const tr=document.createElement('tr');tr.innerHTML='<td>'+it.type+'</td><td><input aria-label="Kategorie" value="'+esc(it.name)+'" data-i="'+i+'" data-k="name"></td><td><input type="number" step=".01" value="'+Number(it.plan||0)+'" data-i="'+i+'" data-k="plan"></td><td style="text-align:center"><input type="checkbox" aria-label="Erledigt" data-i="'+i+'" data-k="done" '+(it.done?'checked':'')+' style="width:22px;height:22px;accent-color:#e02020"></td><td><button class="secondary" data-del="'+i+'">×</button></td>';$('items').appendChild(tr);});$('items').querySelectorAll('input').forEach(el=>el.onchange=()=>{m.items[+el.dataset.i][el.dataset.k]=el.dataset.k==='name'?el.value:(el.dataset.k==='done'?el.checked:Number(el.value));totals();});$('items').querySelectorAll('[data-del]').forEach(el=>el.onclick=()=>{m.items.splice(+el.dataset.del,1);render();});totals();}
+function render(){const m=data.months[monthIndex];$('monthHeading').textContent='Monatsplanung – '+m.name+' 2027';$('currentMonthLabel').textContent=m.name+' 2027';$('cashMonthLabel').textContent=m.name+' 2027';$('cashDate').value=cashMonthKey()+'-01';$('items').innerHTML='';const order=['Einnahmen','Fixkosten','Variable Kosten','Sinking Funds'];const sorted=m.items.map((it,i)=>({it,i})).sort((a,b)=>order.indexOf(categoryGroup(a.it))-order.indexOf(categoryGroup(b.it)));let last='';sorted.forEach(({it,i})=>{const group=categoryGroup(it);if(group!==last){const sep=document.createElement('tr');sep.className='month-group-heading';sep.innerHTML='<td colspan="5" style="font-weight:700;color:#f06b8c;padding-top:14px">'+group+'</td>';$('items').appendChild(sep);last=group;}const tr=document.createElement('tr');tr.innerHTML='<td>'+it.type+'</td><td><input aria-label="Kategorie" value="'+esc(it.name)+'" data-i="'+i+'" data-k="name"></td><td><input type="number" step=".01" value="'+Number(it.plan||0)+'" data-i="'+i+'" data-k="plan"></td><td style="text-align:center"><input type="checkbox" aria-label="Erledigt" data-i="'+i+'" data-k="done" '+(it.done?'checked':'')+' style="width:22px;height:22px;accent-color:#e02020"></td><td><button class="secondary" data-del="'+i+'">×</button></td>';$('items').appendChild(tr);});$('items').querySelectorAll('input').forEach(el=>el.onchange=()=>{m.items[+el.dataset.i][el.dataset.k]=el.dataset.k==='name'?el.value:(el.dataset.k==='done'?el.checked:Number(el.value));totals();});$('items').querySelectorAll('[data-del]').forEach(el=>el.onclick=()=>{m.items.splice(+el.dataset.del,1);render();});totals();renderCash();}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function sums(items,key='plan'){const inc=items.filter(x=>x.type==='Einnahme').reduce((s,x)=>s+Number(x[key]||0),0);const out=items.filter(x=>x.type!=='Einnahme').reduce((s,x)=>s+Number(x[key]||0),0);return {inc,out,balance:inc-out};}
 function totals(){const p=sums(data.months[monthIndex].items);$('income').textContent=euro(p.inc);$('expenses').textContent=euro(p.out);$('balance').textContent=euro(p.balance);renderYear();}
