@@ -377,7 +377,7 @@ async function loadDocuments(){
   if(!visibleDocs.length){list.innerHTML='<p class="muted">Keine passenden Belege gefunden.</p>';return;}
   for(const d of visibleDocs){
    const card=document.createElement('article');card.className='doc-card';
-   const isImage=/^image\\//i.test(d.file_type||'');
+   const isImage=/^image\//i.test(d.file_type||'');
    const {data:signed,error:signErr}=await db.storage.from('finance-documents').createSignedUrl(d.file_path,3600);
    if(isImage&&signed?.signedUrl){
     const img=document.createElement('img');img.src=signed.signedUrl;img.alt=d.file_name;img.loading='lazy';
@@ -412,12 +412,15 @@ async function loadDocuments(){
     }catch(e){$('docStatus').textContent='Verknüpfung fehlgeschlagen: '+e.message;}
     finally{linkBtn.disabled=false;}
    };actions.appendChild(linkBtn);
-   const del=document.createElement('button');del.className='secondary';del.textContent='Löschen';del.onclick=async()=>{
-    if(linkedInvoice&&!confirm('Dieser Beleg ist mit einer Rechnung verknüpft. Beleg trotzdem löschen und Verknüpfung entfernen?'))return;
-    if(!confirm('Diesen Beleg wirklich löschen?'))return;
-    const {error:re}=await db.storage.from('finance-documents').remove([d.file_path]);if(re){alert(re.message);return;}
-    if(linkedInvoice){const {error:ue}=await db.from('finance_invoices').update({document_id:null,updated_at:new Date().toISOString()}).eq('id',linkedInvoice.id).eq('user_id',user.id);if(ue){alert('Datei entfernt, Verknüpfung konnte nicht gelöst werden: '+ue.message);return;}}
-    const {error:de}=await db.from('finance_documents').delete().eq('id',d.id);if(de){alert(de.message);return;}await loadDocuments();
+   const del=document.createElement('button');del.className='secondary';del.textContent='🗑️ Beleg löschen';del.onclick=async()=>{
+    if(!confirm('Diesen Beleg einschließlich der gespeicherten Datei endgültig löschen?'))return;
+    del.disabled=true;del.textContent='Wird gelöscht …';
+    try{
+     if(linkedInvoice){const {error:ue}=await db.from('finance_invoices').update({document_id:null,updated_at:new Date().toISOString()}).eq('id',linkedInvoice.id).eq('user_id',user.id);if(ue)throw new Error('Rechnungsverknüpfung konnte nicht gelöst werden: '+ue.message);}
+     const {error:re}=await db.storage.from('finance-documents').remove([d.file_path]);if(re)throw new Error('Datei konnte nicht gelöscht werden: '+re.message);
+     const {error:de}=await db.from('finance_documents').delete().eq('id',d.id).eq('user_id',user.id);if(de)throw new Error('Belegeintrag konnte nicht gelöscht werden: '+de.message);
+     $('docStatus').textContent='Beleg und Datei wurden gelöscht ✓';await loadDocuments();
+    }catch(e){$('docStatus').textContent='Löschen fehlgeschlagen: '+e.message;del.disabled=false;del.textContent='🗑️ Beleg löschen';}
    };actions.appendChild(del);
    card.appendChild(actions);list.appendChild(card);
   }
