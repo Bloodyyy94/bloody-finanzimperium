@@ -230,7 +230,7 @@ main{width:auto;max-width:1220px;margin:0 auto;padding:22px 24px 40px}
 <div class="stats" style="margin:12px 0">
 <div class="stat"><small>Bereits erledigt</small><strong id="dashDone">0,00 €</strong></div>
 <div class="stat"><small>Noch offen im Monatsplan</small><strong id="dashRemaining">0,00 €</strong></div>
-<div class="stat" id="dashTransfersCard" role="button" tabindex="0" aria-controls="dashTransfersDetail" aria-expanded="false" style="cursor:pointer"><small>💸 Noch zu überweisen · Details anzeigen</small><strong id="dashTransfers">0,00 €</strong></div>
+<button type="button" class="stat" id="dashTransfersCard" aria-controls="dashTransfersDetail" aria-expanded="false" style="cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit"><small>💸 Noch zu überweisen · Details anzeigen</small><strong id="dashTransfers">0,00 €</strong></button>
 <div class="stat"><small>Offene Rechnungen</small><strong id="dashInvoices">—</strong></div>
 <div class="stat"><small>💶 Am Monatsende abheben</small><strong id="dashCash">0,00 €</strong></div>
 
@@ -389,8 +389,8 @@ $('navMenuBtn').onclick=()=>{$('navMenu').classList.toggle('hidden');$('navMenuB
 function closeNav(){$('navMenu').classList.add('hidden');$('navMenuBtn').setAttribute('aria-expanded','false');}
 function showMonth(i){monthIndex=i;hidePages();$('monthPage').classList.remove('hidden');$('monthContent').classList.remove('hidden');closeNav();render();}
 function showDashboard(){hidePages();$('dashboardPage').classList.remove('hidden');closeNav();renderDashboard();}
-function toggleTransferDetails(){const panel=$('dashTransfersDetail'),card=$('dashTransfersCard'),open=panel.classList.contains('hidden');panel.classList.toggle('hidden',!open);card.setAttribute('aria-expanded',String(open));}
-$('dashTransfersCard').onclick=toggleTransferDetails;$('dashTransfersCard').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleTransferDetails();}};
+function toggleTransferDetails(){const panel=$('dashTransfersDetail'),card=$('dashTransfersCard');if(!panel||!card)return;const open=panel.classList.contains('hidden');panel.classList.toggle('hidden',!open);card.setAttribute('aria-expanded',String(open));}
+$('dashTransfersCard').addEventListener('click',toggleTransferDetails);
 $('navDashboard').onclick=()=>showDashboard();
 
 function walletTotals(){const w=data.wallet||{openingBalance:0,movements:[]};const rows=w.movements||[];const deposits=rows.filter(x=>x.type==='Einlage').reduce((s,x)=>s+Number(x.amount||0),0);const withdrawals=rows.filter(x=>x.type==='Entnahme').reduce((s,x)=>s+Number(x.amount||0),0);return {opening:Number(w.openingBalance||0),deposits,withdrawals,balance:Number(w.openingBalance||0)+deposits-withdrawals};}
