@@ -230,12 +230,13 @@ main{width:auto;max-width:1220px;margin:0 auto;padding:22px 24px 40px}
 <div class="stats" style="margin:12px 0">
 <div class="stat"><small>Bereits erledigt</small><strong id="dashDone">0,00 €</strong></div>
 <div class="stat"><small>Noch offen im Monatsplan</small><strong id="dashRemaining">0,00 €</strong></div>
-<div class="stat"><small>💸 Noch zu überweisen</small><strong id="dashTransfers">0,00 €</strong></div>
+<div class="stat" id="dashTransfersCard" role="button" tabindex="0" aria-controls="dashTransfersDetail" aria-expanded="false" style="cursor:pointer"><small>💸 Noch zu überweisen · Details anzeigen</small><strong id="dashTransfers">0,00 €</strong></div>
 <div class="stat"><small>Offene Rechnungen</small><strong id="dashInvoices">—</strong></div>
 <div class="stat"><small>💶 Am Monatsende abheben</small><strong id="dashCash">0,00 €</strong></div>
 
 </div>
 
+<div class="doc-card hidden" id="dashTransfersDetail" style="margin:0 0 12px"><div class="row" style="justify-content:space-between"><h3>💸 Diese Zahlungen sind noch zu überweisen</h3><strong id="dashTransfersDetailTotal">0,00 €</strong></div><div id="dashTransfersList" class="muted"></div></div>
 <div class="doc-card" style="margin-bottom:12px"><h3>⚠️ Budgetwarnungen</h3><div id="budgetWarnings" class="muted">Budget wird geprüft …</div></div>
 <div class="doc-card"><div class="row" style="justify-content:space-between"><h3>Nächste Rechnungen</h3><button class="secondary" id="dashGoInvoices">Alle Rechnungen</button></div><div id="dashInvoiceList" class="muted">Rechnungen werden geladen …</div></div>
 <p class="muted" id="dashboardHint">Die Übersicht basiert auf deinem Monatsplan und den separat erfassten Rechnungen.</p>
@@ -388,6 +389,8 @@ $('navMenuBtn').onclick=()=>{$('navMenu').classList.toggle('hidden');$('navMenuB
 function closeNav(){$('navMenu').classList.add('hidden');$('navMenuBtn').setAttribute('aria-expanded','false');}
 function showMonth(i){monthIndex=i;hidePages();$('monthPage').classList.remove('hidden');$('monthContent').classList.remove('hidden');closeNav();render();}
 function showDashboard(){hidePages();$('dashboardPage').classList.remove('hidden');closeNav();renderDashboard();}
+function toggleTransferDetails(){const panel=$('dashTransfersDetail'),card=$('dashTransfersCard'),open=panel.classList.contains('hidden');panel.classList.toggle('hidden',!open);card.setAttribute('aria-expanded',String(open));}
+$('dashTransfersCard').onclick=toggleTransferDetails;$('dashTransfersCard').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleTransferDetails();}};
 $('navDashboard').onclick=()=>showDashboard();
 
 function walletTotals(){const w=data.wallet||{openingBalance:0,movements:[]};const rows=w.movements||[];const deposits=rows.filter(x=>x.type==='Einlage').reduce((s,x)=>s+Number(x.amount||0),0);const withdrawals=rows.filter(x=>x.type==='Entnahme').reduce((s,x)=>s+Number(x.amount||0),0);return {opening:Number(w.openingBalance||0),deposits,withdrawals,balance:Number(w.openingBalance||0)+deposits-withdrawals};}
@@ -607,7 +610,7 @@ async function renderDashboard(){
  $('dashIncome').textContent=euro(p.inc);$('dashExpenses').textContent=euro(p.out);$('dashBalance').textContent=euro(p.balance);
  const fixedCosts=month.items.filter(x=>x.type!=='Einnahme'&&categoryGroup(x)==='Fixkosten').reduce((sum,x)=>sum+Number(x.plan||0),0);$('dashAfterFixed').textContent=euro(p.inc-fixedCosts);
  const expenseItems=month.items.filter(x=>x.type!=='Einnahme'),done=expenseItems.filter(x=>x.done).reduce((s,x)=>s+Number(x.plan||0),0),remaining=expenseItems.filter(x=>!x.done).reduce((s,x)=>s+Number(x.plan||0),0);
- $('dashDone').textContent=euro(done);$('dashRemaining').textContent=euro(remaining);const transfers=expenseItems.filter(x=>!x.done&&categoryMethod(x)==='Überweisung').reduce((s,x)=>s+Number(x.plan||0),0);$('dashTransfers').textContent=euro(transfers);const cash=expenseItemsForCash(month.items);$('dashCash').textContent=euro(cash);
+ $('dashDone').textContent=euro(done);$('dashRemaining').textContent=euro(remaining);const transferItems=expenseItems.filter(x=>!x.done&&categoryMethod(x)==='Überweisung');const transfers=transferItems.reduce((s,x)=>s+Number(x.plan||0),0);$('dashTransfers').textContent=euro(transfers);$('dashTransfersDetailTotal').textContent=euro(transfers);const transferList=$('dashTransfersList');transferList.innerHTML='';if(!transferItems.length){transferList.textContent='Keine offenen Überweisungen in diesem Monat.';}else{transferItems.forEach(item=>{const row=document.createElement('div');row.className='row';row.style.justifyContent='space-between';row.style.padding='8px 0';row.style.borderBottom='1px solid #3a252b';const name=document.createElement('span');name.textContent=item.name;const amount=document.createElement('strong');amount.textContent=euro(item.plan);row.append(name,amount);transferList.appendChild(row);});}const cash=expenseItemsForCash(month.items);$('dashCash').textContent=euro(cash);
  await renderBudgetWarnings();
  $('dashInvoiceList').textContent='Rechnungen werden geladen …';
  const {data:invoices,error}=await db.from('finance_invoices').select('id,creditor,amount,due_date,status').eq('user_id',user.id).eq('status','offen').order('due_date',{ascending:true}).limit(5);
